@@ -331,6 +331,89 @@ tr:last-child td{border-bottom:0}
 .reasonopt input:checked+span{border-color:var(--ink);background:var(--pill);color:var(--on-pill)}
 .reasonopt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .reason{font-size:13px;color:var(--ink-2);background:var(--card-2);border-radius:10px;padding:6px 10px;margin-top:6px}
+.tm-net{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--card-2);border-radius:14px}
+.selfline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px dashed var(--ink-3);border-radius:14px;font-size:13.5px}
+.cbar .self,.scale5 i.self{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--card);border:2.5px solid var(--yellow-ink);transform:translateX(-5px)}
+.cbar .self{top:-3px}
+.scale5 i.self{top:-4px;width:14px;height:14px;transform:translateX(-7px);z-index:1}
+.lg-self{width:9px;height:9px;border-radius:50%;border:2.5px solid var(--yellow-ink);display:inline-block}
+.card.self{border:1.5px dashed var(--ink-3);box-shadow:none}
+.ov2{z-index:25;align-items:center}
+.modal.confirm{max-width:440px}
+.csum{border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.crow:first-child{border-top:0}
+.crow.tot{font-weight:700}
+.cquote{margin-top:12px;font-size:13.5px;color:var(--ink-2);background:var(--card-2);border-radius:12px;padding:10px 12px}
+.dist{display:flex;gap:2px;border-radius:12px;overflow:hidden;margin-bottom:16px}
+.dist .seg{padding:10px 12px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dist .seg.good{background:var(--good-soft);color:var(--good)}.dist .seg.yellow{background:var(--yellow-soft);color:var(--yellow-ink)}.dist .seg.orange{background:var(--accent-soft);color:var(--accent)}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
+.fcol{background:var(--card-2);border-radius:16px;padding:12px;min-width:0}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.frow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);min-width:0}
+.frow .info{flex:1;min-width:0}.frow .name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frow .sub{font-size:12px;color:var(--ink-2)}
+table.heat td.cell{font-weight:600}
+table.heat td.cell.good{background:var(--good-soft);color:var(--good)}
+table.heat td.cell.yellow{background:var(--yellow-soft);color:var(--yellow-ink)}
+table.heat td.cell.orange{background:var(--accent-soft);color:var(--accent)}
+table.heat td.cell{box-shadow:inset 0 0 0 2px var(--card)}
+table.heat .avgrow td{background:var(--card-2)}
+.up-txt{color:var(--good);font-weight:600}.down-txt{color:var(--accent);font-weight:600}
+.scat{position:relative;max-width:640px}
+.scat svg{width:100%;height:auto;display:block}
+.scat .gl{stroke:var(--line);stroke-width:1}
+.scat .diag{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:5 5}
+.scat .tk{font-size:11px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.scat .ax{font-size:12px;fill:var(--ink-2);font-weight:600}
+.scat .qd{font-size:11.5px;fill:var(--ink-3)}
+.scat .dot{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.scat .hit{fill:transparent}
+.scat .lb{font-size:11px;font-weight:700;fill:var(--ink)}
+.scat .pt{cursor:default;outline:none}
+.scat .pt:focus .dot,.scat .pt:hover .dot{stroke:var(--ink);r:8}
+.scat .tip{position:absolute;transform:translate(-50%,-100%);background:var(--pill);color:var(--on-pill);font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap;pointer-events:none;z-index:2}
+.av.xs{width:20px;height:20px;font-size:9px}
+.nine{display:flex;gap:8px;align-items:stretch}
+.nyax{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.04em}
+.ngrid{flex:1;min-width:0;display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:6px}
+.nrl{display:flex;align-items:center;justify-content:flex-end;font-size:12px;font-weight:600;color:var(--ink-2);padding-right:4px}
+.ncl{text-align:center;font-size:12px;font-weight:600;color:var(--ink-2);padding-top:4px}
+.nxax{text-align:center;font-size:12px;font-weight:600;color:var(--ink-2);margin-top:4px;padding-left:72px}
+.nb{border-radius:14px;padding:10px;min-height:118px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow:hidden}
+.nb.good{background:var(--good-soft)}.nb.yellow{background:var(--yellow-soft)}.nb.orange{background:var(--accent-soft)}
+.nbh{display:flex;align-items:center;gap:6px}
+.nbh strong{font-size:13.5px;flex:1;min-width:0}
+.nbn{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--card);color:var(--ink);flex:none}
+.nbc{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.nb.good .nbc{color:var(--good)}.nb.yellow .nbc{color:var(--yellow-ink)}.nb.orange .nbc{color:var(--accent)}
+.nbd{font-size:11.5px;color:var(--ink-2);line-height:1.3}
+.nbp{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.nbchip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:2px 8px 2px 2px;font-size:12px;font-weight:600;max-width:100%}
+.nbchip b{font-weight:700;color:var(--ink-2)}
+@media (max-width:640px){.ngrid{grid-template-columns:34px repeat(3,minmax(0,1fr));gap:4px}.nb{padding:7px;min-height:96px}.nbd,.nbc,.nbt{display:none}.nbh{gap:4px}.nbh strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nbn{width:17px;height:17px;font-size:10px}.nbchip{padding:0;background:none}.av.xs{width:24px;height:24px;font-size:9.5px}.nrl{font-size:10.5px}.ncl{font-size:10.5px}.nxax{padding-left:40px}}
+.nrl{flex-direction:column;align-items:flex-end;text-align:right;gap:2px}
+.nrl small,.ncl small{display:block;font-weight:500;color:var(--ink-3);font-size:10.5px}
+.cuts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.cuts input{width:62px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:0 4px}
+.goallist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 18px;max-height:520px;overflow:auto}
+@media (max-width:400px){.goallist{grid-template-columns:minmax(0,1fr)}}
+.goalrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);min-width:0}
+.goalrow .info{flex:1;min-width:0}.goalrow .name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.goalrow .sub{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goalin{width:76px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:right;font-weight:700}
+.goalin:focus{outline:2px solid var(--ink)}
+#importText{width:100%;padding:10px 14px;border:0;border-radius:14px;background:var(--card-2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.imp-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.impmsg{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card-2);font-size:13.5px}
+.pot-h{font-size:15px;margin:22px 0 8px}
+.potlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px}
+@media (max-width:400px){.potlist{grid-template-columns:minmax(0,1fr)}}
+.potrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);min-width:0}
+.potrow .info{flex:1;min-width:0}.potrow .name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.potrow .sub{font-size:12px;color:var(--ink-2)}
+.seg3{display:inline-flex;background:var(--card-2);border-radius:999px;padding:3px;gap:2px;flex:none}
+.seg3 button{border:0;background:none;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.seg3 button[aria-pressed="true"]{background:var(--pill);color:var(--on-pill)}
 .modal.inv{max-width:520px}
 .q-ask{font-weight:600;margin:4px 0 10px}
 .relopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -403,6 +486,8 @@ tr:last-child td{border-bottom:0}
 <script>
 /* ===================== Ícones ===================== */
 const I={
+ ninebox:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
+ balizamento:'<path d="M3 12h18"/><path d="M7 8v8M12 5v14M17 9v6"/>',
  equipe:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/>',
  rede:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.3 15.8M13.2 7.2l4.5 8.6M7.5 18h9"/>',
  avaliar:'<path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8Z"/>',
@@ -464,10 +549,10 @@ const NMAX=10;
 const MIN_FINAL=20;
 /* Modo de teste: libera a avaliação em qualquer etapa (exceto ciclo encerrado) */
 const TEST_EVAL=true;
-const TYPE_LABEL={rede:'Rede',matriz:'Pares',lider:'Líder',equipe:'Equipe'};
+const TYPE_LABEL={rede:'Rede',matriz:'Pares',lider:'Líder',equipe:'Equipe',auto:'Autoavaliação'};
 const RECV_LABEL={rede:'Sua rede',matriz:'Seus pares',equipe:'Seu líder',lider:'Sua equipe'};
 const MIN_ANON=2, DAY=864e5;
-const KEY='rede360-demo-v11';
+const KEY='rede360-demo-v17';
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -510,6 +595,8 @@ function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):nul
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load()||seed();
 if(!S.succession)S.succession={};
+if(!S.goals)S.goals={};
+if(!S.nbCuts)S.nbCuts={x:[6,8],y:[6,8]};
 
 /* ===================== Período da rede (40 dias) ===================== */
 function period(){
@@ -544,7 +631,11 @@ const cargoOf=u=>u.cargo||(isLeader(u.id)?'lideranca':'analista');
 const cargoName=k=>(CARGOS.find(c=>c.k===k)||{}).t||'';
 const evalOpen=()=>S.stage==='avaliacao'||(TEST_EVAL&&S.stage!=='encerrado');
 const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
-const received=uid=>S.evals.filter(e=>e.to===uid);
+/* Avaliações recebidas dos outros (a autoavaliação fica de fora das médias) */
+const received=uid=>S.evals.filter(e=>e.to===uid&&e.from!==uid);
+const selfEval=uid=>S.evals.find(e=>e.to===uid&&e.from===uid);
+const selfAvg=uid=>{const e=selfEval(uid);return e?scoreOf(e):null};
+const selfCrit=(uid,k)=>{const e=selfEval(uid);return e&&e.scores[k]!=null?+e.scores[k]:null};
 const scoreOf=e=>avg(Object.values(e.scores).filter(v=>v!=null));
 const overall=uid=>avg(received(uid).map(scoreOf));
 const critAvg=(uid,k)=>avg(received(uid).filter(e=>e.scores[k]!=null).map(e=>+e.scores[k]));
@@ -586,8 +677,8 @@ const notice=t=>`<div class="notice">${ic('info')}<div>${t}</div></div>`;
 /* ===================== Shell ===================== */
 let view=null,resultTab='todos';
 const navItems=()=>isAdmin()
-  ?[['geral','Visão geral'],['matrizes','Pares'],['pessoas','Colaboradores'],['sucessao','Sucessão'],['resultados','Resultados']]
-  :[['rede','Minha rede'],['avaliar','Avaliar'],...(isLeader(S.session)?[['equipe','Minha equipe']]:[]),['perfil','Perfil']];
+  ?[['geral','Visão geral'],['matrizes','Pares'],['pessoas','Colaboradores'],['sucessao','Sucessão'],['balizamento','Balizamento'],['ninebox','9 Box'],['resultados','Resultados']]
+  :[['rede','Minha rede'],['avaliar','Avaliar'],...(isLeader(S.session)?[['equipe','Minha equipe'],['balizamento','Balizamento']]:[]),['perfil','Perfil']];
 function stagePill(){
   const si=STAGES.findIndex(s=>s.k===S.stage),p=period();
   let tag;
@@ -605,11 +696,13 @@ const approvals=()=>isAdmin()?[]:S.invites.filter(i=>i.status==='gestor'&&i.appr
 /* Quem aprova é o líder de QUEM ENVIA o convite. Líder sem gestor acima: vai direto. */
 function approverFor(fromId,toId){const l=leaderOf(U(fromId));return l&&l.id!==toId?l.id:null}
 const answered=()=>isAdmin()?[]:S.invites.filter(i=>i.from===S.session&&['aceito','recusado','reprovado'].includes(i.status)&&i.respAt&&!i.seen);
-const notifCount=()=>pendingIn().length+approvals().length+answered().length;
+/* Conexões que o líder adicionou à minha rede e eu ainda não vi */
+const leaderAdds=()=>isAdmin()?[]:S.invites.filter(i=>i.from===S.session&&i.addedBy&&!i.addSeen);
+const notifCount=()=>pendingIn().length+approvals().length+answered().length+leaderAdds().length;
 /* Cliente/Fornecedor: escolhido por quem convida, sobre a pessoa convidada.
    Para quem recebe, o papel se inverte (se eu sou seu cliente, você é meu fornecedor). */
-const REL={cliente:{t:'Cliente',d:'Recebe o meu trabalho: eu entrego para essa pessoa ou atendo o que ela precisa.'},
-           fornecedor:{t:'Fornecedor',d:'Me entrega trabalho: essa pessoa produz algo que eu uso ou me atende.'}};
+const REL={cliente:{t:'Cliente interno',d:'Recebe o meu trabalho: eu entrego para essa pessoa ou atendo o que ela precisa.'},
+           fornecedor:{t:'Fornecedor interno',d:'Me entrega trabalho: essa pessoa produz algo que eu uso ou me atende.'}};
 const flip=r=>r==='cliente'?'fornecedor':'cliente';
 /* O que a pessoa "outro" é para "eu" naquele convite */
 const relTo=(inv,eu)=>!inv||!inv.rel?null:inv.from===eu?inv.rel:flip(inv.rel);
@@ -625,16 +718,17 @@ function placePanel(){
 function renderNotif(){
   const p=document.getElementById('npanel');
   if(!nOpen||isAdmin()){p.hidden=true;return}
-  const inc=pendingIn(),apr=approvals(),ans=answered(),old=S.invites.filter(i=>i.from===S.session&&['aceito','recusado','reprovado'].includes(i.status)&&i.respAt&&i.seen).sort((a,b)=>b.respAt-a.respAt).slice(0,3);
+  const inc=pendingIn(),apr=approvals(),ans=answered(),la=leaderAdds(),old=S.invites.filter(i=>i.from===S.session&&['aceito','recusado','reprovado'].includes(i.status)&&i.respAt&&i.seen).sort((a,b)=>b.respAt-a.respAt).slice(0,3);
   const open=redeOpen();
-  p.innerHTML=`<div class="nh"><strong>Notificações</strong><span style="display:flex;gap:6px">${apr.length>1?`<button class="btn accent sm" data-act="aprall" ${open?'':'disabled'}>Aprovar todos (${apr.length})</button>`:''}${ans.length?'<button class="btn soft sm" data-act="nread">Marcar como lidas</button>':''}</span></div>
+  p.innerHTML=`<div class="nh"><strong>Notificações</strong><span style="display:flex;gap:6px">${apr.length>1?`<button class="btn accent sm" data-act="aprall" ${open?'':'disabled'}>Aprovar todos (${apr.length})</button>`:''}${ans.length||la.length?'<button class="btn soft sm" data-act="nread">Marcar como lidas</button>':''}</span></div>
   <div class="list">
   ${apr.map(i=>{const f=U(i.from),t=U(i.to);return `<div class="row"><span class="dot"></span>${av(f,'sm')}<div class="info" style="white-space:normal"><div><b>${esc(f.name)}</b>, da sua equipe, quer adicionar <b>${esc(t.name)}</b> como <b>${i.rel?REL[i.rel].t.toLowerCase():'conexão'}</b>.</div><div class="when">Precisa da sua aprovação${i.at?' · '+ago(i.at):''}</div>
     <div class="acts"><button class="btn accent sm" data-act="approve" data-id="${i.id}" ${open?'':'disabled'}>Aprovar</button><button class="btn soft sm" data-act="reject" data-id="${i.id}" ${open?'':'disabled'}>Não aprovar</button></div></div></div>`}).join('')}
-  ${inc.map(i=>{const f=U(i.from);return `<div class="row"><span class="dot"></span>${av(f,'sm')}<div class="info" style="white-space:normal"><div><b>${esc(f.name)}</b> quer te adicionar na rede como <b>${i.rel?REL[i.rel].t.toLowerCase():'conexão'}</b>.</div><div class="when">${esc(sub(f))}${i.at?' · '+ago(i.at):''}</div>
+  ${la.map(i=>{const t=U(i.to),l=U(i.addedBy);return `<div class="row"><span class="dot"></span>${av(l,'sm')}<div class="info" style="white-space:normal"><div><b>${esc(l.name)}</b>, seu líder, adicionou <b>${esc(t.name)}</b> à sua rede como <b>${REL[i.rel].t.toLowerCase()}</b>.</div><div class="when">${i.status==='aceito'?'Conexão aceita':i.status==='recusado'?'A pessoa recusou':'Aguardando '+esc(t.name.split(' ')[0])+' aceitar'} · ${ago(i.at)}</div></div></div>`}).join('')}
+  ${inc.map(i=>{const f=U(i.from);return `<div class="row"><span class="dot"></span>${av(f,'sm')}<div class="info" style="white-space:normal"><div><b>${esc(f.name)}</b> quer te adicionar na rede como <b>${i.rel?REL[i.rel].t.toLowerCase():'conexão'}</b>.</div>${i.addedBy?`<div class="when">Indicação de ${esc(U(i.addedBy).name)}, líder de ${esc(f.name.split(' ')[0])}</div>`:''}<div class="when">${esc(sub(f))}${i.at?' · '+ago(i.at):''}</div>
     <div class="acts"><button class="btn accent sm" data-act="accept" data-id="${i.id}" ${open?'':'disabled'}>Aceitar</button><button class="btn soft sm" data-act="decline" data-id="${i.id}" ${open?'':'disabled'}>Recusar</button></div></div></div>`}).join('')}
-  ${ans.map(i=>{const t=U(i.to);return `<div class="row"><span class="dot"></span>${av(t,'sm')}<div class="info" style="white-space:normal"><div>${i.status==='reprovado'?`Seu gestor não aprovou o convite para <b>${esc(t.name)}</b>.`:`<b>${esc(t.name)}</b> ${i.status==='aceito'?'aceitou seu convite. Vocês agora estão conectados.':'recusou seu convite.'}`}</div>${i.status==='recusado'&&i.reason?`<div class="reason">Motivo: ${esc(reasonText(i))}</div>`:''}<div class="when">${ago(i.respAt)}</div></div></div>`}).join('')}
-  ${old.map(i=>{const t=U(i.to);return `<div class="row" style="opacity:.6"><span class="dot" style="background:transparent"></span>${av(t,'sm')}<div class="info" style="white-space:normal"><div><b>${esc(t.name)}</b> ${i.status==='aceito'?'aceitou seu convite':i.status==='reprovado'?'· convite não aprovado pelo seu gestor':'recusou seu convite'}.</div>${i.status==='recusado'&&i.reason?`<div class="reason">Motivo: ${esc(reasonText(i))}</div>`:''}<div class="when">${ago(i.respAt)}</div></div></div>`}).join('')}
+  ${ans.map(i=>{const t=U(i.to);return `<div class="row"><span class="dot"></span>${av(t,'sm')}<div class="info" style="white-space:normal"><div>${i.status==='reprovado'?`Seu gestor não aprovou o convite para <b>${esc(t.name)}</b>.`:`<b>${esc(t.name)}</b> ${i.status==='aceito'?'aceitou seu convite. Vocês agora estão conectados.':'recusou seu convite.'}`}</div>${(i.status==='recusado'||i.status==='reprovado')&&i.reason?`<div class="reason">${i.status==='reprovado'?'Justificativa do gestor':'Motivo'}: ${esc(reasonText(i))}</div>`:''}<div class="when">${ago(i.respAt)}</div></div></div>`}).join('')}
+  ${old.map(i=>{const t=U(i.to);return `<div class="row" style="opacity:.6"><span class="dot" style="background:transparent"></span>${av(t,'sm')}<div class="info" style="white-space:normal"><div><b>${esc(t.name)}</b> ${i.status==='aceito'?'aceitou seu convite':i.status==='reprovado'?'· convite não aprovado pelo seu gestor':'recusou seu convite'}.</div>${(i.status==='recusado'||i.status==='reprovado')&&i.reason?`<div class="reason">${i.status==='reprovado'?'Justificativa do gestor':'Motivo'}: ${esc(reasonText(i))}</div>`:''}<div class="when">${ago(i.respAt)}</div></div></div>`}).join('')}
   ${!inc.length&&!apr.length&&!ans.length&&!old.length?'<div class="empty" style="margin:6px 0">Nenhuma notificação por enquanto.</div>':''}
   </div>`;
   p.hidden=false;placePanel();
@@ -642,7 +736,7 @@ function renderNotif(){
 window.addEventListener('resize',()=>nOpen&&placePanel());
 window.addEventListener('scroll',()=>nOpen&&placePanel(),{passive:true});
 document.addEventListener('mousedown',e=>{if(nOpen&&!e.target.closest('#npanel')&&!e.target.closest('.bellbtn')){nOpen=false;markSeen();render()}});
-function markSeen(){answered().forEach(i=>i.seen=true);save()}
+function markSeen(){answered().forEach(i=>i.seen=true);leaderAdds().forEach(i=>i.addSeen=true);save()}
 
 function render(){
   const items=navItems();
@@ -658,7 +752,7 @@ function render(){
   renderNotif();
   document.getElementById('stages').innerHTML=stagePill();
   document.getElementById('demoUser').innerHTML=S.users.map(x=>`<option value="${x.id}" ${x.id===S.session?'selected':''}>Ver como ${esc(x.name)} · ${esc(sub(x))}</option>`).join('');
-  const V={rede:vRede,avaliar:vAvaliar,perfil:vPerfil,geral:vGeral,matrizes:vMatrizes,pessoas:vPessoas,sucessao:vSucessao,equipe:vEquipe,resultados:vResultados};
+  const V={rede:vRede,avaliar:vAvaliar,perfil:vPerfil,geral:vGeral,matrizes:vMatrizes,pessoas:vPessoas,sucessao:vSucessao,equipe:vEquipe,balizamento:vBalizamento,ninebox:vNineBox,resultados:vResultados};
   document.getElementById('app').innerHTML=V[view]();
 }
 
@@ -758,7 +852,7 @@ function vRede(){
   <div class="grid">
     <div class="stack">
       <section class="card"><h2>Convites recebidos <span class="chip orange">${inbox.length}</span></h2>
-        ${inbox.length?`<div class="list">${inbox.map(i=>{const f=U(i.from);return `<div class="row">${av(f)}<div class="info"><div class="name">${esc(f.name)}</div><div class="sub">Te adicionou como ${i.rel?REL[i.rel].t.toLowerCase():'conexão'} · ${esc(sub(f))}</div></div>
+        ${inbox.length?`<div class="list">${inbox.map(i=>{const f=U(i.from);return `<div class="row">${av(f)}<div class="info"><div class="name">${esc(f.name)}</div><div class="sub">Te adicionou como ${i.rel?REL[i.rel].t.toLowerCase():'conexão'}${i.addedBy?` (indicação de ${esc(U(i.addedBy).name)})`:''} · ${esc(sub(f))}</div></div>
           <button class="btn accent sm" data-act="accept" data-id="${i.id}" ${dis}>Aceitar</button><button class="btn soft sm" data-act="decline" data-id="${i.id}" ${dis}>Recusar</button></div>`}).join('')}</div>`
         :`<div class="empty">Nenhum convite esperando resposta.</div>`}
       </section>
@@ -779,27 +873,49 @@ function vRede(){
 /* ===================== Avaliar ===================== */
 function vAvaliar(){
   const u=me(),list=targets(u.id),open=evalOpen();
-  const done=list.filter(x=>evalOf(u.id,x.user.id)).length,pct=list.length?Math.round(done/list.length*100):0;
+  const se=selfEval(u.id),total=list.length+1,done=list.filter(x=>evalOf(u.id,x.user.id)).length+(se?1:0),pct=Math.round(done/total*100);
   const groups=[['lider','Seu líder'],['equipe','Sua equipe'],['matriz','Seus pares'],['rede','Sua rede']];
   return `
   ${hero('Etapa 2 · Avaliação','Avalie quem <em>trabalha</em> com você',`Suas respostas sobre colegas e líder são anônimas. A pessoa vê só médias, e apenas depois de receber pelo menos ${MIN_ANON} avaliações do mesmo grupo.`)}
   ${S.stage==='rede'?(TEST_EVAL?notice('<b>Modo de teste.</b> A avaliação está liberada antes do fim do período de rede só para testes. Na versão final, ela abre quando o RH avançar para a etapa 2.'):notice('<b>A avaliação ainda não começou.</b> Ela abre quando terminar o período de rede. Veja abaixo quem você vai avaliar.')):''}
   ${S.stage==='encerrado'?notice('<b>Ciclo encerrado.</b> As avaliações não podem mais ser enviadas ou alteradas.'):''}
-  <section class="card" style="margin-bottom:20px"><div class="prog"><strong class="num">${done} de ${list.length}</strong><div class="bar"><span style="width:${pct}%"></span></div><span class="num">${pct}%</span></div></section>
+  <section class="card" style="margin-bottom:20px"><div class="prog"><strong class="num">${done} de ${total}</strong><div class="bar"><span style="width:${pct}%"></span></div><span class="num">${pct}%</span></div></section>
+  <section class="card self" style="margin-bottom:20px"><div class="row" style="border:0;padding:0">${av(u)}<div class="info"><div class="name">Sua autoavaliação</div><div class="sub" style="white-space:normal">Avalie você mesmo(a) nos mesmos 5 critérios. Ela não entra na sua média: serve para comparar como você se vê com como os outros te veem.</div></div>
+    ${se?`<span class="chip good">Enviada</span>`:`<button class="btn ${open?'accent':''} sm" data-act="eval" data-id="${u.id}" ${open?'':'disabled'}>Fazer autoavaliação</button>`}</div></section>
   <div class="stack">${groups.map(([k,t])=>{const g=list.filter(x=>x.type===k);if(!g.length)return '';return `
     <section class="card"><h2>${t} <span class="chip">${g.length}</span></h2><div class="list">${g.map(x=>{const e=evalOf(u.id,x.user.id);return `
       <div class="row">${av(x.user)}<div class="info"><div class="name">${esc(x.user.name)}</div><div class="sub">${esc(sub(x.user))} · ${esc(cargoName(cargoOf(x.user)))}</div></div>
       ${x.type==='rede'?relChip(relTo(pairOpen(u.id,x.user.id),u.id)):''}
-      ${e?`<span class="chip good">Avaliado</span><button class="btn soft sm" data-act="eval" data-id="${x.user.id}" ${open?'':'disabled'}>Editar</button>`
+      ${e?`<span class="chip good">Avaliação enviada</span>`
          :`<button class="btn ${open?'accent':''} sm" data-act="eval" data-id="${x.user.id}" ${open?'':'disabled'}>Avaliar</button>`}</div>`}).join('')}</div></section>`}).join('')||'<div class="empty">Você ainda não tem ninguém para avaliar. Monte sua rede na etapa 1.</div>'}</div>`;
 }
 /* Motivos de recusa: quem foi convidado escolhe um (e pode detalhar) */
 const REASONS=[
  {k:'nao_trabalho',t:'Não trabalho com essa pessoa no dia a dia'},
- {k:'relacao',t:'A relação cliente/fornecedor não está correta'},
+ {k:'relacao',t:'A relação cliente interno/fornecedor interno não está correta'},
  {k:'sem_condicoes',t:'Não me sinto em condições de avaliar essa pessoa'},
  {k:'outro',t:'Outro motivo'}];
-const reasonText=i=>{const r=REASONS.find(x=>x.k===i.reason);return (r&&r.k!=='outro'?r.t:'')+(i.reasonNote?(r&&r.k!=='outro'?' · ':'')+i.reasonNote:'')||'Outro motivo'};
+/* Justificativas do líder ao não aprovar um convite da equipe */
+const GREASONS=[
+ {k:'sem_relacao',t:'Não há relação de trabalho relevante entre as pessoas'},
+ {k:'relacao',t:'A relação cliente interno/fornecedor interno não está correta'},
+ {k:'ja_avalia',t:'Essa pessoa já participa da avaliação por outro caminho (pares ou líder)'},
+ {k:'outro',t:'Outro motivo'}];
+const reasonText=i=>{const r=(i.status==='reprovado'?GREASONS:REASONS).find(x=>x.k===i.reason);return (r&&r.k!=='outro'?r.t:'')+(i.reasonNote?(r&&r.k!=='outro'?' · ':'')+i.reasonNote:'')||'Outro motivo'};
+function openReject(ids){
+  ids=ids.filter(x=>{const iv=S.invites.find(i=>i.id===x);return iv&&iv.status==='gestor'});if(!ids.length)return;
+  const one=ids.length===1?S.invites.find(i=>i.id===ids[0]):null;
+  document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal inv" id="rejectForm" data-ids="${ids.join(',')}" role="dialog" aria-modal="true" aria-labelledby="rt">
+    ${one?`<div class="mhead">${av(U(one.from))}<div style="min-width:0"><div class="small muted">Não aprovar convite de ${esc(U(one.from).name)}</div><h2 id="rt" style="margin:0;font-size:20px">para ${esc(U(one.to).name)}</h2><div class="small muted">Como ${one.rel?REL[one.rel].t.toLowerCase():'conexão'}</div></div></div>`
+         :`<div class="mhead"><div><div class="small muted">Não aprovar convites da equipe</div><h2 id="rt" style="margin:0;font-size:20px">${ids.length} convites selecionados</h2><div class="small muted">A mesma justificativa vale para todos</div></div></div>`}
+    <p class="q-ask">Justifique por que não está aprovando</p>
+    <div class="reasons">${GREASONS.map(r=>`<label class="reasonopt"><input type="radio" name="reason" value="${r.k}"><span>${r.t}</span></label>`).join('')}</div>
+    <div class="field" style="margin-top:12px"><label for="rnote" id="rnotelbl">Detalhes (opcional)</label><textarea id="rnote" name="note" rows="3" maxlength="300" placeholder="Conte um pouco mais, se quiser"></textarea></div>
+    <div class="qerr" id="rerr" hidden></div>
+    <p class="small muted" style="margin:12px 0 0">${one?esc(U(one.from).name.split(' ')[0]):'Cada pessoa'} vai ver a justificativa no aviso de que o convite não foi aprovado.</p>
+    <div class="mfoot"><button type="button" class="btn soft" data-close="1">Voltar</button><button class="btn accent" type="submit">Não aprovar${ids.length>1?` (${ids.length})`:''}</button></div>
+  </form></div>`;
+}
 function openDecline(iid){
   const iv=S.invites.find(i=>i.id===iid);if(!iv)return;const f=U(iv.from),first=esc(f.name.split(' ')[0]);
   document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal inv" id="declineForm" data-id="${iid}" role="dialog" aria-modal="true" aria-labelledby="dt">
@@ -812,24 +928,57 @@ function openDecline(iid){
     <div class="mfoot"><button type="button" class="btn soft" data-close="1">Voltar</button><button class="btn accent" type="submit">Recusar convite</button></div>
   </form></div>`;
 }
+function openLeaderAdd(mid){
+  const m=U(mid),first=esc(m.name.split(' ')[0]);
+  const auto=new Set(targets(mid).filter(t=>t.type!=='rede').map(t=>t.user.id));
+  const cand=colabs().filter(x=>x.id!==mid&&!pairOpen(mid,x.id)&&!auto.has(x.id)).sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal inv" id="leadAddForm" data-m="${mid}" role="dialog" aria-modal="true" aria-labelledby="lt">
+    <div class="mhead">${av(m)}<div style="min-width:0"><div class="small muted">Adicionar à rede de</div><h2 id="lt" style="margin:0;font-size:22px">${esc(m.name)}</h2><div class="small muted">${esc(cargoName(cargoOf(m)))}</div></div></div>
+    <div class="field"><label for="lperson">Pessoa</label><select id="lperson" name="person"><option value="">Escolha quem entra na rede de ${first}</option>${cand.map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(sub(x))}</option>`).join('')}</select></div>
+    <p class="q-ask" style="margin-top:16px">Para ${first}, essa pessoa é:</p>
+    <div class="relopts">${Object.entries(REL).map(([k,r])=>`<label class="relopt"><input type="radio" name="rel" value="${k}"><span><b>${r.t}</b><small>${k==='cliente'?`Recebe o trabalho de ${first}: ${first} entrega para essa pessoa ou atende o que ela precisa.`:`Entrega trabalho para ${first}: essa pessoa produz algo que ${first} usa ou atende ${first}.`}</small></span></label>`).join('')}</div>
+    <div class="qerr" id="lerr" hidden></div>
+    <p class="small muted" style="margin:14px 0 0">Como você é o líder de ${first}, não precisa de aprovação: o convite vai direto para a pessoa escolhida aceitar ou recusar, e ${first} é avisado(a).</p>
+    <div class="mfoot"><button type="button" class="btn soft" data-close="1">Cancelar</button><button class="btn accent" type="submit">Adicionar à rede</button></div>
+  </form></div>`;
+}
 function openInvite(tid){
   const t=U(tid),first=esc(t.name.split(' ')[0]),ap=approverFor(S.session,tid);
   document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal inv" id="inviteForm" data-to="${tid}" role="dialog" aria-modal="true" aria-labelledby="it">
     <div class="mhead">${av(t)}<div style="min-width:0"><div class="small muted">Convidar para a sua rede</div><h2 id="it" style="margin:0;font-size:22px">${esc(t.name)}</h2><div class="small muted">${esc(sub(t))}</div></div></div>
     <p class="q-ask">Para você, ${first} é:</p>
     <div class="relopts">${Object.entries(REL).map(([k,r])=>`<label class="relopt"><input type="radio" name="rel" value="${k}"><span><b>${r.t}</b><small>${r.d}</small></span></label>`).join('')}</div>
-    <div class="qerr" id="relerr" hidden>Escolha se ${first} é seu cliente ou seu fornecedor.</div>
+    <div class="qerr" id="relerr" hidden>Escolha se ${first} é seu cliente interno ou seu fornecedor interno.</div>
     <p class="small muted" style="margin:14px 0 0">${ap?`O convite passa primeiro pela aprovação de ${esc(U(ap).name)}, seu gestor(a). Depois, ${first} aceita ou recusa.`:`${first} recebe o convite e aceita ou recusa.`}</p>
     <div class="mfoot"><button type="button" class="btn soft" data-close="1">Cancelar</button><button class="btn accent" type="submit">Enviar convite</button></div>
   </form></div>`;
 }
+/* Confirmação antes de enviar: mostra o resumo e avisa que não dá para alterar depois */
+let pendingEval=null;
+function showEvalConfirm(){
+  const p=pendingEval;if(!p)return;const t=U(p.to),isSelf=p.type==='auto';
+  const nums=Object.values(p.scores).filter(v=>v!=null),blank=5-nums.length;
+  const box=document.createElement('div');box.className='ov ov2';box.id='evConfirm';
+  box.innerHTML=`<div class="modal confirm" role="alertdialog" aria-modal="true" aria-labelledby="ct" aria-describedby="cd">
+    <h2 id="ct" style="margin:0 0 4px">${isSelf?'Enviar sua autoavaliação?':`Enviar a avaliação de ${esc(t.name)}?`}</h2>
+    <p id="cd" class="small muted" style="margin:0 0 14px">Confira as notas. <b>Depois de enviada, a avaliação não pode ser alterada.</b></p>
+    <div class="csum">${CRIT.map(c=>`<div class="crow"><span>${c.t}</span><b class="num">${p.scores[c.k]==null?'<span class="muted">Em branco</span>':p.scores[c.k]}</b></div>`).join('')}
+      <div class="crow tot"><span>Média desta avaliação</span><b class="num">${fmt(avg(nums))}</b></div></div>
+    ${blank?`<p class="small muted" style="margin:10px 0 0">${blank} ${blank===1?'critério em branco não entra':'critérios em branco não entram'} na média.</p>`:''}
+    <div class="cquote">“${esc(p.comment.length>180?p.comment.slice(0,180)+'…':p.comment)}”</div>
+    <div class="mfoot"><button type="button" class="btn soft" data-act="evback">Voltar e revisar</button><button type="button" class="btn accent" data-act="evsend" id="evsendbtn">Confirmar envio</button></div>
+  </div>`;
+  document.body.appendChild(box);document.getElementById('evsendbtn').focus();
+}
+function closeEvalConfirm(){const c=document.getElementById('evConfirm');if(c)c.remove()}
 function openEval(tid){
-  const u=me(),t=targets(u.id).find(x=>x.user.id===tid);if(!t)return;
-  const cg=cargoOf(t.user),prev=evalOf(u.id,tid),first=esc(t.user.name.split(' ')[0]);
+  const u=me(),isSelf=tid===u.id,t=isSelf?{user:u,type:'auto'}:targets(u.id).find(x=>x.user.id===tid);if(!t)return;
+  if(evalOf(u.id,tid)){toast('Essa avaliação já foi enviada e não pode ser alterada');return}
+  const cg=cargoOf(t.user),prev=evalOf(u.id,tid),first=isSelf?'você':esc(t.user.name.split(' ')[0]);
   document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal ev" id="evalForm" data-to="${tid}" data-type="${t.type}" role="dialog" aria-modal="true" aria-labelledby="mt" novalidate>
-    <div class="mhead">${av(t.user)}<div style="min-width:0"><div class="small muted">Avaliando · ${TYPE_LABEL[t.type]}</div><h2 id="mt" style="margin:0;font-size:22px">${esc(t.user.name)}</h2></div></div>
+    <div class="mhead">${av(t.user)}<div style="min-width:0"><div class="small muted">${isSelf?'Autoavaliação':'Avaliando · '+TYPE_LABEL[t.type]}</div><h2 id="mt" style="margin:0;font-size:22px">${esc(t.user.name)}</h2></div></div>
     <div class="evbar"><span class="chip ink">${esc(cargoName(cg))}</span><span class="small muted">As perguntas seguem o perfil deste cargo</span><span class="evcount small num" id="evcount"></span></div>
-    <p class="small muted" style="margin:10px 0 0">Dê uma nota de 0 a 10 para cada comportamento de ${first}. Se não tiver como avaliar algum, marque “Em branco”: ele não entra na média.</p>
+    <p class="small muted" style="margin:10px 0 0">${isSelf?'Dê uma nota de 0 a 10 para cada comportamento seu. Seja honesto(a): a autoavaliação não entra na sua média e serve para comparar com a visão dos outros.':`Dê uma nota de 0 a 10 para cada comportamento de ${first}. Se não tiver como avaliar algum, marque “Em branco”: ele não entra na média.`}</p>
     ${CRIT.map((c,i)=>{const note=prev&&prev.notes&&prev.notes[c.k]||'';return `<div class="q" data-q="${c.k}">
       <div class="qh"><span class="qn">${i+1}/5</span><strong>${c.t}</strong></div>
       <p class="qt">${QUEST[cg][c.k]}</p>
@@ -840,11 +989,12 @@ function openEval(tid){
         <textarea name="note_${c.k}" rows="2" aria-label="Comentário sobre ${c.t}" placeholder="Exemplo de uma situação que mostra isso">${esc(note)}</textarea></details>
       <div class="qerr" hidden>Escolha uma nota de 0 a 10 ou marque “Em branco”.</div>
     </div>`}).join('')}
-    <div class="q final field"><label for="cm">Comentário geral sobre ${first} <span class="req">obrigatório</span></label>
-      <textarea id="cm" name="comment" rows="4" placeholder="Pontos fortes de ${first} e o que pode desenvolver">${esc(prev?prev.comment:'')}</textarea>
+    <div class="q final field"><label for="cm">${isSelf?'Comentário geral sobre você':`Comentário geral sobre ${first}`} <span class="req">obrigatório</span></label>
+      <textarea id="cm" name="comment" rows="4" placeholder="${isSelf?'Seus pontos fortes e o que você quer desenvolver':`Pontos fortes de ${first} e o que pode desenvolver`}">${esc(prev?prev.comment:'')}</textarea>
       <div class="small muted" id="cmcount"></div>
       <div class="qerr" id="cmerr" hidden>Escreva pelo menos ${MIN_FINAL} caracteres sobre a pessoa avaliada.</div></div>
-    <div class="mfoot"><button type="button" class="btn soft" data-close="1">Cancelar</button><button class="btn accent" type="submit">Enviar avaliação</button></div>
+    <p class="small muted" style="margin:14px 0 0">Depois de enviada, a avaliação não pode ser alterada. Você vai poder revisar antes de confirmar.</p>
+    <div class="mfoot"><button type="button" class="btn soft" data-close="1">Cancelar</button><button class="btn accent" type="submit">Revisar e enviar</button></div>
   </form></div>`;
   evProgress();
 }
@@ -869,17 +1019,171 @@ function metricsBlock(u,vis,final){
       <div class="mx-c"><div class="l">Média dos ${esc(cn)}</div><div class="n num">${fmt(cs.overall)}</div><div class="s">${cs.n} ${cs.n===1?'pessoa':'pessoas'} com o mesmo cargo</div></div>
       <div class="mx-c"><div class="l">Comparação com o cargo</div><div class="n num ${p==null?'':p>=0.5?'up':p<=-0.5?'down':''}">${p==null?'–':(p>0?'+':'')+p.toFixed(1).replace('.',',')+'%'}</div><div class="s">${p==null?'Sem dados suficientes':Math.abs(p)<0.5?'na média do cargo':p>0?'acima da média do cargo':'abaixo da média do cargo'}</div></div>
     </div>
-    ${mine!=null&&cs.overall!=null?`<div class="scale5" aria-hidden="true"><div class="track"></div><i class="ref" style="left:${cs.overall/NMAX*100}%"><span>Cargo ${fmt(cs.overall)}</span></i><i class="me" style="left:${mine/NMAX*100}%"><span>Você ${fmt(mine)}</span></i><div class="ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div></div>`:''}
+    ${(()=>{const sa=selfAvg(u.id);if(sa==null)return `<div class="selfline"><span>Sua autoavaliação ainda não foi feita.</span><button class="btn soft sm" data-go="avaliar">Fazer agora</button></div>`;const gap=mine==null?null:sa-mine;return `<div class="selfline"><span><b>Sua autoavaliação: ${fmt(sa)}</b>${gap==null?'':Math.abs(gap)<0.1?' · igual a como os outros te veem':` · ${fmt(Math.abs(gap))} ponto${Math.abs(gap)>=1.95?'s':''} ${gap>0?'acima':'abaixo'} de como os outros te veem`}</span></div>`})()}
+    ${mine!=null&&cs.overall!=null?`<div class="scale5" aria-hidden="true"><div class="track"></div><i class="ref" style="left:${cs.overall/NMAX*100}%"><span>Cargo ${fmt(cs.overall)}</span></i>${selfAvg(u.id)!=null?`<i class="self" style="left:${selfAvg(u.id)/NMAX*100}%" title="Autoavaliação ${fmt(selfAvg(u.id))}"></i>`:''}<i class="me" style="left:${mine/NMAX*100}%"><span>Você ${fmt(mine)}</span></i><div class="ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div></div>`:''}
   </section>`;
 }
 
 /* ===================== Minha equipe (líder) ===================== */
+/* ===================== 9 Box (somente RH) ===================== */
+/* Eixo X: Feedback 360 (nota recebida nas avaliações). Eixo Y: nota das metas anuais, lançada pelo RH.
+   Cada eixo tem dois cortes que separam abaixo / dentro / acima do esperado. */
+const BANDS=['abaixo','dentro','acima'];
+const BANDT={abaixo:'Abaixo do esperado',dentro:'Dentro do esperado',acima:'Acima do esperado'};
+const band=(v,c)=>v==null?null:v<c[0]?'abaixo':v<c[1]?'dentro':'acima';
+/* Nome de cada bloco: [metas][feedback 360] */
+const BOX={
+ acima:{abaixo:{n:7,t:'Entrega com ressalvas',d:'Bate as metas, mas o comportamento está abaixo do esperado'},dentro:{n:8,t:'Entrega forte',d:'Metas acima do esperado e bom comportamento'},acima:{n:9,t:'Referência',d:'Metas e comportamento acima do esperado'}},
+ dentro:{abaixo:{n:4,t:'Atenção ao comportamento',d:'Entrega o esperado, comportamento precisa evoluir'},dentro:{n:5,t:'Consistente',d:'Metas e comportamento dentro do esperado'},acima:{n:6,t:'Comportamento forte',d:'Comportamento acima, metas dentro do esperado'}},
+ abaixo:{abaixo:{n:1,t:'Crítico',d:'Metas e comportamento abaixo do esperado'},dentro:{n:2,t:'Em desenvolvimento',d:'Metas abaixo, comportamento dentro do esperado'},acima:{n:3,t:'Atenção às metas',d:'Comportamento acima, mas não entrega as metas'}}};
+const boxCls=n=>[9,8,6].includes(n)?'good':[7,5,3].includes(n)?'yellow':'orange';
+let nbGrp='todos',nbQ='',importMsg='';
+function vNineBox(){
+  const C=S.nbCuts,ppl=colabs().filter(x=>nbGrp==='todos'||x.matrizId===nbGrp).sort((a,b)=>a.name.localeCompare(b.name));
+  const rows=ppl.map(x=>({x,f:overall(x.id),m:S.goals[x.id]??null}));
+  const placed=rows.filter(r=>r.f!=null&&r.m!=null),noM=rows.filter(r=>r.m==null),noF=rows.filter(r=>r.f==null&&r.m!=null);
+  const cell=(y,x)=>{const b=BOX[y][x],list=placed.filter(r=>band(r.m,C.y)===y&&band(r.f,C.x)===x).sort((a,b)=>(b.m+b.f)-(a.m+a.f));
+    return `<div class="nb ${boxCls(b.n)}"><div class="nbh"><span class="nbn">${b.n}</span><strong>${b.t}</strong><span class="nbc">${list.length||''}</span></div><div class="nbd">${b.d}</div>
+      <div class="nbp">${list.map(r=>`<span class="nbchip" title="${esc(r.x.name)} · 360 ${fmt(r.f)} · metas ${fmt(r.m)}">${av(r.x,'xs')}<span class="nbt">${esc(r.x.name.split(' ')[0])} <b class="num">${fmt(r.f)} · ${fmt(r.m)}</b></span></span>`).join('')}</div></div>`};
+  const cutLbl=(c,k)=>k==='abaixo'?`menos de ${fmt(c[0])}`:k==='dentro'?`${fmt(c[0])} a ${fmt(c[1]-0.1)}`:`${fmt(c[1])} ou mais`;
+  const list=rows.filter(r=>!nbQ||(r.x.name+' '+r.x.email).toLowerCase().includes(nbQ.toLowerCase()));
+  return `
+  ${hero('Painel do RH','Matriz <em>9 Box</em>','Cruza o Feedback 360 (como a pessoa é vista pelos colegas, líder e equipe) com a nota das metas anuais. Visível só para o RH.')}
+  <div class="tabs"><button data-act="nbgrp" data-k="todos" aria-pressed="${nbGrp==='todos'}">Todos</button>${S.matrizes.map(m=>`<button data-act="nbgrp" data-k="${m.id}" aria-pressed="${nbGrp===m.id}">${esc(m.name)}</button>`).join('')}</div>
+  <div class="kpis">
+    <div class="card kpi"><div class="n">${placed.length}</div><div class="l">Pessoas na matriz (de ${rows.length})</div></div>
+    <div class="card kpi"><div class="n">${noM.length}</div><div class="l">Sem nota de metas</div></div>
+    <div class="card kpi"><div class="n">${fmt(avg(rows.map(r=>r.f)))}</div><div class="l">Média do Feedback 360</div></div>
+    <div class="card kpi"><div class="n">${fmt(avg(rows.map(r=>r.m)))}</div><div class="l">Média das metas</div></div>
+  </div>
+  <section class="card" style="margin-bottom:20px">
+    <div class="mx-h"><h2 style="margin:0">Matriz 9 Box</h2><span class="small muted">Nos nomes: nota 360 · nota de metas</span></div>
+    <div class="nine" style="margin-top:14px">
+      <div class="nyax"><span>Metas anuais</span></div>
+      <div class="ngrid">
+        ${['acima','dentro','abaixo'].map(y=>`<div class="nrl">${BANDT[y].replace(' do esperado','')}<small>${cutLbl(C.y,y)}</small></div>${BANDS.map(x=>cell(y,x)).join('')}`).join('')}
+        <div></div>${BANDS.map(x=>`<div class="ncl">${BANDT[x]}<small>${cutLbl(C.x,x)}</small></div>`).join('')}
+      </div>
+    </div>
+    <div class="nxax">Feedback 360 (nota recebida) →</div>
+    ${noM.length?`<p class="small" style="margin:12px 0 0"><b>Fora da matriz, sem nota de metas:</b> ${noM.map(r=>esc(r.x.name)).join(', ')}.</p>`:''}
+    ${noF.length?`<p class="small" style="margin:6px 0 0"><b>Fora da matriz, sem avaliações 360 ainda:</b> ${noF.map(r=>esc(r.x.name)).join(', ')}.</p>`:''}
+    <form id="cutsForm" class="cuts">
+      <span class="small"><b>Cortes das faixas</b> (de 0 a 10)</span>
+      <label class="small">360: dentro a partir de <input type="number" name="x0" min="0" max="10" step="0.1" value="${C.x[0]}"> acima a partir de <input type="number" name="x1" min="0" max="10" step="0.1" value="${C.x[1]}"></label>
+      <label class="small">Metas: dentro a partir de <input type="number" name="y0" min="0" max="10" step="0.1" value="${C.y[0]}"> acima a partir de <input type="number" name="y1" min="0" max="10" step="0.1" value="${C.y[1]}"></label>
+      <button class="btn soft sm" type="submit">Aplicar cortes</button>
+    </form>
+  </section>
+
+  <section class="card" style="margin-bottom:20px">
+    <div class="mx-h"><h2 style="margin:0">Notas das metas anuais</h2><span class="small muted">${rows.length-noM.length} de ${rows.length} preenchidas</span></div>
+    <p class="small muted" style="margin:6px 0 12px">Lance a nota de 0 a 10 de cada pessoa. O valor é salvo assim que você sai do campo.</p>
+    <input class="search" id="nbq" type="search" placeholder="Buscar por nome ou e-mail" value="${esc(nbQ)}" aria-label="Buscar colaborador">
+    <div class="goallist">${list.map(r=>`<div class="goalrow">${av(r.x,'sm')}<div class="info"><div class="name">${esc(r.x.name)}</div><div class="sub">${esc(sub(r.x))} · 360 ${fmt(r.f)}</div></div>
+      <input class="goalin num" type="text" inputmode="decimal" maxlength="4" id="goal-${r.x.id}" data-goal="${r.x.id}" value="${r.m==null?'':String(r.m).replace('.',',')}" placeholder="–" aria-label="Nota de metas de ${esc(r.x.name)}"></div>`).join('')||'<div class="empty">Ninguém encontrado.</div>'}</div>
+  </section>
+
+  <section class="card">
+    <h2>Importar notas de uma planilha</h2>
+    <p class="small muted" style="margin:-6px 0 10px">Cole aqui duas colunas copiadas do Excel ou do Google Planilhas, <b>e-mail</b> e <b>nota</b>, ou envie um arquivo .csv. A pessoa é encontrada pelo e-mail. Linhas de cabeçalho são ignoradas.</p>
+    <form id="importForm">
+      <textarea id="importText" name="text" rows="5" placeholder="ana.souza@empresa.com.br;8,5&#10;bruno.costa@empresa.com.br;7&#10;carla.mendes@empresa.com.br;9,2"></textarea>
+      <div class="imp-actions"><label class="btn soft sm" for="importFile">Escolher arquivo .csv</label><input id="importFile" type="file" accept=".csv,.txt,text/csv" hidden>
+        <button class="btn accent sm" type="submit">Importar notas</button></div>
+    </form>
+    ${importMsg?`<div class="impmsg">${importMsg}</div>`:''}
+  </section>`;
+}
+function parseGoals(text){
+  const ok=[],notFound=[],bad=[];
+  text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(line=>{
+    let parts=line.split(/[;\t]/);if(parts.length<2){const k=line.lastIndexOf(',');parts=k>0?[line.slice(0,k),line.slice(k+1)]:[line]}
+    const email=(parts[0]||'').trim().toLowerCase().replace(/^"|"$/g,''),raw=(parts[parts.length-1]||'').trim().replace(/^"|"$/g,'').replace(',','.');
+    if(!email.includes('@'))return; /* cabeçalho ou linha sem e-mail */
+    const v=Number(raw);if(raw===''||isNaN(v)||v<0||v>10){bad.push(email);return}
+    const u=S.users.find(x=>x.email===email);if(!u){notFound.push(email);return}
+    ok.push([u.id,Math.round(v*10)/10]);
+  });
+  return {ok,notFound,bad};
+}
+
+/* ===================== Balizamento ===================== */
+/* Faixas de desempenho (nota de 0 a 10, só avaliações dos outros) */
+const FAIXAS=[{k:'acima',t:'Acima do esperado',min:8,cls:'good'},{k:'dentro',t:'Dentro do esperado',min:6,cls:'yellow'},{k:'abaixo',t:'Abaixo do esperado',min:-1,cls:'orange'}];
+const faixaOf=v=>v==null?null:FAIXAS.find(f=>v>=f.min);
+const cellCls=v=>v==null?'':v>=8?'good':v>=6?'yellow':'orange';
+let balSort='nota',balGrp='todos';
+function vBalizamento(){
+  const u=me(),admin=isAdmin();
+  let team=admin?colabs().filter(x=>balGrp==='todos'||x.matrizId===balGrp):colabs().filter(x=>ledBy(u.id).some(m=>m.id===x.matrizId)&&x.id!==u.id);
+  const rows=team.map(x=>{const g=overall(x.id),a=selfAvg(x.id);return {x,g,a,gap:g!=null&&a!=null?a-g:null,c:Object.fromEntries(CRIT.map(c=>[c.k,critAvg(x.id,c.k)])),p:pctDiff(g,cargoStats(cargoOf(x),x.id).overall),n:received(x.id).length}});
+  const key=r=>balSort==='nota'?r.g:balSort==='auto'?r.a:balSort==='gap'?r.gap:balSort==='nome'?null:r.c[balSort];
+  rows.sort((a,b)=>balSort==='nome'?a.x.name.localeCompare(b.x.name):((key(b)??-99)-(key(a)??-99)));
+  const scored=rows.filter(r=>r.g!=null),gs=scored.map(r=>r.g);
+  const teamAvg=avg(gs),hi=gs.length?Math.max(...gs):null,lo=gs.length?Math.min(...gs):null;
+  const byF=FAIXAS.map(f=>({f,list:scored.filter(r=>faixaOf(r.g)===f).sort((a,b)=>b.g-a.g)}));
+  const sortOpts=[['nota','Nota recebida'],['auto','Autoavaliação'],['gap','Diferença auto × recebida'],...CRIT.map(c=>[c.k,c.t]),['nome','Nome']];
+  return `
+  ${hero(admin?'Painel do RH':'Liderança','<em>Balizamento</em>',admin?'Compare as notas das pessoas de um grupo lado a lado para calibrar os resultados.':'Compare as notas da sua equipe lado a lado: faixas de desempenho, critérios e como cada pessoa se vê em relação a como é vista.')}
+  ${admin?`<div class="tabs"><button data-act="balgrp" data-k="todos" aria-pressed="${balGrp==='todos'}">Todos</button>${S.matrizes.map(m=>`<button data-act="balgrp" data-k="${m.id}" aria-pressed="${balGrp===m.id}">${esc(m.name)}</button>`).join('')}</div>`:''}
+  ${scored.length?'':notice('<b>Ainda sem notas.</b> O balizamento aparece quando a equipe receber avaliações.')}
+  <div class="kpis">
+    <div class="card kpi"><div class="n">${fmt(teamAvg)}</div><div class="l">Média ${admin?'do grupo':'da equipe'} · ${scored.length} de ${rows.length} com nota</div></div>
+    <div class="card kpi"><div class="n">${fmt(hi)}</div><div class="l">Maior nota</div></div>
+    <div class="card kpi"><div class="n">${fmt(lo)}</div><div class="l">Menor nota</div></div>
+    <div class="card kpi"><div class="n">${hi!=null?fmt(hi-lo):'–'}</div><div class="l">Amplitude (maior − menor)</div></div>
+  </div>
+
+  <section class="card" style="margin-bottom:20px">
+    <h2>Distribuição por faixa</h2>
+    ${scored.length?`<div class="dist" role="img" aria-label="${byF.map(b=>b.f.t+': '+b.list.length).join(', ')}">${byF.filter(b=>b.list.length).map(b=>`<span class="seg ${b.f.cls}" style="flex:${b.list.length}"><b>${b.list.length}</b> ${b.f.t.toLowerCase()} · ${Math.round(b.list.length/scored.length*100)}%</span>`).join('')}</div>`:''}
+    <div class="fcols">${byF.map(b=>`<div class="fcol"><div class="fh"><span class="chip ${b.f.cls}">${b.f.t}</span><span class="small muted">${b.f.k==='acima'?'8 a 10':b.f.k==='dentro'?'6 a 7,9':'abaixo de 6'}</span></div>
+      ${b.list.map(r=>`<div class="frow">${av(r.x,'sm')}<div class="info"><div class="name">${esc(r.x.name)}</div><div class="sub">${esc(cargoName(cargoOf(r.x)))}</div></div><b class="num">${fmt(r.g)}</b></div>`).join('')||'<div class="small muted" style="padding:8px 0">Ninguém nesta faixa</div>'}</div>`).join('')}</div>
+  </section>
+
+  <section class="card" style="margin-bottom:20px">
+    <div class="mx-h"><h2 style="margin:0">Comparativo por critério</h2>
+      <label class="small" style="display:flex;gap:8px;align-items:center">Ordenar por <select class="inline" id="balSort">${sortOpts.map(([k,t])=>`<option value="${k}" ${k===balSort?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="tw" style="box-shadow:none;margin-top:12px"><table class="heat"><thead><tr><th>Pessoa</th><th class="num">Nota</th><th class="num">Auto</th><th class="num">Dif.</th>${CRIT.map(c=>`<th class="num">${c.t}</th>`).join('')}<th class="num">vs. cargo</th><th>Faixa</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(r.x,'sm')}<div><strong>${esc(r.x.name)}</strong><div class="small muted">${esc(cargoName(cargoOf(r.x)))} · ${r.n} aval.</div></div></div></td>
+        <td class="num"><b>${fmt(r.g)}</b></td><td class="num">${fmt(r.a)}</td><td class="num ${r.gap==null?'':r.gap>=1?'up-txt':r.gap<=-1?'down-txt':''}">${r.gap==null?'–':(r.gap>0?'+':'')+fmt(r.gap)}</td>
+        ${CRIT.map(c=>`<td class="num cell ${cellCls(r.c[c.k])}" title="${esc(r.x.name)} · ${c.t}: ${fmt(r.c[c.k])}">${fmt(r.c[c.k])}</td>`).join('')}
+        <td class="num">${diffChip(r.p)}</td><td>${faixaOf(r.g)?`<span class="chip ${faixaOf(r.g).cls}">${faixaOf(r.g).t}</span>`:'<span class="muted">–</span>'}</td></tr>`).join('')}
+      ${scored.length?`<tr class="avgrow"><td><strong>Média ${admin?'do grupo':'da equipe'}</strong></td><td class="num"><b>${fmt(teamAvg)}</b></td><td class="num">${fmt(avg(rows.map(r=>r.a)))}</td><td></td>${CRIT.map(c=>`<td class="num"><b>${fmt(avg(rows.map(r=>r.c[c.k])))}</b></td>`).join('')}<td></td><td></td></tr>`:''}
+    </tbody></table></div>
+    <p class="small muted" style="margin:10px 0 0">Cores das células: verde a partir de 8, amarelo de 6 a 7,9, laranja abaixo de 6. "Dif." é a autoavaliação menos a nota recebida.</p>
+  </section>
+
+  <section class="card">
+    <h2>Autoavaliação × nota recebida</h2>
+    <p class="small muted" style="margin:-6px 0 12px">Cada ponto é uma pessoa. Acima da linha diagonal, a pessoa se avalia pior do que é vista; abaixo, se avalia melhor.</p>
+    ${scatter(rows.filter(r=>r.g!=null&&r.a!=null))}
+    ${rows.some(r=>r.g!=null&&r.a==null)?`<p class="small muted" style="margin:8px 0 0">Sem autoavaliação, fora do gráfico: ${rows.filter(r=>r.g!=null&&r.a==null).map(r=>esc(r.x.name)).join(', ')}.</p>`:''}
+  </section>`;
+}
+function scatter(pts){
+  if(!pts.length)return '<div class="empty">O gráfico aparece quando houver nota recebida e autoavaliação.</div>';
+  const vals=pts.flatMap(p=>[p.g,p.a]),lo=Math.max(0,Math.floor(Math.min(...vals))-1),hi=10;
+  const W=560,H=380,L=48,R=16,T=16,B=44,x=v=>L+(v-lo)/(hi-lo)*(W-L-R),y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  const ticks=[];for(let v=lo;v<=hi;v++)ticks.push(v);
+  return `<div class="scat"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de dispersão: autoavaliação no eixo horizontal, nota recebida no vertical">
+    ${ticks.map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" class="gl"/><line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${x(v)}" y="${H-B+16}" text-anchor="middle" class="tk">${v}</text><text x="${L-8}" y="${y(v)+4}" text-anchor="end" class="tk">${v}</text>`).join('')}
+    <line x1="${x(lo)}" y1="${y(lo)}" x2="${x(hi)}" y2="${y(hi)}" class="diag"/>
+    <text x="${x(lo)+8}" y="${T+14}" class="qd">Se avalia pior do que é visto</text>
+    <text x="${W-R-8}" y="${H-B-8}" text-anchor="end" class="qd">Se avalia melhor do que é visto</text>
+    <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" class="ax">Autoavaliação</text>
+    <text x="14" y="${(T+H-B)/2}" text-anchor="middle" class="ax" transform="rotate(-90 14 ${(T+H-B)/2})">Nota recebida</text>
+    ${pts.map(p=>`<g class="pt" tabindex="0" data-tip="${esc(p.x.name)} · recebida ${fmt(p.g)} · auto ${fmt(p.a)}"><circle cx="${x(p.a)}" cy="${y(p.g)}" r="14" class="hit"/><circle cx="${x(p.a)}" cy="${y(p.g)}" r="6" class="dot"/><text x="${x(p.a)+10}" y="${y(p.g)-8}" class="lb">${esc(initials(p.x.name))}</text></g>`).join('')}
+  </svg><div class="tip" id="scTip" hidden></div></div>`;
+}
+
 function vEquipe(){
   const u=me(),team=colabs().filter(x=>ledBy(u.id).some(m=>m.id===x.matrizId)&&x.id!==u.id)
     .sort((a,b)=>(overall(b.id)??-1)-(overall(a.id)??-1));
   const withSuc=team.filter(x=>sucDegrees(x.id).length).length;
   return `
-  ${hero('Liderança','Minha <em>equipe</em>','Resultado de cada pessoa do seu grupo de pares, comparado com a média de quem tem o mesmo cargo, e o grau sucessório definido pelo RH.')}
+  ${hero('Liderança','Minha <em>equipe</em>','Resultado de cada pessoa do seu grupo de pares, comparado com a média de quem tem o mesmo cargo, e o grau sucessório definido pelo RH. Você também pode adicionar pessoas à rede de cada colaborador.')}
   <div class="kpis">
     <div class="card kpi"><div class="n">${team.length}</div><div class="l">Pessoas na equipe</div></div>
     <div class="card kpi"><div class="n">${fmt(avg(team.map(x=>overall(x.id)).filter(v=>v!=null)))}</div><div class="l">Média da equipe</div></div>
@@ -890,8 +1194,10 @@ function vEquipe(){
       <div class="tm-h">${av(x)}<div class="info"><div class="name">${esc(x.name)}</div><div class="sub">${esc(cargoName(cargoOf(x)))}</div></div>
         <div class="tm-n"><b class="num">${fmt(g)}</b>${diffChip(pctDiff(g,cs.overall),true)}</div></div>
       <div class="tm-s">${sucChips(x.id,true)}</div>
+      <div class="tm-net"><span class="small"><b>${connections(x.id).length}</b> ${connections(x.id).length===1?'conexão':'conexões'} na rede${(()=>{const p=S.invites.filter(i=>(i.from===x.id||i.to===x.id)&&(i.status==='pendente'||i.status==='gestor')).length;return p?` · ${p} ${p===1?'convite pendente':'convites pendentes'}`:''})()}</span>
+        <button class="btn sm" data-act="leadadd" data-id="${x.id}" ${redeOpen()?'':'disabled'}>+ Adicionar à rede</button></div>
       <div class="tm-c">${CRIT.map(c=>{const v=critAvg(x.id,c.k),ref=cs.crit[c.k];return `<div class="tm-r"><span>${c.t}</span><div class="cbar"><div class="bar"><span style="width:${(v||0)/NMAX*100}%"></span></div>${ref!=null?`<i class="ref" style="left:${ref/NMAX*100}%"></i>`:''}</div><b class="num">${fmt(v)}</b></div>`}).join('')}</div>
-      <div class="small muted">Média dos ${esc(cargoName(cargoOf(x)))}: ${fmt(cs.overall)} · ${received(x.id).length} avaliações recebidas</div>
+      <div class="small muted">Autoavaliação: ${selfAvg(x.id)==null?'não feita':fmt(selfAvg(x.id))} · Média dos ${esc(cargoName(cargoOf(x)))}: ${fmt(cs.overall)} · ${received(x.id).length} avaliações recebidas</div>
     </section>`}).join('')||'<div class="empty">Ninguém no seu grupo de pares ainda.</div>'}</div>`;
 }
 
@@ -923,9 +1229,9 @@ function vPerfil(){
     <div class="stack">
       ${metricsBlock(u,vis,final)}
       <section class="card"><h2>Média por critério</h2>
-        ${vis.length?`<div class="legend small muted"><span><i class="lg-me"></i>Sua nota</span><span><i class="lg-ref"></i>Média dos ${esc(cargoName(cargoOf(u)))}</span></div>`+allComps.map(c=>{const v=compAvg(c),ref=cs.crit[c.k];return v==null?'':`<div class="comp2"><div class="cname"><strong>${c.t}</strong><div class="small muted">${c.d}</div></div>
-          <div class="cbar"><div class="bar"><span style="width:${v/NMAX*100}%"></span></div>${ref!=null?`<i class="ref" style="left:${ref/NMAX*100}%" title="Média do cargo: ${fmt(ref)}"></i>`:''}</div>
-          <div class="cval"><b class="num">${fmt(v)}</b><span class="small muted num">cargo ${fmt(ref)}</span>${diffChip(pctDiff(v,ref))}</div></div>`}).join('')
+        ${vis.length?`<div class="legend small muted"><span><i class="lg-me"></i>Como os outros te veem</span><span><i class="lg-self"></i>Sua autoavaliação</span><span><i class="lg-ref"></i>Média dos ${esc(cargoName(cargoOf(u)))}</span></div>`+allComps.map(c=>{const v=compAvg(c),ref=cs.crit[c.k];return v==null?'':`<div class="comp2"><div class="cname"><strong>${c.t}</strong><div class="small muted">${c.d}</div></div>
+          <div class="cbar"><div class="bar"><span style="width:${v/NMAX*100}%"></span></div>${ref!=null?`<i class="ref" style="left:${ref/NMAX*100}%" title="Média do cargo: ${fmt(ref)}"></i>`:''}${selfCrit(u.id,c.k)!=null?`<i class="self" style="left:${selfCrit(u.id,c.k)/NMAX*100}%" title="Sua autoavaliação: ${fmt(selfCrit(u.id,c.k))}"></i>`:''}</div>
+          <div class="cval"><b class="num">${fmt(v)}</b><span class="small muted num">auto ${fmt(selfCrit(u.id,c.k))} · cargo ${fmt(ref)}</span>${diffChip(pctDiff(v,ref))}</div></div>`}).join('')
         :`<div class="empty">Suas notas aparecem aqui quando você receber avaliações na etapa 2.</div>`}
         ${hiddenN?`<p class="small muted" style="margin:12px 0 0">${hiddenN} ${hiddenN===1?'avaliação aguarda':'avaliações aguardam'} mais respostas do mesmo grupo para manter o anonimato.</p>`:''}
       </section>
@@ -1001,8 +1307,8 @@ function vGeral(){
       <section class="card"><h2>Quem falta avaliar</h2>
         <div class="list">${late.map(x=>`<div class="row">${av(x.u)}<div class="info"><div class="name">${esc(x.u.name)}</div><div class="prog small"><div class="bar"><span style="width:${x.d/x.t*100}%"></span></div><span class="num">${x.d}/${x.t}</span></div></div></div>`).join('')||'<div class="empty">Todos concluíram.</div>'}</div>
       </section>
-      ${(()=>{const rec=S.invites.filter(i=>i.status==='recusado').sort((a,b)=>(b.respAt||0)-(a.respAt||0));return `<section class="card"><h2>Convites recusados <span class="chip">${rec.length}</span></h2>
-        ${rec.length?`<div class="list">${rec.slice(0,6).map(i=>`<div class="row" style="align-items:flex-start">${av(U(i.to),'sm')}<div class="info" style="white-space:normal"><div class="name" style="white-space:normal">${esc(U(i.to).name)} recusou ${esc(U(i.from).name)}</div><div class="sub" style="white-space:normal">${i.reason?esc(reasonText(i)):'Sem motivo informado'}${i.respAt?' · '+ago(i.respAt):''}</div></div></div>`).join('')}</div>`:'<div class="empty">Nenhuma recusa até agora.</div>'}
+      ${(()=>{const rec=S.invites.filter(i=>i.status==='recusado'||i.status==='reprovado').sort((a,b)=>(b.respAt||0)-(a.respAt||0));return `<section class="card"><h2>Recusas e não aprovações <span class="chip">${rec.length}</span></h2>
+        ${rec.length?`<div class="list">${rec.slice(0,6).map(i=>`<div class="row" style="align-items:flex-start">${av(U(i.status==='reprovado'&&U(i.approver)?i.approver:i.to),'sm')}<div class="info" style="white-space:normal"><div class="name" style="white-space:normal">${i.status==='reprovado'?`${esc(U(i.approver)?U(i.approver).name:'Gestor')} não aprovou ${esc(U(i.from).name)} → ${esc(U(i.to).name)}`:`${esc(U(i.to).name)} recusou ${esc(U(i.from).name)}`}</div><div class="sub" style="white-space:normal">${i.reason?esc(reasonText(i)):'Sem motivo informado'}${i.respAt?' · '+ago(i.respAt):''}</div></div></div>`).join('')}</div>`:'<div class="empty">Nenhuma recusa ou não aprovação até agora.</div>'}
       </section>`})()}
       <section class="card"><h2>Demonstração</h2>
         <p class="muted small" style="margin:0 0 12px">Simule respostas para ver resultados e perfis preenchidos.</p>
@@ -1103,7 +1409,7 @@ function vSucessao(){
 
 function vResultados(){
   const rows=colabs().map(u=>{const r=received(u.id),by=k=>avg(r.filter(e=>e.type===k).map(scoreOf));
-    const g=overall(u.id);return {u,n:r.length,rede:by('rede'),matriz:by('matriz'),lider:by('equipe'),equipe:by('lider'),g,p:pctDiff(g,cargoStats(cargoOf(u),u.id).overall)}})
+    const g=overall(u.id);return {u,n:r.length,auto:selfAvg(u.id),rede:by('rede'),matriz:by('matriz'),lider:by('equipe'),equipe:by('lider'),g,p:pctDiff(g,cargoStats(cargoOf(u),u.id).overall)}})
     .filter(x=>resultTab==='todos'||x.u.matrizId===resultTab||ledBy(x.u.id).some(m=>m.id===resultTab))
     .sort((a,b)=>(b.g??-1)-(a.g??-1));
   return `
@@ -1114,10 +1420,10 @@ function vResultados(){
   <section class="card" style="margin-bottom:20px"><h2>Média por critério e cargo</h2><div class="tw" style="box-shadow:none"><table><thead><tr><th>Cargo</th>${CRIT.map(c=>`<th class="num">${c.t}</th>`).join('')}<th class="num">Geral</th></tr></thead><tbody>
     ${CARGOS.map(c=>{const st=cargoStats(c.k,null);return `<tr><td><strong>${c.t}</strong></td>${CRIT.map(k=>`<td class="num">${fmt(st.crit[k.k])}</td>`).join('')}<td class="num"><b>${fmt(st.overall)}</b></td></tr>`}).join('')}
   </tbody></table></div></section>
-  <div class="tw"><table><thead><tr><th>Pessoa</th><th class="num">Rede</th><th class="num">Pares</th><th class="num">Do líder</th><th class="num">Da equipe</th><th class="num">Geral</th><th class="num">vs. cargo</th><th>Grau sucessório</th><th class="num">Respostas</th></tr></thead><tbody>
+  <div class="tw"><table><thead><tr><th>Pessoa</th><th class="num">Rede</th><th class="num">Pares</th><th class="num">Do líder</th><th class="num">Da equipe</th><th class="num">Geral</th><th class="num">Auto</th><th class="num">vs. cargo</th><th>Grau sucessório</th><th class="num">Respostas</th></tr></thead><tbody>
   ${rows.map(x=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(x.u,'sm')}<div><strong>${esc(x.u.name)}</strong><div class="small muted">${esc(sub(x.u))} · ${esc(cargoName(cargoOf(x.u)))}</div></div></div></td>
     <td class="num">${fmt(x.rede)}</td><td class="num">${fmt(x.matriz)}</td><td class="num">${fmt(x.lider)}</td><td class="num">${fmt(x.equipe)}</td>
-    <td class="num">${x.g==null?'–':`<span class="chip ${x.g>=8?'good':x.g<6?'orange':'yellow'}">${fmt(x.g)}</span>`}</td><td class="num">${diffChip(x.p)}</td><td>${sucChips(x.u.id,false)||'<span class="muted">–</span>'}</td><td class="num">${x.n}</td></tr>`).join('')}
+    <td class="num">${x.g==null?'–':`<span class="chip ${x.g>=8?'good':x.g<6?'orange':'yellow'}">${fmt(x.g)}</span>`}</td><td class="num">${fmt(x.auto)}</td><td class="num">${diffChip(x.p)}</td><td>${sucChips(x.u.id,false)||'<span class="muted">–</span>'}</td><td class="num">${x.n}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 
@@ -1135,9 +1441,8 @@ document.addEventListener('click',e=>{
     case 'aprall':case 'aprsel':{const ids=a.dataset.act==='aprall'?approvals().map(i=>i.id):[...aprSel];
       ids.forEach(x=>{const iv=S.invites.find(i=>i.id===x);if(iv&&iv.status==='gestor'){iv.status='pendente';iv.approvedAt=Date.now()}});
       aprSel.clear();toast(`${ids.length} ${ids.length===1?'convite aprovado':'convites aprovados'}`);break}
-    case 'rejsel':{const ids=[...aprSel];ids.forEach(x=>{const iv=S.invites.find(i=>i.id===x);if(iv&&iv.status==='gestor'){iv.status='reprovado';iv.respAt=Date.now();iv.seen=false}});
-      aprSel.clear();toast(`${ids.length} ${ids.length===1?'convite não aprovado':'convites não aprovados'}`);break}
-    case 'reject':{const iv=S.invites.find(i=>i.id===id);iv.status='reprovado';iv.respAt=Date.now();iv.seen=false;toast('Convite não aprovado');break}
+    case 'rejsel':openReject([...aprSel]);return;
+    case 'reject':if(nOpen){nOpen=false;markSeen();render()}openReject([id]);return;
     case 'accept':{const iv=S.invites.find(i=>i.id===id);iv.status='aceito';iv.respAt=Date.now();iv.seen=false;toast('Conexão aceita: '+U(iv.from).name+' entrou na sua rede');break}
     case 'decline':if(nOpen){nOpen=false;markSeen();render()}openDecline(id);return;
     case 'bell':if(nOpen)markSeen();nOpen=!nOpen;break;
@@ -1151,7 +1456,14 @@ document.addEventListener('click',e=>{
     case 'askdel':delMatriz=id;break;
     case 'canceldel':delMatriz=null;break;
     case 'delm':S.matrizes=S.matrizes.filter(m=>m.id!==id);S.users.forEach(x=>{if(x.matrizId===id)x.matrizId=null});delMatriz=null;toast('Grupo excluído');break;
+    case 'evback':closeEvalConfirm();pendingEval=null;return;
+    case 'evsend':{const p=pendingEval;closeEvalConfirm();if(!p||evalOf(u.id,p.to))return;
+      S.evals.push({from:u.id,...p});pendingEval=null;document.getElementById('modal').innerHTML='';toast(p.type==='auto'?'Autoavaliação enviada':'Avaliação enviada');break}
     case 'rtab':resultTab=a.dataset.k;break;
+    case 'balgrp':balGrp=a.dataset.k;break;
+    case 'nbgrp':nbGrp=a.dataset.k;break;
+
+    case 'leadadd':if(!redeOpen())return;openLeaderAdd(id);return;
     case 'rmsuc':{const x=sucOf(id);x[a.dataset.k]=x[a.dataset.k].filter(p=>p!==a.dataset.p);toast(`${U(a.dataset.p).name} removido(a) de ${SUC.find(g=>g.k===a.dataset.k).t}`);break}
     case 'skip':skipped.add(id);break;
     default:return;
@@ -1166,20 +1478,34 @@ document.addEventListener('change',e=>{
   if(t.id==='aprAll'){approvals().forEach(i=>t.checked?aprSel.add(i.id):aprSel.delete(i.id));render();return}
   if(t.classList&&t.classList.contains('aprck')){t.checked?aprSel.add(t.dataset.id):aprSel.delete(t.dataset.id);render();return}
   if(t.name==='reason'){const e=document.getElementById('rerr');if(e)e.hidden=true;const l=document.getElementById('rnotelbl'),n=document.getElementById('rnote'),o=t.value==='outro';if(l)l.textContent=o?'Descreva o motivo (obrigatório)':'Detalhes (opcional)';if(n)n.placeholder=o?'Explique por que está recusando':'Conte um pouco mais, se quiser';return}
+  if(t.id==='lperson'||(t.name==='rel'&&t.closest('#leadAddForm'))){const e=document.getElementById('lerr');if(e)e.hidden=true;return}
   if(t.name==='rel'){const e=document.getElementById('relerr');if(e)e.hidden=true;return}
   if(t.dataset.act==='setleader'){M(t.dataset.id).leaderId=t.value||null;save();render();toast('Líder atualizado')}
+  if(t.id==='balSort'){balSort=t.value;render();return}
+  if(t.dataset.goal){const v=t.value.trim();if(v===''){delete S.goals[t.dataset.goal]}else{const n=Number(v.replace(',','.'));if(isNaN(n)||n<0||n>10){toast('A nota de metas vai de 0 a 10');t.value=S.goals[t.dataset.goal]==null?'':String(S.goals[t.dataset.goal]).replace('.',',');return}S.goals[t.dataset.goal]=Math.round(n*10)/10}
+    save();const y=S.goals[t.dataset.goal],f=overall(t.dataset.goal);
+    toast(y==null?`Nota de metas de ${U(t.dataset.goal).name.split(' ')[0]} removida`:`${U(t.dataset.goal).name.split(' ')[0]}: metas ${fmt(y)}${f!=null?` → bloco ${BOX[band(y,S.nbCuts.y)][band(f,S.nbCuts.x)].n} · ${BOX[band(y,S.nbCuts.y)][band(f,S.nbCuts.x)].t}`:''}`);render();return}
+  if(t.id==='importFile'){const file=t.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{document.getElementById('importText').value=r.result;toast('Arquivo carregado. Confira e clique em Importar notas')};r.readAsText(file);return}
   if(t.dataset.act==='setsuc'){if(!t.value)return;const x=sucOf(t.dataset.id);if(!SUC.some(g=>x[g.k].includes(t.value)))x[t.dataset.k].push(t.value);save();render();toast(`${U(t.value).name} adicionado(a) como ${SUC.find(g=>g.k===t.dataset.k).t}`);return}
   if(t.dataset.act==='setcargo'){U(t.dataset.id).cargo=t.value;save();render();toast('Cargo atualizado');return}
   if(t.dataset.act==='setmatriz'){U(t.dataset.id).matrizId=t.value||null;save();render();toast('Grupo de pares atualizado')}
 });
 document.addEventListener('input',e=>{
   if(e.target.closest&&e.target.closest('#evalForm')){evProgress();return}
-  const t=e.target;if(t.id!=='q'&&t.id!=='pq'&&t.id!=='sucq')return;
-  const pos=t.selectionStart;if(t.id==='q')q=t.value;else if(t.id==='sucq')sucQ=t.value;else pq=t.value;
+  const t=e.target;if(t.id!=='q'&&t.id!=='pq'&&t.id!=='sucq'&&t.id!=='nbq')return;
+  const pos=t.selectionStart;if(t.id==='q')q=t.value;else if(t.id==='sucq')sucQ=t.value;else if(t.id==='nbq')nbQ=t.value;else pq=t.value;
   const idf=t.id;render();const el=document.getElementById(idf);el.focus();el.setSelectionRange(pos,pos);
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,d=new FormData(f);
+  if(f.id==='rejectForm'){
+    const reason=d.get('reason'),note=(d.get('note')||'').trim(),err=document.getElementById('rerr');
+    if(!reason){err.textContent='Escolha uma justificativa.';err.hidden=false;return}
+    if(reason==='outro'&&note.length<5){err.textContent='Descreva a justificativa em pelo menos 5 caracteres.';err.hidden=false;document.getElementById('rnote').focus();return}
+    const ids=f.dataset.ids.split(',');let n=0;
+    ids.forEach(x=>{const iv=S.invites.find(i=>i.id===x);if(iv&&iv.status==='gestor'){Object.assign(iv,{status:'reprovado',reason,reasonNote:note,respAt:Date.now(),seen:false});aprSel.delete(x);n++}});
+    document.getElementById('modal').innerHTML='';toast(`${n} ${n===1?'convite não aprovado':'convites não aprovados'}. Quem enviou vai ver a justificativa.`);
+  }
   if(f.id==='declineForm'){
     const reason=d.get('reason'),note=(d.get('note')||'').trim(),err=document.getElementById('rerr');
     if(!reason){err.textContent='Escolha um motivo para a recusa.';err.hidden=false;return}
@@ -1188,6 +1514,21 @@ document.addEventListener('submit',e=>{
     if(iv&&iv.status==='pendente'){Object.assign(iv,{status:'recusado',reason,reasonNote:note,respAt:Date.now(),seen:false})}
     document.getElementById('modal').innerHTML='';toast(`Convite recusado. ${U(iv.from).name} vai ver o motivo.`);
   }
+  if(f.id==='leadAddForm'){
+    const to=d.get('person'),rel=d.get('rel'),mid=f.dataset.m,err=document.getElementById('lerr');
+    if(!to){err.textContent='Escolha a pessoa que vai entrar na rede.';err.hidden=false;return}
+    if(!rel){err.textContent='Escolha se é cliente interno ou fornecedor interno.';err.hidden=false;return}
+    if(!redeOpen()||pairOpen(mid,to)){document.getElementById('modal').innerHTML='';return}
+    S.invites.push({id:uid(),from:mid,to,rel,status:'pendente',approver:S.session,approvedAt:Date.now(),addedBy:S.session,addSeen:false,at:Date.now()});
+    document.getElementById('modal').innerHTML='';
+    toast(`${U(to).name} foi convidado(a) para a rede de ${U(mid).name.split(' ')[0]}. ${U(mid).name.split(' ')[0]} foi avisado(a).`);
+  }
+  if(f.id==='cutsForm'){const g=k=>Number(String(d.get(k)).replace(',','.'));const x=[g('x0'),g('x1')],y=[g('y0'),g('y1')];
+    if([...x,...y].some(v=>isNaN(v)||v<0||v>10)||x[0]>=x[1]||y[0]>=y[1]){toast('Use valores de 0 a 10, com o primeiro corte menor que o segundo');return}
+    S.nbCuts={x,y};toast('Cortes atualizados');}
+  if(f.id==='importForm'){const res=parseGoals(d.get('text')||'');res.ok.forEach(([id,v])=>S.goals[id]=v);
+    importMsg=`<b>${res.ok.length} ${res.ok.length===1?'nota importada':'notas importadas'}.</b>`+(res.notFound.length?` E-mail não encontrado: ${res.notFound.map(esc).join(', ')}.`:'')+(res.bad.length?` Nota inválida (precisa ser de 0 a 10): ${res.bad.map(esc).join(', ')}.`:'');
+    toast(`${res.ok.length} ${res.ok.length===1?'nota importada':'notas importadas'}`);}
   if(f.id==='inviteForm'){
     const rel=d.get('rel'),to=f.dataset.to,u=me();
     if(!rel){document.getElementById('relerr').hidden=false;return}
@@ -1203,9 +1544,9 @@ document.addEventListener('submit',e=>{
     const comment=d.get('comment').trim();
     if(comment.length<MIN_FINAL){document.getElementById('cmerr').hidden=false;bad=bad||f.querySelector('.final')}
     if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});toast(Object.keys(scores).length<5?'Responda os 5 critérios':'O comentário geral é obrigatório');return}
-    const ex=evalOf(me().id,f.dataset.to),cargo=cargoOf(U(f.dataset.to));
-    if(ex)Object.assign(ex,{scores,notes,comment,type,cargo});else S.evals.push({from:me().id,to:f.dataset.to,type,cargo,scores,notes,comment});
-    document.getElementById('modal').innerHTML='';toast('Avaliação enviada');
+    if(evalOf(me().id,f.dataset.to)||(f.dataset.to===me().id&&type!=='auto'))return;
+    pendingEval={to:f.dataset.to,type,cargo:cargoOf(U(f.dataset.to)),scores,notes,comment};
+    showEvalConfirm();return;
   }
   if(f.id==='profileForm'){const n=d.get('name').trim();if(!n){toast('Digite um nome');return}me().name=n;toast('Perfil salvo')}
   if(f.id==='periodForm'){S.rede={start:d.get('start'),days:Math.max(1,parseInt(d.get('days'))||40)};toast('Período da rede salvo')}
@@ -1217,21 +1558,33 @@ document.addEventListener('submit',e=>{
   }
   save();render();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('modal').innerHTML='';if(nOpen){nOpen=false;markSeen();render()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('evConfirm')){closeEvalConfirm();pendingEval=null;return}
+  if(e.key==='Escape'){document.getElementById('modal').innerHTML='';if(nOpen){nOpen=false;markSeen();render()}}});
 
 const COMMENTS=['Sempre disposta a ajudar quando o time aperta. Pode compartilhar mais o andamento das entregas.','Comunica bem as prioridades da semana e escuta o time antes de decidir.','Traz soluções antes de o problema crescer. Poderia delegar mais.','Muito respeitoso nas reuniões e atento ao cliente. Pode arriscar mais ideias novas.'];
 const NOTES={res:'Manteve a calma no fechamento do trimestre.',cri:'Propôs um jeito novo de organizar a fila de pedidos.',pro:'Avisou do atraso do fornecedor antes de virar problema.',col:'Ajudou outra área durante a migração do sistema.',emp:'Ouviu o cliente com paciência antes de sugerir algo.'};
 function simulate(skip=[],rnd=Math.random){
+  /* cada pessoa tem um 'nível' próprio, para as notas de exemplo variarem entre faixas */
+  const lvl={};colabs().forEach(x=>lvl[x.id]=4.6+rnd()*5);
   colabs().forEach(u=>{if(skip.includes(u.id))return;targets(u.id).forEach(({user,type})=>{
     if(evalOf(u.id,user.id)||rnd()<.15)return;
-    const base=5.2+rnd()*4,scores={};
+    const base=lvl[user.id]+(rnd()-.5)*1.2,scores={};
     const notes={};CRIT.forEach(c=>{scores[c.k]=rnd()<.07?null:Math.max(0,Math.min(10,Math.round(base+(rnd()-.5)*3.2)));if(rnd()<.2)notes[c.k]=NOTES[c.k]});
     S.evals.push({from:u.id,to:user.id,type,cargo:cargoOf(user),scores,notes,comment:COMMENTS[Math.floor(rnd()*COMMENTS.length)]});
-  })});
+  });
+    if(!selfEval(u.id)&&rnd()<.85){const b=6+rnd()*3.5,sc={};CRIT.forEach(c=>sc[c.k]=Math.max(0,Math.min(10,Math.round(b+(rnd()-.5)*2.4))));
+      S.evals.push({from:u.id,to:u.id,type:'auto',cargo:cargoOf(u),scores:sc,notes:{},comment:'Me vejo comprometido(a) com o time e quero melhorar minha organização.'})}
+  });
 }
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* Avaliações de exemplo para os resultados aparecerem; a Ana fica livre para testar o formulário */
-if(!S.seeded){simulate(['u1'],rng(360));S.succession.l3={emergencial:['u8'],imediato:[],preparacao:['u11','u9']};S.seeded=true;save()}
+if(!S.seeded){simulate(['u1'],rng(360));S.succession.l3={emergencial:['u8'],imediato:[],preparacao:['u11','u9']};
+  S.goals={u1:6.8,u2:9.1,u3:8.4,u4:5.2,u5:7.5,u6:8.8,u7:6.1,u8:9.4,u9:4.9,u10:7.2,l1:8.1,l2:5.8};S.seeded=true;save()}
+/* Dica (tooltip) do gráfico de dispersão */
+function showTip(g,ev){const tip=document.getElementById('scTip');if(!tip)return;const box=g.closest('.scat').getBoundingClientRect(),c=g.querySelector('.dot').getBoundingClientRect();tip.textContent=g.dataset.tip;tip.hidden=false;tip.style.left=Math.min(box.width-10,Math.max(10,c.left-box.left+c.width/2))+'px';tip.style.top=(c.top-box.top-10)+'px'}
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.pt');if(g)showTip(g)});
+document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.pt');if(g)showTip(g)});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.pt')){const t=document.getElementById('scTip');if(t)t.hidden=true}});
 render();
 </script>
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>

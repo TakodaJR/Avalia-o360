@@ -60,7 +60,14 @@ create table public.convites (
   motivo_detalhe text check (char_length(motivo_detalhe) <= 300),
   constraint recusa_com_motivo check (status <> 'recusado' or (motivo_recusa is not null
     and (motivo_recusa <> 'outro' or char_length(btrim(coalesce(motivo_detalhe,''))) >= 5))),
-  visto_remetente boolean not null default false,   -- notificação de resposta já vista por quem convidou
+  -- justificativa do líder ao não aprovar; "outro" exige descrição
+  motivo_gestor text check (motivo_gestor in ('sem_relacao','relacao','ja_avalia','outro')),
+  motivo_gestor_detalhe text check (char_length(motivo_gestor_detalhe) <= 300),
+  constraint reprovacao_com_justificativa check (status <> 'reprovado' or (motivo_gestor is not null
+    and (motivo_gestor <> 'outro' or char_length(btrim(coalesce(motivo_gestor_detalhe,''))) >= 5))),
+  visto_remetente boolean not null default false,
+  adicionado_por uuid references public.profiles(id) on delete set null,  -- preenchido quando o líder adicionou à rede do colaborador
+  visto_colaborador boolean not null default true,  -- aviso "seu líder adicionou alguém à sua rede"    -- notificação de resposta já vista por quem convidou
   criado_em   timestamptz not null default now(),
   check (de_id <> para_id)
 );
@@ -75,7 +82,7 @@ create table public.avaliacoes (
   ciclo_id    uuid not null references public.ciclos(id) on delete cascade,
   avaliador_id uuid not null references public.profiles(id) on delete cascade,
   avaliado_id uuid not null references public.profiles(id) on delete cascade,
-  tipo        text not null check (tipo in ('rede','matriz','lider','equipe')),
+  tipo        text not null check (tipo in ('rede','matriz','lider','equipe','auto')),  -- 'auto' = autoavaliação
   cargo_avaliado text not null,          -- cargo de quem foi avaliado no momento da resposta
   notas       jsonb not null,             -- {"res":8,"cri":10,"pro":null,"col":7,"emp":9}
   comentarios_criterio jsonb not null default '{}'::jsonb,  -- opcionais, por critério
@@ -86,7 +93,8 @@ create table public.avaliacoes (
   -- cada critério: inteiro de 0 a 10, ou null ("Em branco", fica fora das médias)
   constraint avaliacoes_notas_0a10 check (not jsonb_path_exists(notas,
     '$.* ? (@.type() != "null" && (@.type() != "number" || @ < 0 || @ > 10 || @.floor() != @))')),
-  check (avaliador_id <> avaliado_id)
+  -- autoavaliação é a única em que avaliador e avaliado são a mesma pessoa
+  constraint avaliacoes_auto_check check ((avaliador_id = avaliado_id) = (tipo = 'auto'))
 );
 
 -- Plano de sucessão: várias pessoas por grau, uma linha por pessoa.
@@ -174,6 +182,7 @@ language sql stable security definer set search_path = public as $$
   with a as (select * from profiles where id = avaliador),
        b as (select * from profiles where id = avaliado)
   select case
+    when avaliador = avaliado then 'auto'
     when exists (select 1 from a join matrizes m on m.id = a.matriz_id where m.lider_id = avaliado) then 'lider'
     when exists (select 1 from b join matrizes m on m.id = b.matriz_id where m.lider_id = avaliador) then 'equipe'
     when exists (select 1 from a, b where a.matriz_id is not null and a.matriz_id = b.matriz_id) then 'matriz'
@@ -240,13 +249,17 @@ create policy sucessao_admin on sucessao for all to authenticated using (is_admi
 -- Se quem envia não tem líder, ou se o líder é a própria pessoa convidada, vai direto para "pendente".
 create or replace function public.definir_aprovador() returns trigger
 language plpgsql security definer set search_path = public as $$
-declare g uuid;
+declare g uuid; eu uuid := meu_id();
 begin
   select m.lider_id into g from profiles p join matrizes m on m.id = p.matriz_id where p.id = new.de_id;
-  if g is null or g = new.de_id or g = new.para_id then
-    new.aprovador_id := null; new.status := 'pendente'; new.aprovado_em := now();
+  if eu is not null and eu <> new.de_id and eu = g then
+    -- o próprio líder está adicionando à rede do colaborador: já aprovado, e o colaborador é avisado
+    new.aprovador_id := g; new.status := 'pendente'; new.aprovado_em := now();
+    new.adicionado_por := g; new.visto_colaborador := false;
+  elsif g is null or g = new.de_id or g = new.para_id then
+    new.aprovador_id := null; new.status := 'pendente'; new.aprovado_em := now(); new.adicionado_por := null;
   else
-    new.aprovador_id := g; new.status := 'aguardando_gestor';
+    new.aprovador_id := g; new.status := 'aguardando_gestor'; new.adicionado_por := null;
   end if;
   return new;
 end $$;
@@ -257,8 +270,12 @@ create trigger convite_aprovador before insert on public.convites
 create policy convites_ler on convites for select to authenticated
   using (de_id = meu_id() or aprovador_id = meu_id() or is_admin()
          or (para_id = meu_id() and status <> 'aguardando_gestor'));
+-- Quem pode criar convite: a própria pessoa, ou o líder dela (adicionando à rede do colaborador)
 create policy convites_enviar on convites for insert to authenticated
-  with check (de_id = meu_id() and rede_aberta() and ciclo_id = ciclo_atual());
+  with check (rede_aberta() and ciclo_id = ciclo_atual()
+    and (de_id = meu_id()
+         or exists (select 1 from profiles p join matrizes m on m.id = p.matriz_id
+                    where p.id = de_id and m.lider_id = meu_id())));
 -- Gestor aprova ou não aprova
 create policy convites_gestor on convites for update to authenticated
   using (aprovador_id = meu_id() and status = 'aguardando_gestor' and rede_aberta())
@@ -271,7 +288,9 @@ create policy convites_responder on convites for update to authenticated
 create or replace function public.marcar_notificacoes_vistas() returns void
 language sql security definer set search_path = public as $$
   update convites set visto_remetente = true
-  where de_id = meu_id() and status in ('aceito','recusado','reprovado') and not visto_remetente;
+   where de_id = meu_id() and status in ('aceito','recusado','reprovado') and not visto_remetente;
+  update convites set visto_colaborador = true
+   where de_id = meu_id() and adicionado_por is not null and not visto_colaborador;
 $$;
 -- Registra a hora da aprovação e da resposta
 create or replace function public.carimbar_convite() returns trigger
@@ -305,9 +324,17 @@ create policy aval_ler_proprias on avaliacoes for select to authenticated
 create policy aval_enviar on avaliacoes for insert to authenticated
   with check (avaliador_id = meu_id() and avaliacao_aberta() and ciclo_id = ciclo_atual()
               and tipo = tipo_relacao(meu_id(), avaliado_id));
-create policy aval_editar on avaliacoes for update to authenticated
-  using (avaliador_id = meu_id() and avaliacao_aberta())
-  with check (avaliador_id = meu_id() and tipo = tipo_relacao(meu_id(), avaliado_id));
+-- Avaliação enviada é definitiva: não existe regra de alteração, e esta trava bloqueia update/delete pelo app
+create or replace function public.bloquear_alteracao_avaliacao() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if current_setting('role', true) = 'authenticated' then
+    raise exception 'Avaliação já enviada não pode ser alterada.';
+  end if;
+  return coalesce(new, old);
+end $$;
+create trigger avaliacao_definitiva before update or delete on public.avaliacoes
+  for each row execute function public.bloquear_alteracao_avaliacao();
 -- O cargo usado nas perguntas é sempre o cargo atual de quem é avaliado
 create or replace function public.carimbar_cargo() returns trigger
 language plpgsql security definer set search_path = public as $$
@@ -336,7 +363,7 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   if not pode_ver_resultado(pessoa) then raise exception 'Sem permissão'; end if;
   return query
-  with r as (select a.tipo, a.notas from avaliacoes a where a.avaliado_id = pessoa and a.ciclo_id = ciclo_atual()),
+  with r as (select a.tipo, a.notas from avaliacoes a where a.avaliado_id = pessoa and a.ciclo_id = ciclo_atual() and a.tipo <> 'auto'),
        g as (select r.tipo, count(*)::int n from r group by r.tipo),
        vis as (select r.* from r join g on g.tipo = r.tipo
                where pessoa is distinct from meu_id() or g.tipo = 'equipe' or g.n >= 2)
@@ -354,7 +381,7 @@ language sql stable security definer set search_path = public as $$
     select p.id, p.cargo, kv.key crit, avg(kv.value::numeric) m
     from avaliacoes a join profiles p on p.id = a.avaliado_id
     cross join lateral jsonb_each_text(a.notas) kv
-    where a.ciclo_id = ciclo_atual() and p.id is distinct from exceto
+    where a.ciclo_id = ciclo_atual() and a.tipo <> 'auto' and p.id is distinct from exceto
     group by p.id, p.cargo, kv.key)
   select por_pessoa.cargo, crit, round(avg(m), 2), count(distinct id)::int from por_pessoa group by por_pessoa.cargo, crit;
 $$;
@@ -367,10 +394,22 @@ begin
   if not pode_ver_resultado(pessoa) then raise exception 'Sem permissão'; end if;
   return query
   select a.comentario, a.comentarios_criterio from avaliacoes a
-  where a.avaliado_id = pessoa and a.ciclo_id = ciclo_atual()
+  where a.avaliado_id = pessoa and a.ciclo_id = ciclo_atual() and a.tipo <> 'auto'
     and (pessoa is distinct from meu_id() or a.tipo = 'equipe' or (select count(*) from avaliacoes b
          where b.avaliado_id = a.avaliado_id and b.ciclo_id = a.ciclo_id and b.tipo = a.tipo) >= 2)
   order by random();
+end $$;
+
+-- Autoavaliação de uma pessoa (fora das médias): vista por ela mesma, pelo líder dela e pelo RH
+create or replace function public.autoavaliacao(pessoa uuid)
+returns table (criterio text, nota numeric, comentario text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not pode_ver_resultado(pessoa) then raise exception 'Sem permissão'; end if;
+  return query
+  select kv.key, kv.value::numeric, a.comentario from avaliacoes a
+  cross join lateral jsonb_each_text(a.notas) kv
+  where a.avaliado_id = pessoa and a.avaliador_id = pessoa and a.tipo = 'auto' and a.ciclo_id = ciclo_atual();
 end $$;
 
 -- Graus sucessórios das pessoas da minha equipe (para líderes) ou de todos (RH)
@@ -410,9 +449,34 @@ values ('Joaquim Rabaço', 'joaquim.rabaco@takodadatacenters.com', 'admin', 'lid
 revoke execute on all functions in schema public from public, anon;
 -- Funções de gatilho não são chamadas diretamente por ninguém
 revoke execute on function public.novo_usuario(), public.proteger_perfil(), public.definir_aprovador(),
-  public.carimbar_convite(), public.carimbar_cargo(), public.travar_relacao() from authenticated;
+  public.carimbar_convite(), public.carimbar_cargo(), public.travar_relacao(), public.bloquear_alteracao_avaliacao() from authenticated;
 grant execute on function public.meu_id(), public.is_admin(), public.avaliacao_aberta(), public.etapa_atual(),
   public.rede_aberta(), public.ciclo_atual(), public.tipo_relacao(uuid, uuid), public.pode_ver_resultado(uuid),
   public.resultado_pessoa(uuid), public.medias_cargo(uuid), public.comentarios_pessoa(uuid),
-  public.sucessao_visivel(), public.marcar_notificacoes_vistas() to authenticated;
+  public.sucessao_visivel(), public.marcar_notificacoes_vistas(), public.autoavaliacao(uuid) to authenticated;
 alter default privileges in schema public revoke execute on functions from public, anon;
+
+-- ---------- 9 Box: notas das metas anuais (somente RH) ----------
+-- Eixo vertical: nota das metas anuais (0 a 10), lançada pelo RH. Eixo horizontal: Feedback 360 (nota recebida).
+create table public.metas (
+  ciclo_id      uuid not null references public.ciclos(id) on delete cascade,
+  pessoa_id     uuid not null references public.profiles(id) on delete cascade,
+  nota          numeric(3,1) not null check (nota between 0 and 10),
+  lancado_por   uuid references public.profiles(id) on delete set null,
+  atualizado_em timestamptz not null default now(),
+  primary key (ciclo_id, pessoa_id)
+);
+alter table public.metas enable row level security;
+create policy metas_rh on public.metas for all to authenticated using (is_admin()) with check (is_admin());
+
+create or replace function public.carimbar_meta() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin new.lancado_por := meu_id(); new.atualizado_em := now(); return new; end $$;
+create trigger meta_carimbo before insert or update on public.metas
+  for each row execute function public.carimbar_meta();
+revoke execute on function public.carimbar_meta() from public, anon, authenticated;
+
+-- Cortes das faixas da 9 Box, por ciclo (o RH ajusta)
+alter table public.ciclos
+  add column corte_360 numeric[] not null default '{6,8}',
+  add column corte_metas numeric[] not null default '{6,8}';
