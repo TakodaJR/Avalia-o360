@@ -1,39 +1,29 @@
-# Rede 360
+# Rede 360 · Feedback 360 Takoda (versão oficial)
 
-Avaliação 360 com montagem de rede (convites com aprovação do gestor), avaliação por
-pares, líder e rede, plano de sucessão e painel do RH.
+App de uma página (`index.html`) ligado ao Supabase. Publicado pelo Vercel a partir deste repositório.
 
-> **Status: beta de demonstração.** Esta versão roda inteira no navegador, com dados
-> de exemplo salvos só no navegador de quem abre. A ligação com o Supabase (login real
-> e dados compartilhados) é a próxima etapa.
+## Login
+- **Entrar com Google** (conta @takodadatacenters.com) ou **link por e-mail**.
+- Só entra quem está cadastrado na tabela `profiles` (lista oficial do RH). O banco recusa qualquer outro e-mail.
+- Quem tem `papel = admin` vê o seletor **Meu Rede 360 / Painel do RH**.
 
-## Estrutura
+## Configuração (uma vez)
+1. **Google Cloud** (não precisa do TI; qualquer conta Google serve): em console.cloud.google.com, criar o projeto "Rede 360" →
+   *Google Auth Platform / Tela de consentimento OAuth*: público **Externo**, nome "Rede 360", seu e-mail de suporte →
+   *Clientes → Criar cliente* → Aplicativo da Web → URI de redirecionamento autorizado:
+   `https://uensfxlbwiwmdiucaukx.supabase.co/auth/v1/callback` → copiar o ID e a chave secreta →
+   em *Público*, clicar em **Publicar aplicativo** (só usa nome e e-mail, não precisa de verificação do Google).
+   Quem pode entrar continua sendo decidido pelo banco: só a lista do RH.
+2. **Supabase → Authentication → Sign In / Providers → Google**: ligar e colar ID do cliente e chave secreta.
+3. **Supabase → Authentication → URL Configuration**: em *Site URL* e *Redirect URLs*, colocar o endereço do Vercel (ex.: `https://rede360.vercel.app`).
+4. (Opcional, para o link por e-mail) **Authentication → Emails → SMTP**: configurar um serviço de envio (ex.: Brevo). Sem isso, use só o Google.
 
-| Arquivo | O que é |
-|---|---|
-| `index.html` | O app inteiro (telas, regras e dados de exemplo) |
-| `favicon.png` | Ícone do Rede 360 |
-| `supabase/schema.sql` | Estrutura do banco, regras de acesso e perguntas da avaliação (já aplicada no projeto `rede360-teste`) |
+## Banco
+- `supabase/schema_base.sql`: estrutura base.
+- `supabase/migracao_perguntas_executivos.sql` e `supabase/migracao_v2.sql`: já aplicadas no projeto `rede360-teste`. Para um projeto novo, rode na ordem: base → perguntas/executivos → v2.
 
-## Publicar na Vercel
+## Tutorial
+No primeiro acesso, cada pessoa vê um guia rápido de acordo com o perfil (colaborador, líder ou RH). Ele pode ser reaberto no botão **?** do menu.
 
-1. Vercel → **Add New → Project** → importe este repositório.
-2. **Framework Preset:** `Other`. Não precisa de comando de build.
-3. **Deploy**. A cada novo commit na branch principal, a Vercel publica de novo sozinha.
-
-## Testar a demonstração
-
-No topo da página, use **"Ver como"** para trocar de pessoa:
-
-- **Ana Souza** — colaboradora: monta a rede, avalia, vê o próprio perfil.
-- **Ricardo Alves** — líder: aprova convites da equipe (inclusive em massa), vê *Minha equipe* e o *Balizamento* (comparativo da equipe).
-- **Camila Rocha** — RH: etapas do ciclo, pares e líderes, colaboradores, sucessão, balizamento por grupo, **9 Box** (Feedback 360 × notas das metas anuais, lançadas ou importadas pelo RH) e resultados.
-
-"Restaurar dados" (Visão geral do RH) volta tudo ao início.
-
-## Regras principais
-
-- Convites: quem envia escolhe **Cliente interno** ou **Fornecedor interno**; o **líder de quem envia** aprova (e precisa justificar quando não aprova); a pessoa convidada aceita ou recusa (recusa exige motivo). O líder também pode adicionar pessoas à rede de alguém da equipe, sem passar por aprovação.
-- Avaliação: 5 critérios (Resiliência, Criatividade, Proatividade, Colaboração, Empatia), perguntas conforme o **cargo de quem é avaliado**, notas de **0 a 10** ou **Em branco** (fora das médias), comentário final obrigatório. Antes do envio há uma tela de confirmação; depois de enviada, a avaliação **não pode ser alterada**. Cada pessoa também faz a **autoavaliação**, que fica fora das médias e aparece ao lado, para comparação.
-- Anonimato: a pessoa só vê médias, e cada grupo só aparece com 2 respostas ou mais (a nota do líder é a exceção).
-- Sucessão: Sucessor Emergencial, Sucessor Imediato e Sucessor Em Preparação, com várias pessoas por grau. Visível só para o RH e para o líder da pessoa.
+## Etapas
+O RH controla tudo no **Painel do RH → Visão geral**: data de início e duração da rede (padrão 40 dias), avançar para Avaliação e para Resultados.
