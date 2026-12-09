@@ -584,6 +584,14 @@ body.nologin .ubar,body.nologin header.top,body.nologin #stages{display:none}
 .lmsg.erro{background:var(--accent-soft);color:var(--ink)}
 .lmsg.ok{background:var(--card-2);color:var(--ink)}
 @media (max-width:480px){.login{padding:30px 20px;border-radius:22px}.lmail{flex-direction:column}}
+
+.ltabs{display:flex;background:var(--card-2);border-radius:999px;padding:4px;margin:0 0 18px}
+.ltabs button{flex:1;border:0;background:none;border-radius:999px;padding:9px 12px;font:inherit;font-weight:600;color:var(--ink-2);cursor:pointer}
+.ltabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.lform{display:flex;flex-direction:column;gap:12px;text-align:left}
+.lform .field input{width:100%;padding:12px 16px;border:1.5px solid var(--line-2);border-radius:14px;background:var(--card);font-size:15px;color:var(--ink)}
+.lform .field input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px var(--accent-soft)}
+.lform .btn{justify-content:center;margin-top:4px;padding:13px}
 </style>
 
 <div class="ubar" id="ubar"></div>
@@ -1584,12 +1592,13 @@ function vPessoas(){
     </form>
   </section>
   <input class="search" id="pq" type="search" placeholder="Buscar colaborador" value="${esc(pq)}" aria-label="Buscar colaborador" style="background:var(--card);box-shadow:var(--shadow-sm);margin-bottom:14px">
-  <div class="tw"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Pares</th><th>Cargo</th><th>Papel</th><th class="num">Conexões</th></tr></thead><tbody>
+  <div class="tw"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Pares</th><th>Cargo</th><th>Papel</th><th class="num">Conexões</th><th>Acesso</th></tr></thead><tbody>
   ${list.map(u=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(u,'sm')}<strong>${esc(u.name)}</strong></div></td><td class="muted">${esc(u.email)}</td>
     <td><select class="inline" aria-label="Grupo de pares de ${esc(u.name)}" data-act="setmatriz" data-id="${u.id}">${opts(u.matrizId)}</select></td>
     <td><select class="inline" aria-label="Cargo de ${esc(u.name)}" data-act="setcargo" data-id="${u.id}">${CARGOS.map(c=>`<option value="${c.k}" ${c.k===cargoOf(u)?'selected':''}>${c.t}</option>`).join('')}</select></td>
     <td>${isLeader(u.id)?'<span class="chip orange">Líder</span>':'<span class="chip">Colaborador</span>'}</td>
-    <td class="num">${connections(u.id).length}</td></tr>`).join('')}
+    <td class="num">${connections(u.id).length}</td>
+    <td>${(()=>{const a=RAW&&RAW.acessos&&RAW.acessos[u.id];return a&&a.tem_senha?`<span class="chip good">Ativo</span> <button class="linkbtn" data-act="liberar" data-id="${u.id}" title="A pessoa cria uma senha nova com e-mail e matrícula">Liberar nova senha</button>`:'<span class="chip">Ainda não acessou</span>'})()}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 /* ===================== Sucessão ===================== */
@@ -1666,6 +1675,7 @@ document.addEventListener('click',e=>{
   if(e.target.dataset&&e.target.dataset.close){document.getElementById('modal').innerHTML='';return}
   const a=e.target.closest('[data-act]');if(!a||a.tagName==='SELECT')return;
   if(a.dataset.act==='login-google'){entrarGoogle();return}
+  if(a.dataset.act==='login-tab'){loginAba=a.dataset.k;telaLogin();return}
   if(a.dataset.act==='sair'){sair();return}
   if(a.dataset.act==='recarregar'){iniciar();return}
   if(!S)return;
@@ -1711,6 +1721,7 @@ document.addEventListener('click',e=>{
     case 'leadadd':if(!redeOpen())return;openLeaderAdd(id);return;
     case 'rmsuc':{const x=sucOf(id);x[a.dataset.k]=x[a.dataset.k].filter(p=>p!==a.dataset.p);toast(`${U(a.dataset.p).name} removido(a) de ${SUC.find(g=>g.k===a.dataset.k).t}`);break}
     case 'skip':skipped.add(id);break;
+    case 'liberar':{const x=U(id);if(!confirm(`Liberar uma nova senha para ${x.name}? A senha atual deixa de funcionar e a pessoa cria outra em "Primeiro acesso", com e-mail e matrícula.`))return;rpcDepois('liberar_primeiro_acesso',{pessoa:id},`Pronto: ${x.name.split(' ')[0]} já pode criar uma senha nova em "Primeiro acesso"`);return}
     default:return;
   }
   save();render();
@@ -1746,7 +1757,8 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,d=new FormData(f);
-  if(f.id==='loginMail'){entrarEmail(d.get('email'));return}
+  if(f.id==='loginSenha'){entrarSenha(d.get('email'),d.get('senha'));return}
+  if(f.id==='loginPrimeiro'){primeiroAcesso(d.get('email'),d.get('matricula'),d.get('senha'),d.get('senha2'));return}
   if(!S)return;
   if(f.id==='rejectForm'){
     const reason=d.get('reason'),note=(d.get('note')||'').trim(),err=document.getElementById('rerr');
@@ -1930,6 +1942,7 @@ let SESSION=null,BASE=null,DS=null,RAW=null;
 /* ---------- Mensagens de erro em português ---------- */
 function msgErro(e){
   const m=String((e&&(e.message||e.error_description||e.msg))||e||'');
+  if(/rate limit|too many|over_email_send_rate_limit/i.test(m))return 'Muitos pedidos de acesso em pouco tempo. Espere alguns minutos e tente de novo (ou entre com o Google).';
   if(/não está cadastrado|Database error saving new user|database error/i.test(m))return 'Seu e-mail não está na lista do Rede 360. Fale com o RH.';
   if(/row-level security|permission denied|Sem permissão/i.test(m))return 'Ação não permitida agora (fora do período ou sem permissão).';
   if(/convite_par_unico|duplicate key/i.test(m))return 'Já existe um convite ou avaliação entre vocês.';
@@ -1985,6 +1998,7 @@ async function carregarTudo(){
     medias=await dbq(sb.rpc('medias_cargo',{exceto:eu.id})).catch(()=>[]);
   }
   if(minhaEquipe.length)redeEq=await dbq(sb.rpc('rede_equipe')).catch(()=>[]);
+  const acessos=admin?await dbq(sb.rpc('situacao_acessos')).catch(()=>[]):[];
   const pseudo=recebidas.filter(r=>!(r.tipo==='auto'&&r.pessoa===eu.id)&&!(r.tipo==='equipe'&&minhaEquipe.includes(r.pessoa)))
     .map((r,i)=>({id:'r'+i,from:r.tipo==='auto'?r.pessoa:'anon',to:r.pessoa,type:r.tipo,scores:r.notas||{},notes:r.comentarios||{},comment:r.comentario,hidden:!!r.oculta}));
 
@@ -1996,7 +2010,7 @@ async function carregarTudo(){
   DS={
     me:{invites:meusConvites,evals:[...minhasAval,...pseudo],succession:sucVisivel,bal:balMeu},
     rh:admin?{invites,evals,succession:sucDe(sucs),bal}:null};
-  RAW={medias,redeEq};
+  RAW={medias,redeEq,acessos:Object.fromEntries(acessos.map(a=>[a.pessoa,a]))};
   const prevMode=S&&S.mode,prevSession=S&&S.session;
   S={session:eu.id,amAdmin:admin,mode:admin&&prevSession===eu.id&&prevMode==='rh'?'rh':'me',
     cicloId:ciclo.id,stage:ciclo.etapa,testEval:!!ciclo.teste_avaliacao,rede:{start:ciclo.rede_inicio,days:ciclo.rede_dias},
@@ -2088,38 +2102,60 @@ async function gravarDiferencas(A,B){
   if(mudou)pendRecarga=true;
 }
 
-/* ---------- Login ---------- */
+/* ---------- Login: e-mail + senha (primeiro acesso com matrícula) ---------- */
+let loginAba='entrar';
 function telaLogin(msg,tipo){
   document.body.classList.add('nologin');
+  const keep={};document.querySelectorAll('.lform input[name="email"],.lform input[name="matricula"]').forEach(i=>keep[i.name]=i.value);
+  const pa=loginAba==='primeiro';
   document.getElementById('app').innerHTML=`
   <section class="login" aria-labelledby="lt">
     <div class="lbrand" role="img" aria-label="Rede 360"></div>
     <h1 id="lt">Entre no <em>Rede 360</em></h1>
-    <p class="lead">Use sua conta Google da Takoda (@${EMAIL_DOMAIN}). Só quem está na lista do Feedback 360 consegue entrar.</p>
+    <p class="lead">${pa?'Primeira vez aqui? Confirme seu e-mail e sua matrícula e crie uma senha.':'Use seu e-mail corporativo e sua senha.'}</p>
+    <div class="ltabs" role="tablist"><button role="tab" aria-selected="${!pa}" class="${!pa?'on':''}" data-act="login-tab" data-k="entrar" type="button">Entrar</button><button role="tab" aria-selected="${pa}" class="${pa?'on':''}" data-act="login-tab" data-k="primeiro" type="button">Primeiro acesso</button></div>
     ${msg?`<div class="lmsg ${tipo||'erro'}" role="alert">${msg}</div>`:''}
-    <button class="btn gbtn" data-act="login-google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
-    <div class="lsep"><span>ou receba um link no e-mail</span></div>
-    <form id="loginMail" class="lmail" novalidate>
-      <label for="lemail" class="sr">E-mail corporativo</label>
-      <input id="lemail" name="email" type="email" autocomplete="email" placeholder="nome.sobrenome@${EMAIL_DOMAIN}" required>
-      <button class="btn" type="submit">Enviar link</button>
-    </form>
-    <p class="small muted" style="margin-top:18px">Problemas para entrar? Fale com o RH.</p>
+    ${pa?`<form id="loginPrimeiro" class="lform" novalidate>
+      <div class="field"><label for="pe">E-mail corporativo</label><input id="pe" name="email" type="email" autocomplete="username" placeholder="nome.sobrenome@${EMAIL_DOMAIN}" required></div>
+      <div class="field"><label for="pm">Matrícula</label><input id="pm" name="matricula" autocomplete="off" placeholder="Como aparece no seu holerite" required></div>
+      <div class="field"><label for="ps">Crie uma senha</label><input id="ps" name="senha" type="password" autocomplete="new-password" minlength="8" placeholder="Pelo menos 8 caracteres" required></div>
+      <div class="field"><label for="ps2">Repita a senha</label><input id="ps2" name="senha2" type="password" autocomplete="new-password" required></div>
+      <button class="btn accent" type="submit">Criar senha e entrar</button></form>`
+    :`<form id="loginSenha" class="lform" novalidate>
+      <div class="field"><label for="le">E-mail corporativo</label><input id="le" name="email" type="email" autocomplete="username" placeholder="nome.sobrenome@${EMAIL_DOMAIN}" required></div>
+      <div class="field"><label for="ls">Senha</label><input id="ls" name="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn accent" type="submit">Entrar</button></form>`}
+    <p class="small muted" style="margin-top:18px">${pa?'Já criou sua senha? Use a aba <b>Entrar</b>.':'Primeira vez? Use a aba <b>Primeiro acesso</b>.'} Esqueceu a senha? Fale com o RH.</p>
   </section>`;
+  document.querySelectorAll('.lform input').forEach(i=>{if(keep[i.name])i.value=keep[i.name]});
+  const f=[...document.querySelectorAll('.lform input')].find(i=>!i.value)||document.querySelector('.lform input');if(f)f.focus();
 }
-async function entrarGoogle(){
-  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{hd:EMAIL_DOMAIN,prompt:'select_account'}}});
-  if(error)telaLogin(msgErro(error));
+function okEmail(e){e=(e||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return [null,'Digite um e-mail válido.'];if(!e.endsWith('@'+EMAIL_DOMAIN))return [null,`Use seu e-mail corporativo (@${EMAIL_DOMAIN}).`];return [e,null]}
+function travarLogin(on){document.querySelectorAll('.lform button,.lform input').forEach(x=>x.disabled=on)}
+async function entrarSenha(email,senha){
+  const [e,err]=okEmail(email);if(err){telaLogin(err);return}
+  if(!senha){telaLogin('Digite sua senha.');return}
+  travarLogin(true);
+  const {data,error}=await sb.auth.signInWithPassword({email:e,password:senha});
+  if(error){telaLogin(/invalid login|credentials/i.test(error.message)?'E-mail ou senha incorretos. Se é sua primeira vez, use a aba <b>Primeiro acesso</b>.':msgErro(error));return}
+  SESSION=data.session;document.body.classList.remove('nologin');recarregar();
 }
-async function entrarEmail(email){
-  email=(email||'').trim().toLowerCase();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){telaLogin('Digite um e-mail válido.');return}
-  if(!email.endsWith('@'+EMAIL_DOMAIN)){telaLogin(`Use seu e-mail corporativo (@${EMAIL_DOMAIN}).`);return}
-  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  if(error)telaLogin(msgErro(error));
-  else telaLogin(`Se ${esc(email)} estiver na lista, você vai receber um link de acesso em alguns minutos. Abra o e-mail neste mesmo navegador.`,'ok');
+async function primeiroAcesso(email,matricula,senha,senha2){
+  const [e,err]=okEmail(email);if(err){telaLogin(err);return}
+  if(!(matricula||'').trim()){telaLogin('Digite sua matrícula.');return}
+  if((senha||'').length<8){telaLogin('A senha precisa ter pelo menos 8 caracteres.');return}
+  if(senha!==senha2){telaLogin('As duas senhas não são iguais.');return}
+  travarLogin(true);
+  const {data,error}=await sb.rpc('primeiro_acesso',{email:e,matricula:matricula.trim(),senha});
+  if(error){telaLogin(msgErro(error));return}
+  if(data!=='ok'){telaLogin(esc(data));return}
+  loginAba='entrar';
+  const r=await sb.auth.signInWithPassword({email:e,password:senha});
+  if(r.error){telaLogin('Senha criada! Agora entre com seu e-mail e a senha nova.','ok');return}
+  SESSION=r.data.session;document.body.classList.remove('nologin');recarregar();
 }
-async function sair(){await sb.auth.signOut();SESSION=null;S=null;BASE=null;view=null;telaLogin('Você saiu do Rede 360.','ok')}
+async function entrarGoogle(){const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{hd:EMAIL_DOMAIN,prompt:'select_account'}}});if(error)telaLogin(msgErro(error))}
+async function sair(){await sb.auth.signOut();loginAba='entrar';SESSION=null;S=null;BASE=null;view=null;telaLogin('Você saiu do Rede 360.','ok')}
 function tratarErroCarga(e){
   console.error(e);
   if(e&&e.code==='SEM_CADASTRO'){sb.auth.signOut();telaLogin('Seu e-mail não está na lista do Rede 360. Fale com o RH.');return}

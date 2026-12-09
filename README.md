@@ -3,20 +3,15 @@
 App de uma página (`index.html`) ligado ao Supabase. Publicado pelo Vercel a partir deste repositório.
 
 ## Login
-- **Entrar com Google** (conta @takodadatacenters.com) ou **link por e-mail**.
-- Só entra quem está cadastrado na tabela `profiles` (lista oficial do RH). O banco recusa qualquer outro e-mail.
-- Quem tem `papel = admin` vê o seletor **Meu Rede 360 / Painel do RH**.
+- **Primeiro acesso:** a pessoa informa o e-mail @takodadatacenters.com e a **matrícula** (precisam bater com a lista do RH) e cria uma senha de pelo menos 8 caracteres.
+- **Depois:** entra com e-mail e senha.
+- **Esqueceu a senha:** o RH vai em *Painel do RH → Colaboradores → Liberar nova senha*, e a pessoa refaz o primeiro acesso.
+- 5 tentativas erradas de matrícula bloqueiam aquele e-mail por 1 hora.
+- Não depende de Google, de envio de e-mail nem do TI.
 
 ## Configuração (uma vez)
-1. **Google Cloud** (não precisa do TI; qualquer conta Google serve): em console.cloud.google.com, criar o projeto "Rede 360" →
-   *Google Auth Platform / Tela de consentimento OAuth*: público **Externo**, nome "Rede 360", seu e-mail de suporte →
-   *Clientes → Criar cliente* → Aplicativo da Web → URI de redirecionamento autorizado:
-   `https://uensfxlbwiwmdiucaukx.supabase.co/auth/v1/callback` → copiar o ID e a chave secreta →
-   em *Público*, clicar em **Publicar aplicativo** (só usa nome e e-mail, não precisa de verificação do Google).
-   Quem pode entrar continua sendo decidido pelo banco: só a lista do RH.
-2. **Supabase → Authentication → Sign In / Providers → Google**: ligar e colar ID do cliente e chave secreta.
-3. **Supabase → Authentication → URL Configuration**: em *Site URL* e *Redirect URLs*, colocar o endereço do Vercel (ex.: `https://rede360.vercel.app`).
-4. (Opcional, para o link por e-mail) **Authentication → Emails → SMTP**: configurar um serviço de envio (ex.: Brevo). Sem isso, use só o Google.
+- **Supabase → Authentication → URL Configuration**: *Site URL* com o endereço do Vercel.
+- Nada mais é obrigatório. (Google e link por e-mail ficam desligados.)
 
 ## Banco
 - `supabase/schema_base.sql`: estrutura base.
