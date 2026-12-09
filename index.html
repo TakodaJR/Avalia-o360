@@ -1917,7 +1917,7 @@ document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('
 const SUPABASE_URL='https://uensfxlbwiwmdiucaukx.supabase.co';
 const SUPABASE_KEY='sb_publishable_WnKt7KeJOEi7bFgVzYjZvg_dmZZeXFE';
 const EMAIL_DOMAIN='takodadatacenters.com';
-const sb=window.__SB__||window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+const sb=window.__SB__||window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
 
 const ST_IN={aguardando_gestor:'gestor'},ST_OUT={gestor:'aguardando_gestor'};
 const SUC_GRAU={emergencial:1,imediato:2,preparacao:3},SUC_KEY={1:'emergencial',2:'imediato',3:'preparacao'};
@@ -2132,10 +2132,11 @@ async function iniciar(){
   const p=new URLSearchParams(location.hash.slice(1)+'&'+location.search.slice(1));
   const errUrl=p.get('error_description')||p.get('error');
   if(errUrl){history.replaceState(null,'',location.pathname);telaLogin(msgErro(decodeURIComponent(errUrl.replace(/\+/g,' '))));return}
+  const veioDeLink=/access_token|code=|type=magiclink/.test(location.hash+location.search);
   const {data}=await sb.auth.getSession();
   SESSION=data.session;
-  if(location.search.includes('code='))history.replaceState(null,'',location.pathname);
-  if(!SESSION){telaLogin();return}
+  if(veioDeLink)history.replaceState(null,'',location.pathname);
+  if(!SESSION){telaLogin(veioDeLink?'Esse link de acesso não funcionou (ele vale uma vez só). Peça um novo link abaixo.':'');return}
   document.body.classList.remove('nologin');
   try{await carregarTudo();render()}catch(e){tratarErroCarga(e)}
 }
