@@ -764,11 +764,14 @@ const ledBy=uid=>S.matrizes.filter(m=>m.leaderId===uid);
 const isLeader=uid=>ledBy(uid).length>0;
 const leaderOf=u=>{const m=M(u.matrizId);return m&&m.leaderId&&m.leaderId!==u.id?U(m.leaderId):null};
 const colabs=()=>S.users.filter(u=>u.role!=='admin');
+/* Convite = "me avalie": quem ACEITA avalia quem CONVIDOU */
+const evaluatorsOf=uid=>S.invites.filter(i=>i.status==='aceito'&&i.from===uid).map(i=>i.to).filter(U);
+const evaluatedBy=uid=>S.invites.filter(i=>i.status==='aceito'&&i.to===uid).map(i=>i.from).filter(U);
 const connections=uid=>[...new Set(S.invites.filter(i=>i.status==='aceito'&&(i.from===uid||i.to===uid)).map(i=>i.from===uid?i.to:i.from))].filter(U);
 /* Quem cada pessoa avalia, com prioridade: líder > equipe > matriz > rede */
 function targets(uid){
   const u=U(uid),t=new Map();
-  connections(uid).forEach(id=>t.set(id,'rede'));
+  evaluatedBy(uid).forEach(id=>t.set(id,'rede'));
   if(u.matrizId) colabs().filter(x=>x.matrizId===u.matrizId&&x.id!==uid).forEach(x=>t.set(x.id,'matriz'));
   ledBy(uid).forEach(m=>colabs().filter(x=>x.matrizId===m.id&&x.id!==uid).forEach(x=>t.set(x.id,'equipe')));
   const l=leaderOf(u); if(l) t.set(l.id,'lider');
@@ -866,7 +869,7 @@ const pairOpen=(a,b)=>S.invites.find(i=>((i.from===a&&i.to===b)||(i.from===b&&i.
 /* Cada pessoa pode convidar a outra, mesmo que já exista um convite no sentido contrário */
 const linked=(a,b)=>S.invites.some(i=>i.status==='aceito'&&((i.from===a&&i.to===b)||(i.from===b&&i.to===a)));
 const sentOpen=(a,b)=>S.invites.find(i=>i.from===a&&i.to===b&&!CLOSED.includes(i.status));
-const blockInv=(a,b)=>linked(a,b)||!!sentOpen(a,b);
+const blockInv=(a,b)=>!!sentOpen(a,b);
 /* Convite aceito entre eu e outro: vale primeiro o que EU enviei (a minha classificação da pessoa) */
 const acceptedRel=(eu,o)=>S.invites.find(i=>i.status==='aceito'&&i.from===eu&&i.to===o)||S.invites.find(i=>i.status==='aceito'&&i.from===o&&i.to===eu);
 function ago(t){if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<1?'agora':m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`}
@@ -939,7 +942,7 @@ setInterval(()=>S&&document.querySelectorAll('.ctimer').forEach(el=>el.textConte
 const skipped=new Set();
 function suggestions(id){
   const mine=new Set(connections(id));
-  const taken=new Set(S.invites.filter(i=>(i.from===id&&!CLOSED.includes(i.status))||(i.to===id&&i.status==='aceito')).map(i=>i.from===id?i.to:i.from));
+  const taken=new Set(S.invites.filter(i=>i.from===id&&!CLOSED.includes(i.status)).map(i=>i.to));
   const auto=new Set(targets(id).filter(t=>t.type!=='rede').map(t=>t.user.id));
   return colabs().filter(x=>x.id!==id&&!taken.has(x.id)&&!auto.has(x.id)&&!skipped.has(x.id))
     .map(x=>({x,mut:connections(x.id).filter(c=>mine.has(c)).length}))
@@ -953,11 +956,10 @@ function personAction(x){
   if(isAdmin())return `<button class="btn soft sm" data-act="gopen" data-id="${x.id}">Abrir cadastro</button>`;
   if(x.id===u.id)return '<span class="chip">Você</span>';
   const t=targets(u.id).find(y=>y.user.id===x.id);
-  if(linked(u.id,x.id))return '<span class="chip good">Na sua rede</span>';
   const inc=S.invites.find(i=>i.from===x.id&&i.to===u.id&&i.status==='pendente');
   if(inc)return `<button class="btn accent sm" data-act="accept" data-id="${inc.id}" ${redeOpen()?'':'disabled'}>Aceitar convite</button>`;
   const mine=sentOpen(u.id,x.id);
-  if(mine)return mine.status==='gestor'?'<span class="chip yellow">Aguardando gestor</span>':'<span class="chip yellow">Convite enviado</span>';
+  if(mine)return mine.status==='aceito'?'<span class="chip good">Te avalia</span>':mine.status==='gestor'?'<span class="chip yellow">Aguardando gestor</span>':'<span class="chip yellow">Convite enviado</span>';
   if(t&&t.type!=='rede')return `<span class="chip">${t.type==='lider'?'Seu líder':t.type==='equipe'?'Sua equipe':'Seus pares'}</span>`;
   return `<button class="btn sm" data-act="invite" data-id="${x.id}" ${redeOpen()?'':'disabled'}>Convidar</button>`;
 }
@@ -995,7 +997,7 @@ function vRede(){
   if(S.stage!=='rede')warn=notice('<b>A etapa de rede terminou.</b> Novos convites estão bloqueados, mas você pode consultar suas conexões.');
   else if(p.over)warn=notice('<b>O prazo sugerido da rede terminou.</b> Você ainda pode enviar e responder convites até o RH liberar a etapa 2.');
   return `
-  ${hero('Etapa 1 · Rede','Monte sua <em>rede</em>','Convide quem trabalha com você no dia a dia. Seu gestor aprova o convite, a pessoa aceita, e vocês se avaliam na etapa 2. Seus pares e seu líder já fazem parte da sua rede.')}
+  ${hero('Etapa 1 · Rede','Monte sua <em>rede</em>','Convide quem você quer que te avalie. Seu gestor aprova o convite, a pessoa aceita e te avalia na etapa 2. Para você avaliar alguém, essa pessoa te convida. Seus pares e seu líder já fazem parte da sua rede.')}
   ${apr.length?(()=>{aprSel.forEach(x=>{if(!apr.some(i=>i.id===x))aprSel.delete(x)});const k=aprSel.size,all=k===apr.length;return `<section class="card ink apr" style="margin-bottom:20px">
     <div class="apr-h"><h2 style="margin:0">Aprovações da sua equipe <span class="chip orange">${apr.length}</span></h2>
       <div class="apr-bulk">${k?`<button class="btn soft sm" data-act="rejsel" ${dis}>Não aprovar ${k}</button><button class="btn accent sm" data-act="aprsel" ${dis}>Aprovar selecionados (${k})</button>`:`<button class="btn accent sm" data-act="aprall" ${dis}>Aprovar todos (${apr.length})</button>`}</div></div>
@@ -1021,7 +1023,7 @@ function vRede(){
   <div class="grid">
     <div class="stack">
       <section class="card"><h2>Convites recebidos <span class="chip orange">${inbox.length}</span></h2>
-        ${inbox.length?`<div class="list">${inbox.map(i=>{const f=U(i.from);return `<div class="row">${av(f)}<div class="info"><div class="name">${esc(f.name)}${nk(f)}</div><div class="sub">Te adicionou como ${i.rel?REL[i.rel].t.toLowerCase():'conexão'}${i.addedBy?` (indicação de ${esc(U(i.addedBy).name)})`:''} · ${esc(sub(f))}</div></div>
+        ${inbox.length?`<div class="list">${inbox.map(i=>{const f=U(i.from);return `<div class="row">${av(f)}<div class="info"><div class="name">${esc(f.name)}${nk(f)}</div><div class="sub">Quer que você avalie ${esc(f.name.split(' ')[0])}${i.rel?` · você é ${REL[i.rel].t.toLowerCase()} dela(e)`:''}${i.addedBy?` (indicação de ${esc(U(i.addedBy).name)})`:''} · ${esc(sub(f))}</div></div>
           <button class="btn accent sm" data-act="accept" data-id="${i.id}" ${dis}>Aceitar</button><button class="btn soft sm" data-act="decline" data-id="${i.id}" ${dis}>Recusar</button></div>`}).join('')}</div>`
         :`<div class="empty">Nenhum convite esperando resposta.</div>`}
       </section>
@@ -1034,7 +1036,8 @@ function vRede(){
         return `<section class="card"><h2>Já fazem parte da sua rede <span class="chip">${n}</span></h2>
         ${auto.length?`<p class="small muted" style="margin:-6px 0 8px">${isLeader(u.id)?'Seus pares, seu líder e sua equipe entram automaticamente, sem convite.':'Seus pares e seu líder entram automaticamente, sem convite.'}</p>`:''}
         <div class="list">${auto.map(t=>`<div class="row">${av(t.user)}<div class="info"><div class="name">${esc(t.user.name)}${nk(t.user)}</div><div class="sub">${esc(sub(t.user))}</div></div><span class="chip">${t.type==='lider'?'Seu líder':t.type==='equipe'?'Sua equipe':'Pares'}</span></div>`).join('')}
-        ${rest.map(x=>{const r=relTo(acceptedRel(u.id,x.id),u.id);return `<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}${nk(x)}</div><div class="sub">${esc(sub(x))}</div></div>${r?relChip(r):'<span class="chip good">Conectado</span>'}</div>`}).join('')}
+        ${rest.map(x=>{const r=relTo(acceptedRel(u.id,x.id),u.id),a=evaluatorsOf(u.id).some(y=>y.id===x.id),b=evaluatedBy(u.id).some(y=>y.id===x.id);
+          return `<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}${nk(x)}</div><div class="sub">${a&&b?'Vocês se avaliam':a?'Te avalia':'Você avalia'} · ${esc(sub(x))}</div></div>${r?relChip(r):''}</div>`}).join('')}
         ${n?'':'<div class="empty">Você ainda não tem conexões.</div>'}</div>
       </section>`})()}
     </div>
@@ -1045,7 +1048,7 @@ function vRede(){
 function teamNetCard(u){
   const team=myTeam(u.id);if(!team.length)return '';
   return `<section class="card" style="margin-bottom:20px"><h2>Alterar a rede dos meus colaboradores <span class="chip">${team.length}</span></h2>
-    <p class="small muted" style="margin:-6px 0 8px">Adicione pessoas à rede de quem você lidera. Como você é o líder, o convite não precisa de aprovação e a pessoa da sua equipe é avisada.</p>
+    <p class="small muted" style="margin:-6px 0 8px">Adicione pessoas que vão avaliar quem você lidera. Como você é o líder, o convite não precisa de aprovação e a pessoa da sua equipe é avisada.</p>
     <div class="list">${team.map(x=>{const r=(RAW&&RAW.redeEq||[]).find(y=>y.pessoa===x.id),n=r?r.conexoes:connections(x.id).length,p=r?r.pendentes:S.invites.filter(i=>(i.from===x.id||i.to===x.id)&&(i.status==='pendente'||i.status==='gestor')).length;
       return `<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}${nk(x)}</div><div class="sub">${esc(cargoName(cargoOf(x)))} · ${n} ${n===1?'conexão':'conexões'} na rede${p?` · ${p} ${p===1?'convite pendente':'convites pendentes'}`:''}</div></div>
         <button class="btn sm" data-act="leadadd" data-id="${x.id}" ${redeOpen()?'':'disabled'}>+ Adicionar à rede</button></div>`}).join('')}</div></section>`;
@@ -1066,7 +1069,7 @@ function vAvaliar(){
   <div class="stack">${groups.map(([k,t])=>{const g=list.filter(x=>x.type===k);if(!g.length)return '';return `
     <section class="card"><h2>${t} <span class="chip">${g.length}</span></h2><div class="list">${g.map(x=>{const e=evalOf(u.id,x.user.id);return `
       <div class="row">${av(x.user)}<div class="info"><div class="name">${esc(x.user.name)}${nk(x.user)}</div><div class="sub">${esc(sub(x.user))} · ${esc(cargoName(cargoOf(x.user)))}</div></div>
-      ${x.type==='rede'?relChip(relTo(acceptedRel(u.id,x.user.id),u.id)):''}
+      ${x.type==='rede'?relChip(relTo(acceptedRel(x.user.id,u.id),u.id)):''}
       ${e?(e.held?`<button class="btn held sm" data-go="balizamento">No balizamento</button>`:`<span class="chip good">Avaliação enviada</span>`)
          :`<button class="btn ${open?'accent':''} sm" data-act="eval" data-id="${x.user.id}" ${open?'':'disabled'}>Avaliar</button>`}</div>`}).join('')}</div></section>`}).join('')||'<div class="empty">Você ainda não tem ninguém para avaliar. Monte sua rede na etapa 1.</div>'}</div>`;
 }
@@ -1126,11 +1129,11 @@ function openLeaderAdd(mid){
 function openInvite(tid){
   const t=U(tid),first=esc(t.name.split(' ')[0]),ap=approverFor(S.session,tid);
   document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal inv" id="inviteForm" data-to="${tid}" role="dialog" aria-modal="true" aria-labelledby="it">
-    <div class="mhead">${av(t)}<div style="min-width:0"><div class="small muted">Convidar para a sua rede</div><h2 id="it" style="margin:0;font-size:22px">${esc(t.name)}</h2><div class="small muted">${esc(sub(t))}</div></div></div>
+    <div class="mhead">${av(t)}<div style="min-width:0"><div class="small muted">Convidar para te avaliar</div><h2 id="it" style="margin:0;font-size:22px">${esc(t.name)}</h2><div class="small muted">${esc(sub(t))}</div></div></div>
     <p class="q-ask">Para você, ${first} é:</p>
     <div class="relopts">${Object.entries(REL).map(([k,r])=>`<label class="relopt"><input type="radio" name="rel" value="${k}"><span><b>${r.t}</b><small>${r.d}</small></span></label>`).join('')}</div>
     <div class="qerr" id="relerr" hidden>Escolha se ${first} é seu cliente interno ou seu fornecedor interno.</div>
-    <p class="small muted" style="margin:14px 0 0">${ap?`O convite passa primeiro pela aprovação de ${esc(U(ap).name)}, seu gestor(a). Depois, ${first} aceita ou recusa.`:`${first} recebe o convite e aceita ou recusa.`}</p>
+    <p class="small muted" style="margin:14px 0 0">${ap?`O convite passa primeiro pela aprovação de ${esc(U(ap).name)}, seu gestor(a). Depois, ${first} aceita ou recusa. Se aceitar, ${first} te avalia na etapa 2.`:`${first} recebe o convite e aceita ou recusa. Se aceitar, ${first} te avalia na etapa 2.`}</p>
     <div class="mfoot"><button type="button" class="btn soft" data-close="1">Cancelar</button><button class="btn accent" type="submit">Enviar convite</button></div>
   </form></div>`;
 }
@@ -2006,7 +2009,7 @@ function tourSteps(k){
       :`A Avaliação 360 acontece em 3 etapas: primeiro você monta a sua rede, depois avalia a sua rede e, no fim, vê seus resultados e recebe o feedback do seu líder.`,
     vis:tourStages()};
   const rede={icon:'rede',title:'Etapa 1 · Rede: monte sua rede',
-    text:`Convide quem trabalha com você no dia a dia. Ao convidar, diga se a pessoa é seu <b>cliente interno</b> (recebe o seu trabalho) ou <b>fornecedor interno</b> (entrega algo para você). Seu líder aprova e a pessoa aceita.`,
+    text:`Convide quem você quer que <b>te avalie</b>. Para você avaliar alguém, é essa pessoa que te convida. Ao convidar, diga se a pessoa é seu <b>cliente interno</b> (recebe o seu trabalho) ou <b>fornecedor interno</b> (entrega algo para você). Seu líder aprova e a pessoa aceita.`,
     vis:tvPerson('Duda Lima','Operações','<span class="tv-btn">+ Convidar</span>')+'<div class="tv-chips"><span class="tv-chip rel">Cliente interno</span><span class="tv-chip">Fornecedor interno</span></div>',
     tip:'Seus pares e seu líder já fazem parte da sua rede automaticamente, sem convite.'};
   const notif={icon:'bell',title:'Fique de olho no sino',
