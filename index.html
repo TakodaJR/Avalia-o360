@@ -558,6 +558,20 @@ table.heat td.cell.adj{position:relative}
 .tv-nine span{height:28px;border-radius:7px}.tv-nine .g{background:#BFE6CF}.tv-nine .y{background:var(--yellow-soft)}.tv-nine .o{background:var(--accent-soft)}
 @media (max-width:480px){.modal.tour{padding:20px 18px}.tv-scale span{width:24px;height:24px}}
 
+/* Etapas do ciclo (RH) */
+.sp-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sp-step{display:flex;gap:12px;align-items:flex-start;background:var(--card-2);border-radius:18px;padding:14px;border:2px solid transparent}
+.sp-step b{display:block;font-size:14.5px}
+.sp-step p{margin:6px 0 0;font-size:13px;color:var(--ink-2);line-height:1.45}
+.sp-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);color:var(--ink-3)}
+.sp-st{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)}
+.sp-step.done .sp-n{background:var(--ink);color:var(--on-pill)}.sp-step.done .sp-st{color:var(--good)}
+.sp-step.now{border-color:var(--accent);background:var(--card)}.sp-step.now .sp-n{background:var(--accent);color:#fff}.sp-step.now .sp-st{color:var(--accent)}
+.sp-step.next{opacity:.75}
+.sp-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.sp-fx{margin:0 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+@media (max-width:760px){.sp-steps{grid-template-columns:1fr}.sp-act{justify-content:stretch}.sp-act .btn{flex:1;justify-content:center}}
+
 /* ===== Versão conectada: login, barra do usuário, carregando ===== */
 .ubar .wrap{display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;padding-block:10px;font-size:12.5px;color:var(--ink-2)}
 .ubar select{border:1.5px solid var(--line-2);background:var(--card);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink)}
@@ -694,7 +708,7 @@ function period(){
   const left=Math.max(0,Math.floor((end-t)/DAY)+1);
   return {start:s,end,days:S.rede.days,day:Math.min(Math.max(elapsed,0),S.rede.days),left,notStarted:t<s,over:t>end};
 }
-const redeOpen=()=>{const p=period();return S.stage==='rede'&&!p.notStarted&&!p.over};
+const redeOpen=()=>S.stage==='rede';
 
 /* ===================== Regras ===================== */
 const U=id=>S.users.find(u=>u.id===id);
@@ -924,8 +938,7 @@ function vRede(){
   const dis=open?'':'disabled';
   let warn='';
   if(S.stage!=='rede')warn=notice('<b>A etapa de rede terminou.</b> Novos convites estão bloqueados, mas você pode consultar suas conexões.');
-  else if(p.notStarted)warn=notice(`<b>O período de rede começa em ${br(p.start)}.</b> Até lá, os convites ficam fechados.`);
-  else if(p.over)warn=notice('<b>O prazo de 40 dias acabou.</b> O RH vai abrir a etapa de avaliação em breve.');
+  else if(p.over)warn=notice('<b>O prazo sugerido da rede terminou.</b> Você ainda pode enviar e responder convites até o RH liberar a etapa 2.');
   return `
   ${hero('Etapa 1 · Rede','Monte sua <em>rede</em>','Convide quem trabalha com você no dia a dia. Seu gestor aprova o convite, a pessoa aceita, e vocês se avaliam na etapa 2. Seus pares e seu líder já entram automaticamente.')}
   ${apr.length?(()=>{aprSel.forEach(x=>{if(!apr.some(i=>i.id===x))aprSel.delete(x)});const k=aprSel.size,all=k===apr.length;return `<section class="card ink apr" style="margin-bottom:20px">
@@ -1073,9 +1086,9 @@ function showEvalConfirm(){
   box.innerHTML=`<div class="modal confirm" role="alertdialog" aria-modal="true" aria-labelledby="ct" aria-describedby="cd">
     <h2 id="ct" style="margin:0 0 4px">${isSelf?'Enviar sua autoavaliação?':`Enviar a avaliação de ${esc(t.name)}?`}</h2>
     <p id="cd" class="small muted" style="margin:0 0 14px">Confira as notas. <b>Depois de enviada, a avaliação não pode ser alterada.</b></p>
-    <div class="csum">${CRIT.map(c=>`<div class="crow"><span>${c.t}</span><b class="num">${p.scores[c.k]==null?'<span class="muted">Em branco</span>':p.scores[c.k]}</b></div>`).join('')}
+    <div class="csum">${CRIT.map(c=>`<div class="crow"><span>${c.t}</span><b class="num">${p.scores[c.k]==null?'<span class="muted">NA</span>':p.scores[c.k]}</b></div>`).join('')}
       <div class="crow tot"><span>Média desta avaliação</span><b class="num">${fmt(avg(nums))}</b></div></div>
-    ${blank?`<p class="small muted" style="margin:10px 0 0">${blank} ${blank===1?'quesito em branco não entra':'quesitos em branco não entram'} na média.</p>`:''}
+    ${blank?`<p class="small muted" style="margin:10px 0 0">${blank} ${blank===1?'quesito marcado como NA não entra':'quesitos marcados como NA não entram'} na média.</p>`:''}
     <div class="cquote">“${esc(p.comment.length>180?p.comment.slice(0,180)+'…':p.comment)}”</div>
     <div class="mfoot"><button type="button" class="btn soft" data-act="evback">Voltar e revisar</button><button type="button" class="btn accent" data-act="evsend" id="evsendbtn">Confirmar envio</button></div>
   </div>`;
@@ -1089,16 +1102,16 @@ function openEval(tid){
   document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal ev" id="evalForm" data-to="${tid}" data-type="${t.type}" role="dialog" aria-modal="true" aria-labelledby="mt" novalidate>
     <div class="mhead">${av(t.user)}<div style="min-width:0"><div class="small muted">${isSelf?'Autoavaliação':'Avaliando · '+TYPE_LABEL[t.type]}</div><h2 id="mt" style="margin:0;font-size:22px">${esc(t.user.name)}</h2></div></div>
     <div class="evbar"><span class="chip ink">${esc(cargoName(cg))}</span><span class="small muted">As perguntas seguem o perfil deste cargo</span><span class="evcount small num" id="evcount"></span></div>
-    <p class="small muted" style="margin:10px 0 0">${isSelf?'Dê uma nota de 0 a 10 para cada comportamento seu. Seja honesto(a): a autoavaliação não entra na sua média e serve para comparar com a visão dos outros.':`Dê uma nota de 0 a 10 para cada comportamento de ${first}. Se não tiver como avaliar algum, marque “Em branco”: ele não entra na média.`}</p>
+    <p class="small muted" style="margin:10px 0 0">${isSelf?'Dê uma nota de 0 a 10 para cada comportamento seu. Seja honesto(a): a autoavaliação não entra na sua média e serve para comparar com a visão dos outros.':`Dê uma nota de 0 a 10 para cada comportamento de ${first}. Se não tiver como avaliar algum, marque “NA”: ele não entra na média.`}</p>
     ${CRIT.map((c,i)=>{const note=prev&&prev.notes&&prev.notes[c.k]||'';return `<div class="q" data-q="${c.k}">
       <div class="qh"><span class="qn">${i+1}/5</span><strong>${c.t}</strong></div>
       <p class="qt">${QUEST[cg][c.k]}</p>
       <div class="scale n10">${Array.from({length:NMAX+1},(_,n)=>`<label><input type="radio" name="${c.k}" value="${n}" ${prev&&prev.scores[c.k]!=null&&prev.scores[c.k]==n?'checked':''} aria-label="Nota ${n}"><span>${n}</span></label>`).join('')}</div>
       <div class="scale-row"><div class="scale-legend"><span>0 · nunca demonstra</span><span>10 · sempre demonstra</span></div>
-        <label class="blank"><input type="radio" name="${c.k}" value="x" ${prev&&c.k in prev.scores&&prev.scores[c.k]===null?'checked':''}><span>Em branco</span></label></div>
+        <label class="blank"><input type="radio" name="${c.k}" value="x" ${prev&&c.k in prev.scores&&prev.scores[c.k]===null?'checked':''}><span title="Não se aplica / não sei avaliar">NA</span></label></div>
       <details class="qc" ${note?'open':''}><summary>Adicionar comentário sobre ${c.t.toLowerCase()} <span class="muted">(opcional)</span></summary>
         <textarea name="note_${c.k}" rows="2" aria-label="Comentário sobre ${c.t}" placeholder="Exemplo de uma situação que mostra isso">${esc(note)}</textarea></details>
-      <div class="qerr" hidden>Escolha uma nota de 0 a 10 ou marque “Em branco”.</div>
+      <div class="qerr" hidden>Escolha uma nota de 0 a 10 ou marque “NA”.</div>
     </div>`}).join('')}
     <div class="q final field"><label for="cm">${isSelf?'Comentário geral sobre você':`Comentário geral sobre ${first}`} <span class="req">obrigatório</span></label>
       <textarea id="cm" name="comment" rows="4" placeholder="${isSelf?'Seus pontos fortes e o que você quer desenvolver':`Pontos fortes de ${first} e o que pode desenvolver`}">${esc(prev?prev.comment:'')}</textarea>
@@ -1114,7 +1127,7 @@ function evProgress(){
   const n=CRIT.filter(c=>f.querySelector(`input[name="${c.k}"]:checked`)).length;
   const cm=f.comment.value.trim().length;
   const b=CRIT.filter(c=>{const x=f.querySelector(`input[name="${c.k}"]:checked`);return x&&x.value==='x'}).length;
-  document.getElementById('evcount').textContent=`${n} de 5 respondidas`+(b?` · ${b} em branco`:'');
+  document.getElementById('evcount').textContent=`${n} de 5 respondidas`+(b?` · ${b} NA`:'');
   document.getElementById('cmcount').textContent=cm>=MIN_FINAL?`${cm} caracteres`:`${cm} de ${MIN_FINAL} caracteres mínimos`;
   CRIT.forEach(c=>{if(f.querySelector(`input[name="${c.k}"]:checked`))f.querySelector(`[data-q="${c.k}"] .qerr`).hidden=true});
   if(cm>=MIN_FINAL)document.getElementById('cmerr').hidden=true;
@@ -1323,7 +1336,7 @@ function vBalizamento(){
         <td class="num"><b>${fmt(r.g)}</b></td>
         ${CRIT.map(c=>{const v=r.c[c.k],was=r.e&&r.e.orig?r.e.orig[c.k]:undefined,adj=was!==undefined&&was!==r.e.scores[c.k];
           if(editing&&r.e)return `<td class="num cell edit">${sel(r.x,c.k,v)}</td>`;
-          return `<td class="num cell ${cellCls(v==null?null:+v)} ${adj?'adj':''}" title="${esc(r.x.name)} · ${c.t}: ${v==null?'em branco':fmt(+v)}${adj?` (antes: ${was==null?'em branco':was})`:''}">${v==null?'–':fmt(+v)}${adj?'<i class="adjdot" aria-label="ajustada"></i>':''}</td>`}).join('')}
+          return `<td class="num cell ${cellCls(v==null?null:+v)} ${adj?'adj':''}" title="${esc(r.x.name)} · ${c.t}: ${v==null?'NA':fmt(+v)}${adj?` (antes: ${was==null?'NA':was})`:''}">${v==null?'–':fmt(+v)}${adj?'<i class="adjdot" aria-label="ajustada"></i>':''}</td>`}).join('')}
         <td>${sucCell(r.x.id)}</td>
         <td class="stcell">${stCell(r)}</td></tr>`).join('')||`<tr><td colspan="${CRIT.length+4}"><div class="empty">Ninguém na sua equipe ainda.</div></td></tr>`}
     </tbody></table></div>
@@ -1507,6 +1520,43 @@ function handlePhoto(file){
 }
 
 /* ===================== Admin ===================== */
+/* Painel de etapas do RH: liberar, voltar, com confirmação clara */
+const STAGE_INFO={rede:'Colaboradores montam a rede: enviam, aprovam e aceitam convites.',
+  avaliacao:'Todos avaliam rede, pares, líder e a si mesmos. Os líderes fazem o balizamento.',
+  encerrado:'Resultados liberados no Perfil de cada pessoa e em Minha equipe para os líderes.'};
+const stName=k=>{const i=STAGES.findIndex(s=>s.k===k);return `Etapa ${i+1} · ${STAGES[i].t}`};
+function stagePanel(){
+  const si=STAGES.findIndex(s=>s.k===S.stage);
+  return `<section class="card stagepanel" style="margin-bottom:20px">
+    <div class="mx-h"><h2 style="margin:0">Etapas do ciclo</h2><span class="chip orange">Liberada agora: ${stName(S.stage)}</span></div>
+    <ol class="sp-steps">${STAGES.map((s,i)=>`<li class="sp-step ${i<si?'done':i===si?'now':'next'}" ${i===si?'aria-current="step"':''}>
+      <span class="sp-n">${i<si?'✓':i+1}</span>
+      <div><b>Etapa ${i+1} · ${s.t}</b><span class="sp-st">${i<si?'Concluída':i===si?'Liberada agora':'Bloqueada'}</span><p>${STAGE_INFO[s.k]}</p></div></li>`).join('')}</ol>
+    <div class="sp-act">
+      ${si>0?`<button class="btn soft" data-act="stageask" data-k="${STAGES[si-1].k}">← Voltar para ${stName(STAGES[si-1].k)}</button>`:''}
+      ${si<2?`<button class="btn accent" data-act="stageask" data-k="${STAGES[si+1].k}">Liberar ${stName(STAGES[si+1].k)} →</button>`:'<span class="small muted">Ciclo concluído: os resultados estão liberados.</span>'}
+    </div></section>`;
+}
+function openStageAsk(k){
+  const from=S.stage,cs=colabs();
+  const pend=S.invites.filter(i=>i.status==='pendente'||i.status==='gestor').length;
+  const noRede=cs.filter(u=>!connections(u.id).length).length;
+  const semBal=cs.filter(x=>isLeader(x.id)&&!balState(x.id).sentAt).length;
+  const fwd=STAGES.findIndex(s=>s.k===k)>STAGES.findIndex(s=>s.k===from);
+  const fx={'rede>avaliacao':['A aba <b>Avaliar</b> e o <b>Balizamento</b> abrem para todos.','Novos convites ficam bloqueados.',pend?`<b>${pend} ${pend===1?'convite pendente vai':'convites pendentes vão'} expirar.</b>`:'Não há convites pendentes.',noRede?`${noRede} ${noRede===1?'pessoa ainda não tem':'pessoas ainda não têm'} nenhuma conexão na rede.`:''],
+    'avaliacao>encerrado':['As avaliações e o balizamento fecham.','Os resultados aparecem no <b>Perfil</b> de cada pessoa e em <b>Minha equipe</b> para os líderes.',semBal?`<b>${semBal} ${semBal===1?'líder ainda não enviou':'líderes ainda não enviaram'} o balizamento:</b> essas notas ficam fora dos resultados.`:'Todos os líderes já enviaram o balizamento.'],
+    'avaliacao>rede':['A aba Avaliar e o Balizamento fecham de novo. As avaliações já enviadas continuam salvas.','Os convites voltam a funcionar. Os que expiraram não voltam.'],
+    'encerrado>avaliacao':['Os resultados deixam de aparecer para colaboradores e líderes.','A aba Avaliar e o Balizamento reabrem.']}[from+'>'+k]||[];
+  document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><div class="modal confirm" role="alertdialog" aria-modal="true" aria-labelledby="sat">
+    <div class="warnic">${ic(fwd?'info':'lock')}</div>
+    <h2 id="sat" style="margin:0 0 8px">${fwd?'Liberar':'Voltar para a'} ${stName(k)}?</h2>
+    <p class="muted" style="margin:0 0 10px">O que acontece para todo mundo:</p>
+    <ul class="sp-fx">${fx.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="mfoot"><button type="button" class="btn soft" data-close="1">Cancelar</button><button type="button" class="btn accent" data-act="stage" data-k="${k}" id="sago">${fwd?'Sim, liberar':'Sim, voltar'}</button></div>
+  </div></div>`;
+  document.getElementById('sago').focus();
+}
+
 function vGeral(){
   const cs=colabs(),si=STAGES.findIndex(s=>s.k===S.stage),p=period();
   const totalT=cs.reduce((s,u)=>s+targets(u.id).length,0);
@@ -1524,6 +1574,7 @@ function vGeral(){
     <div class="card kpi"><div class="n">${pend}</div><div class="l">Convites pendentes</div></div>
     <div class="card kpi"><div class="n">${pct}%</div><div class="l">Avaliações enviadas (${sentN} de ${totalT})</div></div>
   </div>
+  ${stagePanel()}
   ${periodCard()}
   ${balPanel()}
   <div class="grid">
@@ -1534,17 +1585,9 @@ function vGeral(){
           <div class="field"><label for="pdays">Duração (dias)</label><input id="pdays" name="days" type="number" min="1" max="120" value="${S.rede.days}" required></div>
           <button class="btn" type="submit">Salvar período</button>
         </form>
-        <p class="small muted" style="margin:12px 0 0">Encerra em ${p.end.toLocaleDateString('pt-BR')}. Depois do prazo, os convites fecham sozinhos.</p>
+        <p class="small muted" style="margin:12px 0 0">Prazo sugerido até ${p.end.toLocaleDateString('pt-BR')}. É só uma referência para o contador: as etapas mudam apenas quando o RH libera.</p>
       </section>
-      <section class="card ink"><h2>Etapa atual: ${STAGES[si].t}</h2>
-        <p class="muted small" style="margin:0 0 16px">Ao avançar para a avaliação, a rede é congelada e os convites pendentes expiram.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          ${si>0?`<button class="btn soft" data-act="stage" data-k="${STAGES[si-1].k}">Voltar para ${STAGES[si-1].t}</button>`:''}
-          ${si<2?`<button class="btn accent" data-act="stage" data-k="${STAGES[si+1].k}">Avançar para ${STAGES[si+1].t}</button>`:''}
-        </div>
-        ${si===1&&(()=>{const n=colabs().filter(x=>isLeader(x.id)&&!balState(x.id).sentAt).length;return n})()?`<p class="small" style="margin:14px 0 0;color:var(--yellow)">${colabs().filter(x=>isLeader(x.id)&&!balState(x.id).sentAt).length} ${colabs().filter(x=>isLeader(x.id)&&!balState(x.id).sentAt).length>1?'líderes ainda não enviaram':'líder ainda não enviou'} o balizamento. Ao avançar, as notas guardadas desses líderes ficam fora dos resultados.</p>`:''}
-        ${si===0&&noRede?`<p class="small" style="margin:14px 0 0;color:var(--yellow)">${noRede} ${noRede>1?'pessoas ainda não têm':'pessoa ainda não tem'} nenhuma conexão.</p>`:''}
-      </section>
+
     </div>
     <div class="stack">
       <section class="card"><h2>Quem falta avaliar</h2>
@@ -1653,7 +1696,7 @@ function vResultados(){
     .filter(x=>resultTab==='todos'||x.u.matrizId===resultTab||ledBy(x.u.id).some(m=>m.id===resultTab))
     .sort((a,b)=>(b.g??-1)-(a.g??-1));
   return `
-  ${hero('Resultados','Notas por <em>pessoa</em>','Médias de 0 a 10 por origem, sem contar as respostas em branco. O RH vê todos os números; cada colaborador vê só os próprios, com as regras de anonimato.')}
+  ${hero('Resultados','Notas por <em>pessoa</em>','Médias de 0 a 10 por origem, sem contar as respostas NA. O RH vê todos os números; cada colaborador vê só os próprios, com as regras de anonimato.')}
   <div class="tabs"><button data-act="rtab" data-k="todos" aria-pressed="${resultTab==='todos'}">Todas</button>${S.matrizes.map(m=>`<button data-act="rtab" data-k="${m.id}" aria-pressed="${resultTab===m.id}">${esc(m.name)}</button>`).join('')}</div>
   ${S.evals.length?'':notice('<b>Ainda sem avaliações.</b> Esta tabela é preenchida conforme as avaliações forem enviadas.')}
   <div class="kpis">${CARGOS.map(c=>{const st=cargoStats(c.k,null);return `<div class="card kpi"><div class="n">${fmt(st.overall)}</div><div class="l">Média · ${c.t}<br><span class="small">${st.n} ${st.n===1?'pessoa':'pessoas'}</span></div></div>`}).join('')}</div>
@@ -1695,7 +1738,8 @@ document.addEventListener('click',e=>{
     case 'cancel':S.invites=S.invites.filter(i=>i.id!==id);toast('Convite cancelado');break;
     case 'eval':openEval(id);return;
     case 'rmphoto':u.photo=null;toast('Foto removida');break;
-    case 'stage':S.stage=a.dataset.k;if(S.stage!=='rede')S.invites.forEach(i=>{if(i.status==='pendente'||i.status==='gestor')i.status='expirado'});toast('Etapa alterada para '+STAGES.find(s=>s.k===S.stage).t);break;
+    case 'stageask':openStageAsk(a.dataset.k);return;
+    case 'stage':document.getElementById('modal').innerHTML='';S.stage=a.dataset.k;if(S.stage!=='rede')S.invites.forEach(i=>{if(i.status==='pendente'||i.status==='gestor')i.status='expirado'});toast(stName(S.stage)+' liberada');break;
     case 'askdel':delMatriz=id;break;
     case 'canceldel':delMatriz=null;break;
     case 'delm':S.matrizes=S.matrizes.filter(m=>m.id!==id);S.users.forEach(x=>{if(x.matrizId===id)x.matrizId=null});delMatriz=null;toast('Grupo excluído');break;
@@ -1826,62 +1870,62 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 /* ===================== Tutorial de uso (muda conforme o perfil) ===================== */
 /* Aparece no primeiro acesso de cada pessoa e pode ser reaberto no botão "?" do menu.
    Perfis: colaborador, líder (colaborador + funções de liderança) e RH (painel do RH). */
-const TOUR_V=1;
+const TOUR_V=2;
 let tourI=0,tourK=null;
 const tourKind=()=>isAdmin()?'rh':isLeader(S.session)?'lider':'colab';
 const tourKey=k=>`rede360-tour-v${TOUR_V}-${k}-${S.session}`;
 const tourSeen=k=>{try{return localStorage.getItem(tourKey(k))==='1'}catch(e){return true}};
 const tourMark=k=>{try{localStorage.setItem(tourKey(k),'1')}catch(e){}};
 /* mini ilustrações */
-const tvPerson=(n,s,btn)=>`<div class="tv-row"><span class="tv-av">${n.split(' ').map(x=>x[0]).join('')}</span><span class="tv-tx"><b>${n}</b><small>${s}</small></span>${btn||''}</div>`;
-const tvScale=()=>`<div class="tv-scale">${Array.from({length:11},(_,i)=>`<span class="${i===8?'on':''}">${i}</span>`).join('')}<span class="blank">–</span></div>`;
+const tvPerson=(n,s,btn)=>`<div class="tv-row"><span class="tv-av">${n.split(' ').filter(w=>/^[A-ZÀ-Ú]/.test(w)).slice(0,2).map(x=>x[0]).join('')}</span><span class="tv-tx"><b>${n}</b><small>${s}</small></span>${btn||''}</div>`;
+const tvScale=()=>`<div class="tv-scale">${Array.from({length:11},(_,i)=>`<span class="${i===8?'on':''}">${i}</span>`).join('')}<span class="blank">NA</span></div>`;
 const tvBars=v=>`<div class="tv-bars">${v.map((x,i)=>`<span style="height:${x*10}%" class="${i===0?'self':''}"><i>${x}</i></span>`).join('')}</div>`;
 function tourStages(){const si=STAGES.findIndex(s=>s.k===S.stage);
   return `<div class="tv-stages">${STAGES.map((s,i)=>`<div class="tv-st ${i<si?'done':i===si?'now':''}"><b>${i+1}</b><span>${s.t}</span>${i===si?'<em>Agora</em>':''}</div>`).join('')}</div>`}
 function tourSteps(k){
-  const u=me(),first=u.name.split(' ')[0],dias=S.rede.days;
+  const u=me(),first=u.name.split(' ')[0];
   const boasVindas={icon:'rede',title:`Olá, ${esc(first)}! Este é o Rede 360`,
-    text:k==='rh'?'Aqui você conduz o Feedback 360 de ponta a ponta: cadastro, etapas, sucessão, metas e resultados.'
-      :`O Feedback 360 acontece em 3 etapas. Primeiro você monta a sua rede, depois avalia as pessoas e, no fim, vê seus resultados.`,
+    text:k==='rh'?'Aqui você conduz a Avaliação 360 de ponta a ponta: cadastro, etapas, metas e resultados.'
+      :`A Avaliação 360 acontece em 3 etapas: primeiro você monta a sua rede, depois avalia as pessoas e, no fim, vê seus resultados e recebe seu feedback.`,
     vis:tourStages()};
-  const rede={icon:'rede',title:'1. Monte sua rede',
-    text:`Durante ${dias} dias, convide quem trabalha com você no dia a dia. Ao convidar, diga se a pessoa é seu <b>cliente interno</b> (recebe o seu trabalho) ou <b>fornecedor interno</b> (entrega algo para você). Seu líder aprova e a pessoa aceita.`,
+  const rede={icon:'rede',title:'Etapa 1 · Rede: monte sua rede',
+    text:`Convide quem trabalha com você no dia a dia. Ao convidar, diga se a pessoa é seu <b>cliente interno</b> (recebe o seu trabalho) ou <b>fornecedor interno</b> (entrega algo para você). Seu líder aprova e a pessoa aceita.`,
     vis:tvPerson('Duda Lima','Operações','<span class="tv-btn">+ Convidar</span>')+'<div class="tv-chips"><span class="tv-chip rel">Cliente interno</span><span class="tv-chip">Fornecedor interno</span></div>',
     tip:'Seus pares e seu líder já entram na avaliação automaticamente, sem convite.'};
   const notif={icon:'bell',title:'Fique de olho no sino',
     text:'Convites recebidos, respostas e pedidos de aprovação aparecem no sino do menu. Se recusar um convite, você escolhe o motivo.',
     vis:'<div class="tv-bell">'+ic('bell')+'<span>3</span></div>'+tvPerson('Caio Souza','convidou você · cliente interno','<span class="tv-btn ok">Aceitar</span>')};
-  const avaliar={icon:'avaliar',title:'2. Avalie as pessoas',
-    text:'Na etapa 2, a aba <b>Avaliar</b> abre com todo mundo que você vai avaliar: rede, pares, líder e você mesmo (autoavaliação). São 5 quesitos com nota de <b>0 a 10</b>. Se não souber avaliar um quesito, deixe <b>em branco</b>.',
+  const avaliar={icon:'avaliar',title:'Etapa 2 · Avaliação: avalie as pessoas',
+    text:'A aba <b>Avaliar</b> abre com todo mundo que você vai avaliar: rede, pares, líder e você mesmo (autoavaliação). São 5 quesitos com nota de <b>0 a 10</b>. Se não souber avaliar um quesito, marque <b>NA</b>.',
     vis:'<div class="tv-q"><small>Resiliência e Comprometimento</small>'+tvScale()+'</div>',
     tip:'O comentário final é obrigatório. Antes de enviar, o app pede confirmação: depois de enviada, a avaliação não pode ser editada.'};
-  const perfil={icon:'perfil',title:'3. Seus resultados',
-    text:'No <b>Perfil</b> você troca sua foto e seu nome. Os resultados só aparecem no fim do ciclo, em gráficos por visão: autoavaliação, líder, pares e rede.',
+  const perfil={icon:'perfil',title:'Etapa 3 · Resultados: veja seus resultados e receba seu feedback',
+    text:'No <b>Perfil</b>, ao final do ciclo, você vê seus resultados em gráficos por visão (autoavaliação, líder, pares e rede) e recebe o feedback de quem te avaliou.',
     vis:tvBars([9,7,8,6,8]),
     tip:'Ninguém vê quem deu cada nota. Um grupo só aparece quando tem pelo menos 2 respostas.'};
-  const lidAprova={icon:'rede',title:'Aprove os convites da sua equipe',
-    text:'Quando alguém da sua equipe convida uma pessoa, o pedido chega primeiro para você. Aprove um por um ou <b>em massa</b>. Se não aprovar, escolha uma justificativa: a pessoa vai vê-la.',
+  const lidAprova={icon:'rede',title:'Etapa 1 · Rede: aprove os convites da sua equipe',
+    text:'Quando alguém da sua equipe convida uma pessoa, o pedido chega primeiro para você. Aprove um por um ou <b>em massa</b>. Se reprovar, escolha uma justificativa.',
     vis:tvPerson('Ana Souza → Duda Lima','cliente interno','<span class="tv-btn ok">Aprovar</span>'),
     tip:'Em <b>Minha rede</b>, use “Alterar a rede dos meus colaboradores” para incluir pessoas direto na rede de alguém da equipe.'};
-  const lidBal={icon:'balizamento',title:'Balizamento: revise antes de enviar',
+  const lidBal={icon:'balizamento',title:'Etapa 2 · Avaliação: balizamento',
     text:'As notas que você dá para a sua equipe ficam <b>guardadas</b> no Balizamento. Lá você compara todo mundo lado a lado, pode <b>ajustar as notas uma única vez</b>, aprova cada uma e faz o envio final.',
     vis:'<div class="tv-chips"><span class="tv-chip warn">Aguardando</span><span class="tv-chip good">✓ Aprovada</span><span class="tv-btn">Enviar para o balizamento</span></div>',
-    tip:'Até o envio final, ninguém vê essas notas. O botão de envio só libera com toda a equipe avaliada e aprovada.'};
-  const lidEquipe={icon:'equipe',title:'Minha equipe',
-    text:'Na etapa 3, a aba <b>Minha equipe</b> mostra o resultado final de cada pessoa: faixa de desempenho, notas por quesito, comparação com o cargo e quem é sucessor mapeado.',
+    tip:'Até a próxima etapa, ninguém vê essas notas. O botão de envio só libera com toda a equipe avaliada e aprovada.'};
+  const lidEquipe={icon:'equipe',title:'Etapa 3 · Resultados: minha equipe',
+    text:'A aba <b>Minha equipe</b> mostra o resultado final de cada pessoa: faixa de desempenho, notas por quesito e comparação com o cargo.',
     vis:'<div class="tv-chips"><span class="tv-chip good">Acima do esperado</span><span class="tv-chip warn">Dentro</span><span class="tv-chip bad">Abaixo</span></div>'};
   const rhModo={icon:'geral',title:'Dois modos: você e o RH',
     text:'No topo da tela, o seletor troca entre <b>Meu Rede 360</b> (você participa como qualquer colaborador) e <b>Painel do RH</b> (gestão do ciclo).',
     vis:'<div class="tv-chips"><span class="tv-chip">Meu Rede 360</span><span class="tv-chip ink">Painel do RH</span></div>'};
   const rhGeral={icon:'geral',title:'Visão geral e etapas',
-    text:'Defina a data de início e a duração da rede, acompanhe convites e avaliações e avance as etapas: <b>Rede → Avaliação → Resultados</b>. Ao avançar, convites em aberto expiram.',
+    text:'Acompanhe convites e avaliações e avance as etapas: <b>Etapa 1 · Rede → Etapa 2 · Avaliação → Etapa 3 · Resultados</b>. Ao avançar, convites em aberto expiram.',
     vis:tourStages(),
     tip:'O cartão “Balizamento dos líderes” mostra quem já enviou. Notas de líderes que não enviarem ficam fora dos resultados.'};
   const rhCad={icon:'pessoas',title:'Pares e colaboradores',
     text:'Em <b>Colaboradores</b>, cadastre pessoas (só e-mails cadastrados conseguem entrar) e defina grupo de pares e cargo, que decide as perguntas. Em <b>Pares</b>, escolha o líder de cada grupo.',
     vis:tvPerson('Novo colaborador','nome@takodadatacenters.com','<span class="tv-btn">Adicionar</span>')};
-  const rhSuc={icon:'sucessao',title:'Sucessão, 9 Box e resultados',
-    text:'Em <b>Sucessão</b>, indique Sucessor Emergencial, Imediato e Em Preparação de cada líder. No <b>9 Box</b> (só RH), lance ou importe as notas de metas anuais. Em <b>Resultados</b>, veja todas as notas.',
+  const rhSuc={icon:'ninebox',title:'9 Box e resultados',
+    text:'No <b>9 Box</b> (só RH), lance ou importe as notas de metas anuais. Em <b>Resultados</b>, veja todas as notas.',
     vis:'<div class="tv-nine">'+Array.from({length:9},(_,i)=>`<span class="${[0,1,3].includes(i)?'g':[2,4,6].includes(i)?'y':'o'}"></span>`).join('')+'</div>'};
   if(k==='rh')return [boasVindas,rhModo,rhGeral,rhCad,rhSuc];
   if(k==='lider')return [boasVindas,rede,lidAprova,avaliar,lidBal,lidEquipe,perfil];
