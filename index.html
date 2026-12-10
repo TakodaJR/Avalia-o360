@@ -252,6 +252,10 @@ select.inline{padding:6px 12px;border:0;border-radius:999px;background:var(--car
 .f3{right:0;top:212px;transform:rotate(3deg)}
 .f3.orange{background:var(--accent);color:var(--on-accent)}
 .portrait label.edit{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3}
+.nick{color:var(--ink-3);font-weight:500;font-size:.92em}
+.pnick{text-align:center;color:var(--ink-3);font-size:18px;margin:-2px 0 8px}
+.balbar{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+th.qth{white-space:normal;min-width:84px;max-width:100px;line-height:1.15;font-size:11.5px;vertical-align:bottom}
 .pname{font-weight:700;font-size:clamp(38px,7vw,60px);letter-spacing:-.05em;line-height:1;text-align:center;margin:8px 0 6px}
 @media (prefers-reduced-motion:no-preference){.float{animation:bob 6s ease-in-out infinite}.f2{animation-delay:-2s}.f3{animation-delay:-4s}
   @keyframes bob{50%{translate:0 -5px}}
@@ -454,11 +458,20 @@ table.heat .avgrow td{background:var(--card-2)}
 .scale.lbl span small{font-size:11px;font-weight:500;color:var(--ink-2);text-align:center;line-height:1.15}
 .scale.lbl input:checked+span small{color:inherit;opacity:.8}
 .qc{margin-top:10px}
-.qc summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);list-style:none;display:block}
+.qc summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px dashed var(--accent);border-radius:999px;background:var(--accent-soft)}
+.qc summary:hover{border-style:solid}
+.qc summary .i{width:16px;height:16px}
+.qc summary .opt{font-weight:500;font-size:12px;color:var(--ink-3)}
+.qc[open] summary{border-style:solid}
 .qc summary::-webkit-details-marker{display:none}
 @media (max-width:520px){.scale.lbl small{display:none}.scale.lbl label:first-child small,.scale.lbl label:last-child small{display:block}}
-.qc summary::before{content:"+";font-weight:700;color:var(--accent);display:inline-block;width:14px}
-.qc[open] summary::before{content:"–"}
+.qc summary::before{content:none}
+.evpend{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.evpend-n{display:flex;align-items:baseline;gap:8px}
+.evpend-n b{font-size:40px;letter-spacing:-.04em;color:var(--accent);line-height:1}
+.evpend-n span{font-weight:600}
+.btn.held{background:var(--yellow-soft);color:var(--yellow-ink);border:1px solid var(--yellow)}
+.btn.held:hover{background:var(--yellow);color:#1a1a1a}
 .qc textarea{width:100%;margin-top:8px;padding:10px 14px;border:0;border-radius:14px;background:var(--card-2)}
 .qc textarea:focus{outline:2px solid var(--ink)}
 .qerr{color:var(--accent);font-size:13px;font-weight:600;margin-top:8px}
@@ -572,6 +585,37 @@ table.heat td.cell.adj{position:relative}
 .sp-fx{margin:0 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
 @media (max-width:760px){.sp-steps{grid-template-columns:1fr}.sp-act{justify-content:stretch}.sp-act .btn{flex:1;justify-content:center}}
 
+/* Gráfico por origem */
+.og-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 6px;font-size:13px;color:var(--ink-2)}
+.og-legend span{display:inline-flex;align-items:center;gap:7px}
+.og-legend span.off{opacity:.55}
+.og-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.og-legend i.ring{border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.og-legend small{font-size:11.5px;color:var(--ink-3)}
+.ogchart{width:100%;height:auto;display:block;margin-top:6px}
+.ogchart .gl{stroke:var(--line);stroke-width:1}.ogchart .base{stroke:var(--line-2);stroke-width:1}
+.ogchart .tk{font-size:11px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.ogchart .xl{font-size:12.5px;fill:var(--ink-2);font-weight:600}
+.ogchart .autoln{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3;opacity:.55}
+.ogchart .autoring{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.ogchart .ob:hover path{opacity:.8}
+.og-tab summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);margin-top:10px;width:max-content}
+
+.og-h{font-size:14px;margin:18px 0 4px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.og-geral{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ogg-row{display:grid;grid-template-columns:170px 1fr 52px;gap:12px;align-items:center}
+.ogg-l{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.ogg-l i{width:12px;height:12px;border-radius:3px;flex:none}
+.ogg-l i.ring{border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--ink);background:var(--card)}
+.ogg-track{position:relative;height:16px;background:var(--card-2);border-radius:6px}
+.ogg-bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.ogg-bar.auto{background:var(--card);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.ogg-ref{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink);opacity:.6}
+.ogg-v{text-align:right;font-size:16px}
+.ogg-note{display:flex;align-items:center;gap:8px;margin-top:2px}
+.ogg-refkey{display:inline-block;width:0;height:14px;border-left:2px dashed var(--ink);opacity:.6}
+@media (max-width:640px){.ogg-row{grid-template-columns:118px 1fr 40px;gap:8px}.ogg-l{font-size:12.5px}}
+
 /* ===== Versão conectada: login, barra do usuário, carregando ===== */
 .ubar .wrap{display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap;padding-block:10px;font-size:12.5px;color:var(--ink-2)}
 .ubar select{border:1.5px solid var(--line-2);background:var(--card);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink)}
@@ -620,6 +664,7 @@ body.nologin .ubar,body.nologin header.top,body.nologin #stages{display:none}
 <script>
 /* ===================== Ícones ===================== */
 const I={
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 12h7M12 8.5v7"/>',
  ninebox:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
  balizamento:'<path d="M3 12h18"/><path d="M7 8v8M12 5v14M17 9v6"/>',
  equipe:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/>',
@@ -719,7 +764,7 @@ const ledBy=uid=>S.matrizes.filter(m=>m.leaderId===uid);
 const isLeader=uid=>ledBy(uid).length>0;
 const leaderOf=u=>{const m=M(u.matrizId);return m&&m.leaderId&&m.leaderId!==u.id?U(m.leaderId):null};
 const colabs=()=>S.users.filter(u=>u.role!=='admin');
-const connections=uid=>S.invites.filter(i=>i.status==='aceito'&&(i.from===uid||i.to===uid)).map(i=>i.from===uid?i.to:i.from).filter(U);
+const connections=uid=>[...new Set(S.invites.filter(i=>i.status==='aceito'&&(i.from===uid||i.to===uid)).map(i=>i.from===uid?i.to:i.from))].filter(U);
 /* Quem cada pessoa avalia, com prioridade: líder > equipe > matriz > rede */
 function targets(uid){
   const u=U(uid),t=new Map();
@@ -730,6 +775,8 @@ function targets(uid){
   return [...t].map(([id,type])=>({user:U(id),type})).filter(x=>x.user);
 }
 const evalOf=(a,b)=>S.evals.find(e=>e.from===a&&e.to===b);
+/* Avaliações que a pessoa ainda precisa fazer (inclui a autoavaliação) */
+const evalPend=uid=>targets(uid).filter(x=>!evalOf(uid,x.user.id)).length+(S.evals.some(e=>e.from===uid&&e.to===uid)?0:1);
 const cargoOf=u=>u.cargo||(isLeader(u.id)?'lideranca':'analista');
 const cargoName=k=>(CARGOS.find(c=>c.k===k)||{}).t||'';
 const evalOpen=()=>S.stage==='avaliacao'||(TEST_EVAL&&S.stage!=='encerrado');
@@ -770,6 +817,8 @@ const fmt=n=>n==null?'–':n.toFixed(1).replace('.',',');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initials=n=>n.split(' ').filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase();
 function av(u,cls=''){const c='c'+((u.name.charCodeAt(0)+u.name.length)%3);return `<div class="av ${c} ${cls}">${u.photo?`<img src="${u.photo}" alt="">`:esc(initials(u.name))}</div>`}
+/* Apelido: aparece ao lado do nome, entre aspas */
+const nk=u=>u&&u.nick?` <span class="nick">“${esc(u.nick)}”</span>`:'';
 function sub(u){
   if(u.role==='admin')return 'RH · Administração';
   const led=ledBy(u.id),l=leaderOf(u);if(led.length){const n=myTeam(u.id).length;return 'Líder · '+n+(n===1?' pessoa na equipe':' pessoas na equipe')+(l?' · equipe de '+l.name:'')}
@@ -814,6 +863,12 @@ const flip=r=>r==='cliente'?'fornecedor':'cliente';
 const relTo=(inv,eu)=>!inv||!inv.rel?null:inv.from===eu?inv.rel:flip(inv.rel);
 const relChip=r=>r?`<span class="chip rel-${r}">Seu ${REL[r].t.toLowerCase()}</span>`:'';
 const pairOpen=(a,b)=>S.invites.find(i=>((i.from===a&&i.to===b)||(i.from===b&&i.to===a))&&!CLOSED.includes(i.status));
+/* Cada pessoa pode convidar a outra, mesmo que já exista um convite no sentido contrário */
+const linked=(a,b)=>S.invites.some(i=>i.status==='aceito'&&((i.from===a&&i.to===b)||(i.from===b&&i.to===a)));
+const sentOpen=(a,b)=>S.invites.find(i=>i.from===a&&i.to===b&&!CLOSED.includes(i.status));
+const blockInv=(a,b)=>linked(a,b)||!!sentOpen(a,b);
+/* Convite aceito entre eu e outro: vale primeiro o que EU enviei (a minha classificação da pessoa) */
+const acceptedRel=(eu,o)=>S.invites.find(i=>i.status==='aceito'&&i.from===eu&&i.to===o)||S.invites.find(i=>i.status==='aceito'&&i.from===o&&i.to===eu);
 function ago(t){if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<1?'agora':m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`}
 function placePanel(){
   const b=document.querySelector('.bellbtn'),p=document.getElementById('npanel');if(!b)return;
@@ -853,7 +908,7 @@ function render(){
   document.getElementById('nav').innerHTML='<span class="brand" role="img" aria-label="Rede 360"></span>'+items.map(([k,t])=>navLocked(k)
     ?(k==='avaliar'||k==='balizamento'?`<button data-go="${k}" class="locked" aria-disabled="true" title="${k==='avaliar'?'A avaliação':'O balizamento'} abre quando o período de rede terminar">${ic('lock')}<span class="lbl">${t}</span><span class="timer ctimer">${countdown()}</span></button>`
       :`<button data-go="${k}" class="locked" aria-disabled="true" title="Disponível na etapa 3 (Resultados)">${ic('lock')}<span class="lbl">${t}</span><span class="timer">Etapa 3</span></button>`)
-    :`<button data-go="${k}" ${k===view?'aria-current="page"':''}>${ic(k)}<span class="lbl">${t}</span>${k==='rede'&&(pendingIn().length+approvals().length)?`<span class="badge" aria-label="${pendingIn().length+approvals().length} pendências">${pendingIn().length+approvals().length}</span>`:''}</button>`).join('')
+    :`<button data-go="${k}" ${k===view?'aria-current="page"':''}>${ic(k)}<span class="lbl">${t}</span>${k==='rede'&&(pendingIn().length+approvals().length)?`<span class="badge" aria-label="${pendingIn().length+approvals().length} pendências">${pendingIn().length+approvals().length}</span>`:''}${k==='avaliar'&&evalOpen()&&!isAdmin()&&evalPend(u.id)?`<span class="badge" aria-label="${evalPend(u.id)} avaliações pendentes">${evalPend(u.id)}</span>`:''}</button>`).join('')
     +(isAdmin()?'':`<button class="bellbtn ${notifCount()>lastCount?'ring':''}" data-act="bell" aria-label="Notificações${notifCount()?`, ${notifCount()} novas`:''}" aria-expanded="${nOpen}">${ic('bell')}${notifCount()?`<span class="badge">${notifCount()}</span>`:''}</button>`)
     +`<button class="helpbtn" data-act="tour-open" aria-label="Como usar o Rede 360" title="Como usar">?</button><span class="meav" title="${esc(u.name)}">${av(u,'sm')}</span>`;
   lastCount=notifCount();
@@ -884,7 +939,7 @@ setInterval(()=>S&&document.querySelectorAll('.ctimer').forEach(el=>el.textConte
 const skipped=new Set();
 function suggestions(id){
   const mine=new Set(connections(id));
-  const taken=new Set(S.invites.filter(i=>(i.from===id||i.to===id)&&!CLOSED.includes(i.status)).map(i=>i.from===id?i.to:i.from));
+  const taken=new Set(S.invites.filter(i=>(i.from===id&&!CLOSED.includes(i.status))||(i.to===id&&i.status==='aceito')).map(i=>i.from===id?i.to:i.from));
   const auto=new Set(targets(id).filter(t=>t.type!=='rede').map(t=>t.user.id));
   return colabs().filter(x=>x.id!==id&&!taken.has(x.id)&&!auto.has(x.id)&&!skipped.has(x.id))
     .map(x=>({x,mut:connections(x.id).filter(c=>mine.has(c)).length}))
@@ -897,12 +952,12 @@ function personAction(x){
   const u=me();
   if(isAdmin())return `<button class="btn soft sm" data-act="gopen" data-id="${x.id}">Abrir cadastro</button>`;
   if(x.id===u.id)return '<span class="chip">Você</span>';
-  const inv=pairOpen(u.id,x.id);
   const t=targets(u.id).find(y=>y.user.id===x.id);
-  if(inv&&inv.status==='aceito')return '<span class="chip good">Na sua rede</span>';
-  if(inv&&inv.from===u.id)return inv.status==='gestor'?'<span class="chip yellow">Aguardando gestor</span>':'<span class="chip yellow">Convite enviado</span>';
-  if(inv&&inv.status==='gestor')return '<span class="chip">Convite em análise</span>';
-  if(inv)return `<button class="btn accent sm" data-act="accept" data-id="${inv.id}" ${redeOpen()?'':'disabled'}>Aceitar convite</button>`;
+  if(linked(u.id,x.id))return '<span class="chip good">Na sua rede</span>';
+  const inc=S.invites.find(i=>i.from===x.id&&i.to===u.id&&i.status==='pendente');
+  if(inc)return `<button class="btn accent sm" data-act="accept" data-id="${inc.id}" ${redeOpen()?'':'disabled'}>Aceitar convite</button>`;
+  const mine=sentOpen(u.id,x.id);
+  if(mine)return mine.status==='gestor'?'<span class="chip yellow">Aguardando gestor</span>':'<span class="chip yellow">Convite enviado</span>';
   if(t&&t.type!=='rede')return `<span class="chip">${t.type==='lider'?'Seu líder':t.type==='equipe'?'Sua equipe':'Seus pares'}</span>`;
   return `<button class="btn sm" data-act="invite" data-id="${x.id}" ${redeOpen()?'':'disabled'}>Convidar</button>`;
 }
@@ -932,7 +987,7 @@ function vRede(){
   const apr=approvals();
   const conns=connections(u.id).map(U);
   const term=q.trim().toLowerCase();
-  const found=term?colabs().filter(x=>x.id!==u.id&&(x.name+' '+x.email+' '+sub(x)).toLowerCase().includes(term)):[];
+  const found=term?colabs().filter(x=>x.id!==u.id&&(x.name+' '+(x.nick||'')+' '+x.email+' '+sub(x)).toLowerCase().includes(term)):[];
   const sugg=suggestions(u.id);
   const auto=targets(u.id).filter(t=>t.type!=='rede');
   const dis=open?'':'disabled';
@@ -940,13 +995,13 @@ function vRede(){
   if(S.stage!=='rede')warn=notice('<b>A etapa de rede terminou.</b> Novos convites estão bloqueados, mas você pode consultar suas conexões.');
   else if(p.over)warn=notice('<b>O prazo sugerido da rede terminou.</b> Você ainda pode enviar e responder convites até o RH liberar a etapa 2.');
   return `
-  ${hero('Etapa 1 · Rede','Monte sua <em>rede</em>','Convide quem trabalha com você no dia a dia. Seu gestor aprova o convite, a pessoa aceita, e vocês se avaliam na etapa 2. Seus pares e seu líder já entram automaticamente.')}
+  ${hero('Etapa 1 · Rede','Monte sua <em>rede</em>','Convide quem trabalha com você no dia a dia. Seu gestor aprova o convite, a pessoa aceita, e vocês se avaliam na etapa 2. Seus pares e seu líder já fazem parte da sua rede.')}
   ${apr.length?(()=>{aprSel.forEach(x=>{if(!apr.some(i=>i.id===x))aprSel.delete(x)});const k=aprSel.size,all=k===apr.length;return `<section class="card ink apr" style="margin-bottom:20px">
     <div class="apr-h"><h2 style="margin:0">Aprovações da sua equipe <span class="chip orange">${apr.length}</span></h2>
       <div class="apr-bulk">${k?`<button class="btn soft sm" data-act="rejsel" ${dis}>Não aprovar ${k}</button><button class="btn accent sm" data-act="aprsel" ${dis}>Aprovar selecionados (${k})</button>`:`<button class="btn accent sm" data-act="aprall" ${dis}>Aprovar todos (${apr.length})</button>`}</div></div>
     <p class="small muted" style="margin:6px 0 10px">Os convites que a sua equipe envia só chegam às outras pessoas depois da sua aprovação.</p>
     <label class="apr-all"><input type="checkbox" id="aprAll" ${all?'checked':''} ${dis}> Selecionar todos</label>
-    <div class="list">${apr.map(i=>{const f=U(i.from),t=U(i.to);return `<div class="row"><input type="checkbox" class="aprck" data-id="${i.id}" ${aprSel.has(i.id)?'checked':''} ${dis} aria-label="Selecionar convite de ${esc(f.name)} para ${esc(t.name)}">${av(f,'sm')}<div class="info"><div class="name">${esc(f.name)} → ${esc(t.name)}</div><div class="sub">Quer adicionar ${esc(t.name.split(' ')[0])} como ${i.rel?REL[i.rel].t.toLowerCase():'conexão'} · ${esc(sub(t))}</div></div>
+    <div class="list">${apr.map(i=>{const f=U(i.from),t=U(i.to);return `<div class="row"><input type="checkbox" class="aprck" data-id="${i.id}" ${aprSel.has(i.id)?'checked':''} ${dis} aria-label="Selecionar convite de ${esc(f.name)} para ${esc(t.name)}">${av(f,'sm')}<div class="info"><div class="name">${esc(f.name)}${nk(f)} → ${esc(t.name)}</div><div class="sub">Quer adicionar ${esc(t.name.split(' ')[0])} como ${i.rel?REL[i.rel].t.toLowerCase():'conexão'} · ${esc(sub(t))}</div></div>
       <button class="btn accent sm" data-act="approve" data-id="${i.id}" ${dis}>Aprovar</button><button class="btn soft sm" data-act="reject" data-id="${i.id}" ${dis}>Não aprovar</button></div>`}).join('')}</div></section>`})():''}
   ${periodCard()}${warn}
   ${isLeader(u.id)?teamNetCard(u):''}
@@ -957,29 +1012,31 @@ function vRede(){
     </div>
     ${term
       ?`<div class="fhd">${found.length} ${found.length===1?'resultado':'resultados'} para “${esc(q)}”</div>
-        ${found.length?`<div class="list">${found.slice(0,12).map(x=>`<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}</div><div class="sub">${esc(sub(x))} · ${esc(x.email)}</div></div>${personAction(x)}</div>`).join('')}</div>`
+        ${found.length?`<div class="list">${found.slice(0,12).map(x=>`<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}${nk(x)}</div><div class="sub">${esc(sub(x))} · ${esc(x.email)}</div></div>${personAction(x)}</div>`).join('')}</div>`
         :`<div class="empty">Ninguém encontrado. Tente outro nome ou o grupo de pares da pessoa.</div>`}`
       :open&&sugg.length
-        ?`<div class="fhd">Sugestões para você</div><div class="sgrid">${sugg.map(({x,mut})=>`<div class="sg">${av(x)}<div class="info"><div class="name">${esc(x.name)}</div><div class="sub">${mut?`${mut} ${mut===1?'conexão':'conexões'} em comum`:esc(sub(x))}</div></div><button class="btn sm" data-act="invite" data-id="${x.id}">Convidar</button><button class="x" data-act="skip" data-id="${x.id}" aria-label="Dispensar sugestão de ${esc(x.name)}">×</button></div>`).join('')}</div>`
+        ?`<div class="fhd">Sugestões para você</div><div class="sgrid">${sugg.map(({x,mut})=>`<div class="sg">${av(x)}<div class="info"><div class="name">${esc(x.name)}${nk(x)}</div><div class="sub">${mut?`${mut} ${mut===1?'conexão':'conexões'} em comum`:esc(sub(x))}</div></div><button class="btn sm" data-act="invite" data-id="${x.id}">Convidar</button><button class="x" data-act="skip" data-id="${x.id}" aria-label="Dispensar sugestão de ${esc(x.name)}">×</button></div>`).join('')}</div>`
         :`<div class="fhd">Digite um nome para encontrar colegas e enviar convites.</div>`}
   </section>
   <div class="grid">
     <div class="stack">
       <section class="card"><h2>Convites recebidos <span class="chip orange">${inbox.length}</span></h2>
-        ${inbox.length?`<div class="list">${inbox.map(i=>{const f=U(i.from);return `<div class="row">${av(f)}<div class="info"><div class="name">${esc(f.name)}</div><div class="sub">Te adicionou como ${i.rel?REL[i.rel].t.toLowerCase():'conexão'}${i.addedBy?` (indicação de ${esc(U(i.addedBy).name)})`:''} · ${esc(sub(f))}</div></div>
+        ${inbox.length?`<div class="list">${inbox.map(i=>{const f=U(i.from);return `<div class="row">${av(f)}<div class="info"><div class="name">${esc(f.name)}${nk(f)}</div><div class="sub">Te adicionou como ${i.rel?REL[i.rel].t.toLowerCase():'conexão'}${i.addedBy?` (indicação de ${esc(U(i.addedBy).name)})`:''} · ${esc(sub(f))}</div></div>
           <button class="btn accent sm" data-act="accept" data-id="${i.id}" ${dis}>Aceitar</button><button class="btn soft sm" data-act="decline" data-id="${i.id}" ${dis}>Recusar</button></div>`}).join('')}</div>`
         :`<div class="empty">Nenhum convite esperando resposta.</div>`}
       </section>
       <section class="card"><h2>Convites enviados <span class="chip">${sent.length}</span></h2>
-        <div class="list">${sent.map(i=>{const t=U(i.to);return `<div class="row">${av(t)}<div class="info"><div class="name">${esc(t.name)}</div><div class="sub">${i.rel?REL[i.rel].t+' · ':''}${i.status==='gestor'?`Aguardando aprovação de ${esc(U(i.approver)?U(i.approver).name:'gestor')} (seu gestor)`:'Aprovado pelo gestor · aguardando resposta'}</div></div>${i.status==='gestor'?'<span class="chip yellow">1/2</span>':'<span class="chip orange">2/2</span>'}<button class="btn soft sm" data-act="cancel" data-id="${i.id}" ${dis}>Cancelar</button></div>`}).join('')||'<div class="empty">Nenhum convite pendente.</div>'}</div>
+        <div class="list">${sent.map(i=>{const t=U(i.to);return `<div class="row">${av(t)}<div class="info"><div class="name">${esc(t.name)}${nk(t)}</div><div class="sub">${i.rel?REL[i.rel].t+' · ':''}${i.status==='gestor'?`Aguardando aprovação de ${esc(U(i.approver)?U(i.approver).name:'gestor')} (seu gestor)`:'Aprovado pelo gestor · aguardando resposta'}</div></div>${i.status==='gestor'?'<span class="chip yellow">1/2</span>':'<span class="chip orange">2/2</span>'}<button class="btn soft sm" data-act="cancel" data-id="${i.id}" ${dis}>Cancelar</button></div>`}).join('')||'<div class="empty">Nenhum convite pendente.</div>'}</div>
       </section>
     </div>
     <div class="stack">
-      <section class="card"><h2>Já fazem parte da sua rede <span class="chip">${conns.length}</span></h2>
-        <div class="list">${conns.map(x=>{const r=relTo(pairOpen(u.id,x.id),u.id);return `<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}</div><div class="sub">${esc(sub(x))}</div></div>${r?relChip(r):'<span class="chip good">Conectado</span>'}</div>`}).join('')||'<div class="empty">Você ainda não tem conexões.</div>'}</div>
-      </section>
-      ${auto.length?`<section class="card"><h2>Já entram na avaliação</h2><p class="small muted" style="margin:-6px 0 8px">${isLeader(u.id)?'Seus pares, seu líder e sua equipe, sem precisar de convite.':'Seus pares e seu líder, sem precisar de convite.'}</p>
-        <div class="list">${auto.map(t=>`<div class="row">${av(t.user,'sm')}<div class="info"><div class="name">${esc(t.user.name)}</div></div><span class="chip">${t.type==='lider'?'Líder':t.type==='equipe'?'Equipe':'Pares'}</span></div>`).join('')}</div></section>`:''}
+      ${(()=>{const autoIds=new Set(auto.map(t=>t.user.id)),rest=conns.filter(x=>!autoIds.has(x.id)),n=auto.length+rest.length;
+        return `<section class="card"><h2>Já fazem parte da sua rede <span class="chip">${n}</span></h2>
+        ${auto.length?`<p class="small muted" style="margin:-6px 0 8px">${isLeader(u.id)?'Seus pares, seu líder e sua equipe entram automaticamente, sem convite.':'Seus pares e seu líder entram automaticamente, sem convite.'}</p>`:''}
+        <div class="list">${auto.map(t=>`<div class="row">${av(t.user)}<div class="info"><div class="name">${esc(t.user.name)}${nk(t.user)}</div><div class="sub">${esc(sub(t.user))}</div></div><span class="chip">${t.type==='lider'?'Seu líder':t.type==='equipe'?'Sua equipe':'Pares'}</span></div>`).join('')}
+        ${rest.map(x=>{const r=relTo(acceptedRel(u.id,x.id),u.id);return `<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}${nk(x)}</div><div class="sub">${esc(sub(x))}</div></div>${r?relChip(r):'<span class="chip good">Conectado</span>'}</div>`}).join('')}
+        ${n?'':'<div class="empty">Você ainda não tem conexões.</div>'}</div>
+      </section>`})()}
     </div>
   </div>`;
 }
@@ -990,7 +1047,7 @@ function teamNetCard(u){
   return `<section class="card" style="margin-bottom:20px"><h2>Alterar a rede dos meus colaboradores <span class="chip">${team.length}</span></h2>
     <p class="small muted" style="margin:-6px 0 8px">Adicione pessoas à rede de quem você lidera. Como você é o líder, o convite não precisa de aprovação e a pessoa da sua equipe é avisada.</p>
     <div class="list">${team.map(x=>{const r=(RAW&&RAW.redeEq||[]).find(y=>y.pessoa===x.id),n=r?r.conexoes:connections(x.id).length,p=r?r.pendentes:S.invites.filter(i=>(i.from===x.id||i.to===x.id)&&(i.status==='pendente'||i.status==='gestor')).length;
-      return `<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}</div><div class="sub">${esc(cargoName(cargoOf(x)))} · ${n} ${n===1?'conexão':'conexões'} na rede${p?` · ${p} ${p===1?'convite pendente':'convites pendentes'}`:''}</div></div>
+      return `<div class="row">${av(x)}<div class="info"><div class="name">${esc(x.name)}${nk(x)}</div><div class="sub">${esc(cargoName(cargoOf(x)))} · ${n} ${n===1?'conexão':'conexões'} na rede${p?` · ${p} ${p===1?'convite pendente':'convites pendentes'}`:''}</div></div>
         <button class="btn sm" data-act="leadadd" data-id="${x.id}" ${redeOpen()?'':'disabled'}>+ Adicionar à rede</button></div>`}).join('')}</div></section>`;
 }
 
@@ -1000,17 +1057,17 @@ function vAvaliar(){
   const se=selfEval(u.id),total=list.length+1,done=list.filter(x=>evalOf(u.id,x.user.id)).length+(se?1:0),pct=Math.round(done/total*100);
   const groups=[['lider','Seu líder'],['equipe','Sua equipe'],['matriz','Seus pares'],['rede','Sua rede']];
   return `
-  ${hero('Etapa 2 · Avaliação','Avalie quem <em>trabalha</em> com você',`Suas respostas sobre colegas e líder são anônimas. A pessoa vê só médias, e apenas depois de receber pelo menos ${MIN_ANON} avaliações do mesmo grupo.`)}
+  ${hero('Etapa 2 · Avaliação','Avalie a sua <em>rede</em>',`Suas respostas sobre colegas e líder são anônimas. A pessoa vê só médias, e apenas depois de receber pelo menos ${MIN_ANON} avaliações do mesmo grupo.`)}
   ${S.stage==='rede'?(TEST_EVAL?notice('<b>Modo de teste.</b> A avaliação está liberada antes do fim do período de rede só para testes. Na versão final, ela abre quando o RH avançar para a etapa 2.'):notice('<b>A avaliação ainda não começou.</b> Ela abre quando terminar o período de rede. Veja abaixo quem você vai avaliar.')):''}
   ${S.stage==='encerrado'?notice('<b>Ciclo encerrado.</b> As avaliações não podem mais ser enviadas ou alteradas.'):''}
-  <section class="card" style="margin-bottom:20px"><div class="prog"><strong class="num">${done} de ${total}</strong><div class="bar"><span style="width:${pct}%"></span></div><span class="num">${pct}%</span></div></section>
+  <section class="card evpend" style="margin-bottom:20px"><div class="evpend-n"><b class="num">${total-done}</b><span>${total-done===1?'avaliação pendente':'avaliações pendentes'}</span></div><div class="prog" style="flex:1"><strong class="num">${done} de ${total} feitas</strong><div class="bar"><span style="width:${pct}%"></span></div><span class="num">${pct}%</span></div></section>
   <section class="card self" style="margin-bottom:20px"><div class="row" style="border:0;padding:0">${av(u)}<div class="info"><div class="name">Sua autoavaliação</div><div class="sub" style="white-space:normal">Avalie você mesmo(a) nos mesmos 5 quesitos. Ela não entra na sua média: serve para comparar como você se vê com como os outros te veem.</div></div>
     ${se?`<span class="chip good">Enviada</span>`:`<button class="btn ${open?'accent':''} sm" data-act="eval" data-id="${u.id}" ${open?'':'disabled'}>Fazer autoavaliação</button>`}</div></section>
   <div class="stack">${groups.map(([k,t])=>{const g=list.filter(x=>x.type===k);if(!g.length)return '';return `
     <section class="card"><h2>${t} <span class="chip">${g.length}</span></h2><div class="list">${g.map(x=>{const e=evalOf(u.id,x.user.id);return `
-      <div class="row">${av(x.user)}<div class="info"><div class="name">${esc(x.user.name)}</div><div class="sub">${esc(sub(x.user))} · ${esc(cargoName(cargoOf(x.user)))}</div></div>
-      ${x.type==='rede'?relChip(relTo(pairOpen(u.id,x.user.id),u.id)):''}
-      ${e?(e.held?`<button class="btn soft sm" data-go="balizamento">No balizamento</button>`:`<span class="chip good">Avaliação enviada</span>`)
+      <div class="row">${av(x.user)}<div class="info"><div class="name">${esc(x.user.name)}${nk(x.user)}</div><div class="sub">${esc(sub(x.user))} · ${esc(cargoName(cargoOf(x.user)))}</div></div>
+      ${x.type==='rede'?relChip(relTo(acceptedRel(u.id,x.user.id),u.id)):''}
+      ${e?(e.held?`<button class="btn held sm" data-go="balizamento">No balizamento</button>`:`<span class="chip good">Avaliação enviada</span>`)
          :`<button class="btn ${open?'accent':''} sm" data-act="eval" data-id="${x.user.id}" ${open?'':'disabled'}>Avaliar</button>`}</div>`}).join('')}</div></section>`}).join('')||'<div class="empty">Você ainda não tem ninguém para avaliar. Monte sua rede na etapa 1.</div>'}</div>`;
 }
 /* Motivos de recusa: quem foi convidado escolhe um (e pode detalhar) */
@@ -1055,7 +1112,7 @@ function openDecline(iid){
 function openLeaderAdd(mid){
   const m=U(mid),first=esc(m.name.split(' ')[0]);
   const auto=new Set(targets(mid).filter(t=>t.type!=='rede').map(t=>t.user.id));
-  const cand=colabs().filter(x=>x.id!==mid&&!pairOpen(mid,x.id)&&!auto.has(x.id)).sort((a,b)=>a.name.localeCompare(b.name));
+  const cand=colabs().filter(x=>x.id!==mid&&!blockInv(mid,x.id)&&!auto.has(x.id)).sort((a,b)=>a.name.localeCompare(b.name));
   document.getElementById('modal').innerHTML=`<div class="ov" data-close="1"><form class="modal inv" id="leadAddForm" data-m="${mid}" role="dialog" aria-modal="true" aria-labelledby="lt">
     <div class="mhead">${av(m)}<div style="min-width:0"><div class="small muted">Adicionar à rede de</div><h2 id="lt" style="margin:0;font-size:22px">${esc(m.name)}</h2><div class="small muted">${esc(cargoName(cargoOf(m)))}</div></div></div>
     <div class="field"><label for="lperson">Pessoa</label><select id="lperson" name="person"><option value="">Escolha quem entra na rede de ${first}</option>${cand.map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(sub(x))}</option>`).join('')}</select></div>
@@ -1109,7 +1166,7 @@ function openEval(tid){
       <div class="scale n10">${Array.from({length:NMAX+1},(_,n)=>`<label><input type="radio" name="${c.k}" value="${n}" ${prev&&prev.scores[c.k]!=null&&prev.scores[c.k]==n?'checked':''} aria-label="Nota ${n}"><span>${n}</span></label>`).join('')}</div>
       <div class="scale-row"><div class="scale-legend"><span>0 · nunca demonstra</span><span>10 · sempre demonstra</span></div>
         <label class="blank"><input type="radio" name="${c.k}" value="x" ${prev&&c.k in prev.scores&&prev.scores[c.k]===null?'checked':''}><span title="Não se aplica / não sei avaliar">NA</span></label></div>
-      <details class="qc" ${note?'open':''}><summary>Adicionar comentário sobre ${c.t.toLowerCase()} <span class="muted">(opcional)</span></summary>
+      <details class="qc" ${note?'open':''}><summary>${ic('chat')}<span>Adicionar comentário sobre ${c.t.toLowerCase()}</span> <span class="opt">opcional</span></summary>
         <textarea name="note_${c.k}" rows="2" aria-label="Comentário sobre ${c.t}" placeholder="Exemplo de uma situação que mostra isso">${esc(note)}</textarea></details>
       <div class="qerr" hidden>Escolha uma nota de 0 a 10 ou marque “NA”.</div>
     </div>`}).join('')}
@@ -1204,7 +1261,7 @@ function vNineBox(){
     <div class="mx-h"><h2 style="margin:0">Notas das metas anuais</h2><span class="small muted">${rows.length-noM.length} de ${rows.length} preenchidas</span></div>
     <p class="small muted" style="margin:6px 0 12px">Lance a nota de 0 a 10 de cada pessoa. O valor é salvo assim que você sai do campo.</p>
     <input class="search" id="nbq" type="search" placeholder="Buscar por nome ou e-mail" value="${esc(nbQ)}" aria-label="Buscar colaborador">
-    <div class="goallist">${list.map(r=>`<div class="goalrow">${av(r.x,'sm')}<div class="info"><div class="name">${esc(r.x.name)}</div><div class="sub">${esc(sub(r.x))} · 360 ${fmt(r.f)}</div></div>
+    <div class="goallist">${list.map(r=>`<div class="goalrow">${av(r.x,'sm')}<div class="info"><div class="name">${esc(r.x.name)}${nk(r.x)}</div><div class="sub">${esc(sub(r.x))} · 360 ${fmt(r.f)}</div></div>
       <input class="goalin num" type="text" inputmode="decimal" maxlength="4" id="goal-${r.x.id}" data-goal="${r.x.id}" value="${r.m==null?'':String(r.m).replace('.',',')}" placeholder="–" aria-label="Nota de metas de ${esc(r.x.name)}"></div>`).join('')||'<div class="empty">Ninguém encontrado.</div>'}</div>
   </section>
 
@@ -1273,7 +1330,7 @@ function faixaSection(rows,title){
     <h2>${title}</h2>
     ${scored.length?`<div class="dist" role="img" aria-label="${byF.map(b=>b.f.t+': '+b.list.length).join(', ')}">${byF.filter(b=>b.list.length).map(b=>`<span class="seg ${b.f.cls}" style="flex:${b.list.length}"><b>${b.list.length}</b> ${b.f.t.toLowerCase()} · ${Math.round(b.list.length/scored.length*100)}%</span>`).join('')}</div>`:''}
     <div class="fcols">${byF.map(b=>`<div class="fcol"><div class="fh"><span class="chip ${b.f.cls}">${b.f.t}</span><span class="small muted">${b.f.k==='acima'?'8 a 10':b.f.k==='dentro'?'6 a 7,9':'abaixo de 6'}</span></div>
-      ${b.list.map(r=>`<div class="frow">${av(r.x,'sm')}<div class="info"><div class="name">${esc(r.x.name)}</div><div class="sub">${esc(cargoName(cargoOf(r.x)))}</div></div><b class="num">${fmt(r.g)}</b></div>`).join('')||'<div class="small muted" style="padding:8px 0">Ninguém nesta faixa</div>'}</div>`).join('')}</div>
+      ${b.list.map(r=>`<div class="frow">${av(r.x,'sm')}<div class="info"><div class="name">${esc(r.x.name)}${nk(r.x)}</div><div class="sub">${esc(cargoName(cargoOf(r.x)))}</div></div><b class="num">${fmt(r.g)}</b></div>`).join('')||'<div class="small muted" style="padding:8px 0">Ninguém nesta faixa</div>'}</div>`).join('')}</div>
   </section>`;
 }
 function kpiRow(rows,label,extra){
@@ -1315,24 +1372,23 @@ function vBalizamento(){
     </div>
     <div class="balst-a col">
       <button class="btn accent" data-act="balsendask" ${canSend?'':'disabled'}>Enviar para o balizamento</button>
-      ${missOk&&open?`<button class="btn soft sm" data-act="balokall">Aprovar todas (${missOk})</button>`:''}
-      ${open?(st.edited?'<span class="small muted">Ajuste de notas já utilizado</span>':`<button class="btn soft sm" data-act="balwarn" ${done?'':'disabled'}>Ajustar notas (uma vez)</button>`):''}
+      ${open&&st.edited?'<span class="small muted">Edição de notas já utilizada</span>':''}
     </div></section>`;
-  const sel=(x,k,v)=>`<select class="cellsel" data-bal="${x.id}" data-k="${k}" aria-label="${esc(x.name)} · ${CRIT.find(c=>c.k===k).t}"><option value="x" ${v==null?'selected':''}>–</option>${Array.from({length:NMAX+1},(_,n)=>`<option value="${n}" ${v!=null&&+v===n?'selected':''}>${n}</option>`).join('')}</select>`;
+  const sel=(x,k,v)=>{const ns=Array.from({length:10},(_,n)=>n+1);if(v!=null&&!ns.includes(+v))ns.unshift(+v);
+    return `<select class="cellsel" data-bal="${x.id}" data-k="${k}" aria-label="${esc(x.name)} · ${CRIT.find(c=>c.k===k).t}">${ns.map(n=>`<option value="${n}" ${v!=null&&+v===n?'selected':''}>${n}</option>`).join('')}<option value="x" ${v==null?'selected':''}>NA</option></select>`};
   const stCell=r=>!r.e?`<span class="chip">Não avaliado</span>`
     :sent?'<span class="chip good">Enviada</span>'
-    :r.ok?`<span class="chip good">✓ Aprovada</span>${open&&!editing?` <button class="linkbtn" data-act="balundo" data-id="${r.x.id}">desfazer</button>`:''}`
-    :`<span class="chip yellow">Aguardando</span>${open&&!editing?` <button class="btn accent sm" data-act="balok" data-id="${r.x.id}">Aprovar</button>`:''}`;
+    :r.ok?`<span class="chip good">✓ Aprovada</span>`
+    :open&&!editing?`<button class="btn accent sm" data-act="balok" data-id="${r.x.id}" title="Aguardando a sua aprovação">Aprovar</button>`:`<span class="chip yellow">Aguardando</span>`;
   return `
   ${hero('Liderança','<em>Balizamento</em>','As notas que você dá para a sua equipe ficam guardadas aqui. Revise, aprove cada uma e envie para o balizamento: só então elas passam a valer.')}
   ${status}
-  ${kpiRow(rows,'Média das notas que você deu',`<div class="card kpi"><div class="n">${done}<small style="font-size:.5em;color:var(--ink-3)"> / ${rows.length}</small></div><div class="l">Pessoas que você avaliou</div></div>`)}
-  ${faixaSection(rows,'Distribuição por faixa')}
   <section class="card" style="margin-bottom:20px">
     <div class="mx-h"><h2 style="margin:0">Notas que você deu</h2>
+      ${!sent&&!editing&&open?`<div class="balbar">${missOk?`<button class="btn ink sm" data-act="balokall">✓ Aprovar todos (${missOk})</button>`:''}${st.edited?'':`<button class="btn soft sm" data-act="balwarn" ${done?'':'disabled'}>Editar notas (uma vez)</button>`}</div>`:''}
       <label class="small" style="display:flex;gap:8px;align-items:center">Ordenar por <select class="inline" id="balSort">${sortOpts.map(([k,t])=>`<option value="${k}" ${k===balSort?'selected':''}>${t}</option>`).join('')}</select></label></div>
-    <div class="tw" style="box-shadow:none;margin-top:12px"><table class="heat compact ${editing?'editing':''}"><thead><tr><th>Pessoa</th><th class="num">Nota</th>${CRIT.map(c=>`<th class="num" title="${c.t}">${c.s}</th>`).join('')}<th>Sucessor mapeado</th><th>Situação</th></tr></thead><tbody>
-      ${rows.map(r=>`<tr class="${r.ok&&!sent?'okrow':''}"><td><div style="display:flex;gap:10px;align-items:center">${av(r.x,'sm')}<div><strong>${esc(r.x.name)}</strong><div class="small muted">${esc(cargoName(cargoOf(r.x)))}</div></div></div></td>
+    <div class="tw" style="box-shadow:none;margin-top:12px"><table class="heat compact ${editing?'editing':''}"><thead><tr><th>Pessoa</th><th class="num">Nota</th>${CRIT.map(c=>`<th class="num qth" title="${c.t}">${c.t}</th>`).join('')}<th>Sucessor mapeado</th><th>Situação</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr class="${r.ok&&!sent?'okrow':''}"><td><div style="display:flex;gap:10px;align-items:center">${av(r.x,'sm')}<div><strong>${esc(r.x.name)}</strong>${nk(r.x)}<div class="small muted">${esc(cargoName(cargoOf(r.x)))}</div></div></div></td>
         <td class="num"><b>${fmt(r.g)}</b></td>
         ${CRIT.map(c=>{const v=r.c[c.k],was=r.e&&r.e.orig?r.e.orig[c.k]:undefined,adj=was!==undefined&&was!==r.e.scores[c.k];
           if(editing&&r.e)return `<td class="num cell edit">${sel(r.x,c.k,v)}</td>`;
@@ -1340,9 +1396,11 @@ function vBalizamento(){
         <td>${sucCell(r.x.id)}</td>
         <td class="stcell">${stCell(r)}</td></tr>`).join('')||`<tr><td colspan="${CRIT.length+4}"><div class="empty">Ninguém na sua equipe ainda.</div></td></tr>`}
     </tbody></table></div>
-    <p class="small muted" style="margin:10px 0 0">Cores das células: verde a partir de 8, amarelo de 6 a 7,9, laranja abaixo de 6.${changed?' O ponto laranja marca as notas ajustadas (passe o mouse para ver a nota anterior).':''} A faixa de cada pessoa está na distribuição acima.</p>
+    <p class="small muted" style="margin:10px 0 0">Cores das células: verde a partir de 8, amarelo de 6 a 7,9, laranja abaixo de 6.${changed?' O ponto laranja marca as notas ajustadas (passe o mouse para ver a nota anterior).':''} A faixa de cada pessoa está na distribuição abaixo.</p>
     ${editing?`<div class="balst-a" style="justify-content:flex-end;margin-top:14px"><button class="btn soft" data-act="balcancel">Cancelar</button><button class="btn accent" data-act="balsave">Salvar</button></div>`:''}
-  </section>`;
+  </section>
+  ${kpiRow(rows,'Média das notas que você deu',`<div class="card kpi"><div class="n">${done}<small style="font-size:.5em;color:var(--ink-3)"> / ${rows.length}</small></div><div class="l">Pessoas que você avaliou</div></div>`)}
+  ${faixaSection(rows,'Distribuição por faixa')}`;
 }
 function openBalSend(){
   const u=me(),n=myTeam(u.id).length;
@@ -1382,7 +1440,7 @@ function balPanel(){
     <div class="mx-h"><h2 style="margin:0">Balizamento dos líderes</h2><span class="chip ${sent===info.length?'good':'yellow'}">${sent} de ${info.length} enviados</span></div>
     <p class="small muted" style="margin:6px 0 4px">As notas que cada líder dá à própria equipe só entram nos resultados depois do envio final do balizamento.</p>
     <div class="list">${info.map(x=>{const n=x.team.length;return `<div class="row balrow">${av(x.l)}
-      <div class="info"><div class="name">${esc(x.l.name)}</div><div class="sub">${esc(ledBy(x.l.id).map(m=>m.name).join(', '))} · ${n} ${n===1?'pessoa':'pessoas'}${x.adj?` · ${x.adj} ${x.adj===1?'nota ajustada':'notas ajustadas'}`:x.st.edited?' · ajuste feito sem alterações':''}</div></div>
+      <div class="info"><div class="name">${esc(x.l.name)}${nk(x.l)}</div><div class="sub">${esc(ledBy(x.l.id).map(m=>m.name).join(', '))} · ${n} ${n===1?'pessoa':'pessoas'}${x.adj?` · ${x.adj} ${x.adj===1?'nota ajustada':'notas ajustadas'}`:x.st.edited?' · ajuste feito sem alterações':''}</div></div>
       <div class="balprog small"><span>Avaliou <b class="num">${x.done}/${n}</b></span><span>Aprovou <b class="num">${x.ok}/${n}</b></span></div>
       ${x.k==='enviado'?`<span class="chip good">✓ Enviado ${dt(x.st.sentAt)}</span>`:x.k==='andamento'?'<span class="chip yellow">Em andamento</span>':'<span class="chip">Não iniciado</span>'}</div>`}).join('')}</div>
   </section>`;
@@ -1408,8 +1466,8 @@ function vEquipe(){
   <section class="card" style="margin-bottom:20px">
     <div class="mx-h"><h2 style="margin:0">Meus colaboradores</h2>
       <label class="small" style="display:flex;gap:8px;align-items:center">Ordenar por <select class="inline" id="eqSort">${sortOpts.map(([k,t])=>`<option value="${k}" ${k===eqSort?'selected':''}>${t}</option>`).join('')}</select></label></div>
-    <div class="tw" style="box-shadow:none;margin-top:12px"><table class="heat compact"><thead><tr><th>Pessoa</th><th class="num">Nota</th><th class="num">Auto</th><th class="num">Dif.</th>${CRIT.map(c=>`<th class="num" title="${c.t}">${c.s}</th>`).join('')}<th class="num">vs. cargo</th><th>Sucessão</th></tr></thead><tbody>
-      ${rows.map(r=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(r.x,'sm')}<div><strong>${esc(r.x.name)}</strong><div class="small muted">${esc(cargoName(cargoOf(r.x)))} · ${r.n} aval.</div></div></div></td>
+    <div class="tw" style="box-shadow:none;margin-top:12px"><table class="heat compact"><thead><tr><th>Pessoa</th><th class="num">Nota</th><th class="num">Auto</th><th class="num">Dif.</th>${CRIT.map(c=>`<th class="num qth" title="${c.t}">${c.t}</th>`).join('')}<th class="num">vs. cargo</th><th>Sucessão</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(r.x,'sm')}<div><strong>${esc(r.x.name)}</strong>${nk(r.x)}<div class="small muted">${esc(cargoName(cargoOf(r.x)))} · ${r.n} aval.</div></div></div></td>
         <td class="num"><b>${fmt(r.g)}</b></td><td class="num">${fmt(r.a)}</td><td class="num ${r.gap==null?'':r.gap>=1?'up-txt':r.gap<=-1?'down-txt':''}">${r.gap==null?'–':(r.gap>0?'+':'')+fmt(r.gap)}</td>
         ${CRIT.map(c=>`<td class="num cell ${cellCls(r.c[c.k])}" title="${esc(r.x.name)} · ${c.t}: ${fmt(r.c[c.k])}">${fmt(r.c[c.k])}</td>`).join('')}
         <td class="num">${diffChip(r.p)}</td><td>${sucCell(r.x.id)}</td></tr>`).join('')||`<tr><td colspan="${CRIT.length+6}"><div class="empty">Ninguém na sua equipe ainda.</div></td></tr>`}
@@ -1438,6 +1496,64 @@ function viewChart(list,self){
       <text x="${cx}" y="${H-10}" text-anchor="middle" class="xl">${c.s}</text></g>`}).join('')}
   </svg>`;
 }
+/* ===================== Gráfico por quesito e por origem da nota ===================== */
+let ogNarrow=window.innerWidth<640;window.addEventListener('resize',()=>{const n=window.innerWidth<640;if(n!==ogNarrow){ogNarrow=n;if(document.querySelector('.ogcard'))render()}});
+/* Líder, pares, cliente interno, fornecedor interno (barras) e autoavaliação (anel), por quesito.
+   Cliente/fornecedor vem da relação escolhida no convite, do ponto de vista de quem foi avaliado. */
+const ORIG=[{k:'lider',t:'Líder',c:'#161616'},{k:'pares',t:'Pares',c:'#FF5A1F'},{k:'cliente',t:'Cliente interno',c:'#E8AE00'},{k:'fornecedor',t:'Fornecedor interno',c:'#7A7874'}];
+function relDe(e){
+  if(e.rel)return e.rel;
+  const i=acceptedRel(e.to,e.from);
+  if(!i)return null;
+  return i.from===e.to?i.rel:(i.rel==='cliente'?'fornecedor':i.rel==='fornecedor'?'cliente':null);
+}
+const origemDe=e=>e.type==='equipe'?'lider':e.type==='matriz'?'pares':e.type==='rede'?relDe(e):e.type==='lider'?'equipe':e.type;
+function origemDados(uid){
+  const rec=received(uid),se=selfEval(uid);
+  const series=ORIG.map(o=>{const list=rec.filter(e=>origemDe(e)===o.k);
+    const hidden=list.some(e=>e.hidden)||(o.k!=='lider'&&list.length>0&&list.length<MIN_ANON&&uid===S.session&&!isAdmin());
+    const ok=list.filter(e=>!e.hidden);
+    return {...o,n:list.length,hidden,g:hidden?null:avg(ok.map(scoreOf)),v:Object.fromEntries(CRIT.map(c=>[c.k,hidden?null:avg(ok.filter(e=>e.scores[c.k]!=null).map(e=>+e.scores[c.k]))]))}});
+  const auto=se?Object.fromEntries(CRIT.map(c=>[c.k,se.scores[c.k]==null?null:+se.scores[c.k]])):null;
+  return {series,auto,autoG:se?scoreOf(se):null};
+}
+function origemGeral(uid){
+  const {series,autoG}=origemDados(uid),geral=overall(uid);
+  const rows=[...series.map(s=>({t:s.t,c:s.c,v:s.g,n:s.n,hidden:s.hidden})),{t:'Autoavaliação',auto:true,v:autoG,n:autoG==null?0:1}];
+  const pos=v=>`${Math.max(0,Math.min(100,v/NMAX*100))}%`;
+  return `<div class="og-geral" role="list" aria-label="Nota geral por origem">
+    ${rows.map(r=>`<div class="ogg-row" role="listitem"><span class="ogg-l">${r.auto?'<i class="ring"></i>':`<i style="background:${r.c}"></i>`}${r.t}</span>
+      <span class="ogg-track">${r.v!=null?`<span class="ogg-bar ${r.auto?'auto':''}" style="width:${pos(r.v)};${r.auto?'':`background:${r.c}`}"></span>`:''}${geral!=null?`<span class="ogg-ref" style="left:${pos(geral)}"></span>`:''}</span>
+      <b class="num ogg-v">${r.v!=null?fmt(r.v):`<small class="muted">${r.hidden?'oculto':r.auto?'não feita':'sem notas'}</small>`}</b></div>`).join('')}
+    ${geral!=null?`<div class="ogg-note small muted"><span class="ogg-refkey"></span>Sua nota geral: <b>${fmt(geral)}</b> (média de tudo o que você recebeu, sem a autoavaliação)</div>`:''}
+  </div>`;
+}
+function origemChart(uid){
+  const {series,auto}=origemDados(uid),vis=series.filter(s=>s.n&&!s.hidden);
+  const narrow=window.innerWidth<640,W=narrow?400:780,H=narrow?300:300,L=narrow?24:30,R=4,T=18,B=40,gw=(W-L-R)/CRIT.length,m=Math.max(vis.length,1),bw=Math.min(22,(gw*(narrow?.86:.72)-(m-1)*(narrow?2:3))/m),y=v=>T+(1-v/NMAX)*(H-T-B);
+  const f=v=>v==null?'–':fmt(v);
+  const legend=`<div class="og-legend">${series.map(s=>`<span class="${s.n&&!s.hidden?'':'off'}"><i style="background:${s.c}"></i>${s.t}${!s.n?' <small>(sem avaliações)</small>':s.hidden?` <small>(oculto: menos de ${MIN_ANON} respostas)</small>`:''}</span>`).join('')}<span class="${auto?'':'off'}"><i class="ring"></i>Autoavaliação${auto?'':' <small>(não feita)</small>'}</span></div>`;
+  const svg=`<svg class="ogchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Notas por quesito e por origem. Os números estão na tabela logo abaixo.">
+    ${[0,2,4,6,8,10].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="${v?'gl':'base'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" class="tk">${v}</text>`).join('')}
+    ${CRIT.map((c,gi)=>{const gp=narrow?2:3,x0=L+gi*gw+(gw-(m*bw+(m-1)*gp))/2;
+      const bars=vis.map((s,si)=>{const v=s.v[c.k],x=x0+si*(bw+3);if(v==null)return '';const top=y(v),h=y(0)-top;
+        return `<g class="ob"><title>${s.t} · ${c.t}: ${f(v)} (${s.n} ${s.n===1?'avaliação':'avaliações'})</title><path d="M${x},${y(0)} V${top+3} q0,-3 3,-3 h${bw-6} q3,0 3,3 V${y(0)} Z" fill="${s.c}"/></g>`}).join('');
+      const a=auto&&auto[c.k]!=null?`<g class="ob"><title>Autoavaliação · ${c.t}: ${f(auto[c.k])}</title><line x1="${L+gi*gw+(narrow?3:8)}" x2="${L+(gi+1)*gw-(narrow?3:8)}" y1="${y(auto[c.k])}" y2="${y(auto[c.k])}" class="autoln"/><circle cx="${L+gi*gw+gw/2}" cy="${y(auto[c.k])}" r="${narrow?5:6}" class="autoring"/></g>`:'';
+      return bars+a+`<text x="${L+gi*gw+gw/2}" y="${H-14}" text-anchor="middle" class="xl">${narrow?c.s.slice(0,5)+(c.s.length>5?'.':''):c.s}</text>`}).join('')}
+  </svg>`;
+  const table=`<details class="og-tab"><summary>Ver em tabela</summary><div class="tw" style="box-shadow:none;margin-top:10px"><table><thead><tr><th>Quesito</th>${series.map(s=>`<th class="num">${s.t}</th>`).join('')}<th class="num">Autoavaliação</th></tr></thead><tbody>
+    ${CRIT.map(c=>`<tr><td>${c.t}</td>${series.map(s=>`<td class="num">${s.hidden?'<span class="muted">oculto</span>':f(s.v[c.k])}</td>`).join('')}<td class="num">${auto?f(auto[c.k]):'–'}</td></tr>`).join('')}
+    <tr class="avgrow"><td><strong>Geral</strong></td>${series.map(s=>`<td class="num"><b>${s.hidden?'<span class="muted">oculto</span>':f(s.g)}</b></td>`).join('')}<td class="num"><b>${f(origemDados(uid).autoG)}</b></td></tr>
+  </tbody></table></div></details>`;
+  return `<section class="card ogcard" style="margin-bottom:20px">
+    <div class="mx-h"><h2 style="margin:0">Notas por origem</h2><span class="small muted">Média de 0 a 10 · NA não entra</span></div>
+    <h3 class="og-h">Geral</h3>
+    ${origemGeral(uid)}
+    <h3 class="og-h">Por quesito</h3>
+    ${legend}${vis.length||auto?svg:'<div class="empty">Ainda não há notas para mostrar.</div>'}${table}
+  </section>`;
+}
+
 function viewCharts(u,bySrc,ok){
   const se=selfEval(u.id);
   const cards=VIEWS.filter(v=>v.k==='auto'||(v.k==='equipe'?!!leaderOf(u):v.k==='lider'?isLeader(u.id):true)).map(v=>{
@@ -1472,9 +1588,9 @@ function vPerfil(){
     <div class="float f3 ${final&&ov!=null?'orange':''}">${!final?'Resultados no fim do ciclo':ov!=null?`Média <b>${fmt(ov)}</b>`:'Sem notas ainda'}</div>
     <label class="btn sm edit" for="photo">${ic('cam')} Trocar foto</label><input id="photo" type="file" accept="image/*" hidden>
   </div>
-  <div class="pname">${esc(u.name)}</div>
+  <div class="pname">${esc(u.name)}</div>${u.nick?`<p class="pnick">“${esc(u.nick)}”</p>`:''}
   <p class="lead" style="text-align:center;margin-bottom:36px">${esc(cargoName(cargoOf(u)))} · ${esc(u.email)}${u.photo?` · <button class="btn soft sm" data-act="rmphoto">Remover foto</button>`:''}</p>
-  ${final?viewCharts(u,bySrc,ok):''}
+  ${final?origemChart(u.id)+viewCharts(u,bySrc,ok):''}
   <div class="grid">
     <div class="stack">
       ${!final?`<section class="card lockres"><div class="warnic">${ic('lock')}</div><h2 style="margin:0 0 6px">Seus resultados estarão disponíveis ao final do ciclo</h2>
@@ -1499,6 +1615,7 @@ function vPerfil(){
       <section class="card"><h2>Dados do perfil</h2>
         <form id="profileForm" class="stack" style="gap:14px">
           <div class="field"><label for="pname">Nome de exibição</label><input id="pname" name="name" value="${esc(u.name)}" required maxlength="60"></div>
+          <div class="field"><label for="pnick">Apelido <span class="muted">(opcional)</span></label><input id="pnick" name="nick" value="${esc(u.nick||'')}" maxlength="30" placeholder="Como você prefere ser chamado(a)"><div class="small muted" style="margin-top:4px">Aparece ao lado do seu nome e ajuda os colegas a te encontrar na busca.</div></div>
           <div class="field"><label for="pmat">Grupo de pares</label><input id="pmat" value="${esc(sub(u))}" disabled></div>
           <button class="btn accent" type="submit">Salvar alterações</button>
         </form>
@@ -1591,7 +1708,7 @@ function vGeral(){
     </div>
     <div class="stack">
       <section class="card"><h2>Quem falta avaliar</h2>
-        <div class="list">${late.map(x=>`<div class="row">${av(x.u)}<div class="info"><div class="name">${esc(x.u.name)}</div><div class="prog small"><div class="bar"><span style="width:${x.d/x.t*100}%"></span></div><span class="num">${x.d}/${x.t}</span></div></div></div>`).join('')||'<div class="empty">Todos concluíram.</div>'}</div>
+        <div class="list">${late.map(x=>`<div class="row">${av(x.u)}<div class="info"><div class="name">${esc(x.u.name)}${nk(x.u)}</div><div class="prog small"><div class="bar"><span style="width:${x.d/x.t*100}%"></span></div><span class="num">${x.d}/${x.t}</span></div></div></div>`).join('')||'<div class="empty">Todos concluíram.</div>'}</div>
       </section>
       ${(()=>{const rec=S.invites.filter(i=>i.status==='recusado'||i.status==='reprovado').sort((a,b)=>(b.respAt||0)-(a.respAt||0));return `<section class="card"><h2>Recusas e não aprovações <span class="chip">${rec.length}</span></h2>
         ${rec.length?`<div class="list">${rec.slice(0,6).map(i=>`<div class="row" style="align-items:flex-start">${av(U(i.status==='reprovado'&&U(i.approver)?i.approver:i.to),'sm')}<div class="info" style="white-space:normal"><div class="name" style="white-space:normal">${i.status==='reprovado'?`${esc(U(i.approver)?U(i.approver).name:'Gestor')} não aprovou ${esc(U(i.from).name)} → ${esc(U(i.to).name)}`:`${esc(U(i.to).name)} recusou ${esc(U(i.from).name)}`}</div><div class="sub" style="white-space:normal">${i.reason?esc(reasonText(i)):'Sem motivo informado'}${i.respAt?' · '+ago(i.respAt):''}</div></div></div>`).join('')}</div>`:'<div class="empty">Nenhuma recusa ou não aprovação até agora.</div>'}
@@ -1613,7 +1730,7 @@ function vMatrizes(){
     </form>
   </section>
   <div class="tw"><table><thead><tr><th>Grupo de pares</th><th>Líder</th><th class="num">Pessoas</th><th></th></tr></thead><tbody>
-  ${S.matrizes.map(m=>`<tr><td><strong>${esc(m.name)}</strong></td>
+  ${S.matrizes.map(m=>`<tr><td><strong>${esc(m.name)}</strong>${nk(m)}</td>
     <td><select class="inline" aria-label="Líder de ${esc(m.name)}" data-act="setleader" data-id="${m.id}">${opts(m.leaderId)}</select></td>
     <td class="num">${cs.filter(u=>u.matrizId===m.id).length}</td>
     <td style="text-align:right">${delMatriz===m.id?`<button class="btn accent sm" data-act="delm" data-id="${m.id}">Confirmar exclusão</button> <button class="btn soft sm" data-act="canceldel">Manter</button>`:`<button class="btn soft sm" data-act="askdel" data-id="${m.id}">Excluir</button>`}</td></tr>`).join('')}
@@ -1636,7 +1753,7 @@ function vPessoas(){
   </section>
   <input class="search" id="pq" type="search" placeholder="Buscar colaborador" value="${esc(pq)}" aria-label="Buscar colaborador" style="background:var(--card);box-shadow:var(--shadow-sm);margin-bottom:14px">
   <div class="tw"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Pares</th><th>Cargo</th><th>Papel</th><th class="num">Conexões</th><th>Acesso</th></tr></thead><tbody>
-  ${list.map(u=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(u,'sm')}<strong>${esc(u.name)}</strong></div></td><td class="muted">${esc(u.email)}</td>
+  ${list.map(u=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(u,'sm')}<strong>${esc(u.name)}</strong>${nk(u)}</div></td><td class="muted">${esc(u.email)}</td>
     <td><select class="inline" aria-label="Grupo de pares de ${esc(u.name)}" data-act="setmatriz" data-id="${u.id}">${opts(u.matrizId)}</select></td>
     <td><select class="inline" aria-label="Cargo de ${esc(u.name)}" data-act="setcargo" data-id="${u.id}">${CARGOS.map(c=>`<option value="${c.k}" ${c.k===cargoOf(u)?'selected':''}>${c.t}</option>`).join('')}</select></td>
     <td>${isLeader(u.id)?'<span class="chip orange">Líder</span>':'<span class="chip">Colaborador</span>'}</td>
@@ -1677,12 +1794,12 @@ function vSucessao(){
   <div class="suc-list">
   ${leaders.map(l=>{const cur=sucOf(l.id);return `
     <section class="card suc">
-      <div class="suc-lead">${av(l)}<div class="info"><div class="name">${esc(l.name)}</div><div class="sub">${esc(sub(l))}</div></div>${scoreChip(l.id)}</div>
+      <div class="suc-lead">${av(l)}<div class="info"><div class="name">${esc(l.name)}${nk(l)}</div><div class="sub">${esc(sub(l))}</div></div>${scoreChip(l.id)}</div>
       <div class="suc-slots">
       ${SUC.map((g,i)=>{const ps=cur[g.k].map(U).filter(Boolean);return `
         <div class="slot ${ps.length?'filled':''} ${g.k}">
           <div class="slot-hd"><span class="deg">${i+1}º grau${ps.length?` · ${ps.length} ${ps.length===1?'pessoa':'pessoas'}`:''}</span><strong>${g.t}</strong><span class="small muted">${g.d}</span></div>
-          ${ps.map(p=>`<div class="slot-p">${av(p,'sm')}<div class="info"><div class="name">${esc(p.name)}</div><div class="sub">${esc(sub(p))}${overall(p.id)!=null?' · média '+fmt(overall(p.id)):''}</div></div><button class="x" data-act="rmsuc" data-id="${l.id}" data-k="${g.k}" data-p="${p.id}" aria-label="Remover ${esc(p.name)} de ${g.t}">×</button></div>`).join('')}
+          ${ps.map(p=>`<div class="slot-p">${av(p,'sm')}<div class="info"><div class="name">${esc(p.name)}${nk(p)}</div><div class="sub">${esc(sub(p))}${overall(p.id)!=null?' · média '+fmt(overall(p.id)):''}</div></div><button class="x" data-act="rmsuc" data-id="${l.id}" data-k="${g.k}" data-p="${p.id}" aria-label="Remover ${esc(p.name)} de ${g.t}">×</button></div>`).join('')}
           <select class="inline" aria-label="Adicionar ${g.t} de ${esc(l.name)}" data-act="setsuc" data-id="${l.id}" data-k="${g.k}">${opts(l.id,g.k)}</select>
         </div>`}).join('')}
       </div>
@@ -1700,11 +1817,11 @@ function vResultados(){
   <div class="tabs"><button data-act="rtab" data-k="todos" aria-pressed="${resultTab==='todos'}">Todas</button>${S.matrizes.map(m=>`<button data-act="rtab" data-k="${m.id}" aria-pressed="${resultTab===m.id}">${esc(m.name)}</button>`).join('')}</div>
   ${S.evals.length?'':notice('<b>Ainda sem avaliações.</b> Esta tabela é preenchida conforme as avaliações forem enviadas.')}
   <div class="kpis">${CARGOS.map(c=>{const st=cargoStats(c.k,null);return `<div class="card kpi"><div class="n">${fmt(st.overall)}</div><div class="l">Média · ${c.t}<br><span class="small">${st.n} ${st.n===1?'pessoa':'pessoas'}</span></div></div>`}).join('')}</div>
-  <section class="card" style="margin-bottom:20px"><h2>Média por quesito e cargo</h2><div class="tw" style="box-shadow:none"><table><thead><tr><th>Cargo</th>${CRIT.map(c=>`<th class="num" title="${c.t}">${c.s}</th>`).join('')}<th class="num">Geral</th></tr></thead><tbody>
+  <section class="card" style="margin-bottom:20px"><h2>Média por quesito e cargo</h2><div class="tw" style="box-shadow:none"><table><thead><tr><th>Cargo</th>${CRIT.map(c=>`<th class="num qth" title="${c.t}">${c.t}</th>`).join('')}<th class="num">Geral</th></tr></thead><tbody>
     ${CARGOS.map(c=>{const st=cargoStats(c.k,null);return `<tr><td><strong>${c.t}</strong></td>${CRIT.map(k=>`<td class="num">${fmt(st.crit[k.k])}</td>`).join('')}<td class="num"><b>${fmt(st.overall)}</b></td></tr>`}).join('')}
   </tbody></table></div></section>
   <div class="tw"><table><thead><tr><th>Pessoa</th><th class="num">Rede</th><th class="num">Pares</th><th class="num">Do líder</th><th class="num">Da equipe</th><th class="num">Geral</th><th class="num">Auto</th><th class="num">vs. cargo</th><th>Grau sucessório</th><th class="num">Respostas</th></tr></thead><tbody>
-  ${rows.map(x=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(x.u,'sm')}<div><strong>${esc(x.u.name)}</strong><div class="small muted">${esc(sub(x.u))} · ${esc(cargoName(cargoOf(x.u)))}</div></div></div></td>
+  ${rows.map(x=>`<tr><td><div style="display:flex;gap:10px;align-items:center">${av(x.u,'sm')}<div><strong>${esc(x.u.name)}</strong>${nk(x.u)}<div class="small muted">${esc(sub(x.u))} · ${esc(cargoName(cargoOf(x.u)))}</div></div></div></td>
     <td class="num">${fmt(x.rede)}</td><td class="num">${fmt(x.matriz)}</td><td class="num">${fmt(x.lider)}</td><td class="num">${fmt(x.equipe)}</td>
     <td class="num">${x.g==null?'–':`<span class="chip ${x.g>=8?'good':x.g<6?'orange':'yellow'}">${fmt(x.g)}</span>`}</td><td class="num">${fmt(x.auto)}</td><td class="num">${diffChip(x.p)}</td><td>${sucChips(x.u.id,false)||'<span class="muted">–</span>'}</td><td class="num">${x.n}</td></tr>`).join('')}
   </tbody></table></div>`;
@@ -1724,7 +1841,7 @@ document.addEventListener('click',e=>{
   if(!S)return;
   const id=a.dataset.id,u=me();
   switch(a.dataset.act){
-    case 'invite':if(!redeOpen()||pairOpen(u.id,id))return;openInvite(id);return;
+    case 'invite':if(!redeOpen()||blockInv(u.id,id))return;openInvite(id);return;
     case 'approve':{const iv=S.invites.find(i=>i.id===id);iv.status='pendente';iv.approvedAt=Date.now();toast(`Aprovado. ${U(iv.to).name} já pode aceitar o convite`);break}
     case 'aprall':case 'aprsel':{const ids=a.dataset.act==='aprall'?approvals().map(i=>i.id):[...aprSel];
       ids.forEach(x=>{const iv=S.invites.find(i=>i.id===x);if(iv&&iv.status==='gestor'){iv.status='pendente';iv.approvedAt=Date.now()}});
@@ -1824,7 +1941,7 @@ document.addEventListener('submit',e=>{
     const to=d.get('person'),rel=d.get('rel'),mid=f.dataset.m,err=document.getElementById('lerr');
     if(!to){err.textContent='Escolha a pessoa que vai entrar na rede.';err.hidden=false;return}
     if(!rel){err.textContent='Escolha se é cliente interno ou fornecedor interno.';err.hidden=false;return}
-    if(!redeOpen()||pairOpen(mid,to)){document.getElementById('modal').innerHTML='';return}
+    if(!redeOpen()||blockInv(mid,to)){document.getElementById('modal').innerHTML='';return}
     S.invites.push({id:uid(),from:mid,to,rel,status:'pendente',approver:S.session,approvedAt:Date.now(),addedBy:S.session,addSeen:false,at:Date.now()});
     document.getElementById('modal').innerHTML='';
     toast(`${U(to).name} foi convidado(a) para a rede de ${U(mid).name.split(' ')[0]}. ${U(mid).name.split(' ')[0]} foi avisado(a).`);
@@ -1838,7 +1955,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='inviteForm'){
     const rel=d.get('rel'),to=f.dataset.to,u=me();
     if(!rel){document.getElementById('relerr').hidden=false;return}
-    if(!redeOpen()||pairOpen(u.id,to)){document.getElementById('modal').innerHTML='';return}
+    if(!redeOpen()||blockInv(u.id,to)){document.getElementById('modal').innerHTML='';return}
     const ap=approverFor(u.id,to);
     S.invites.push({id:uid(),from:u.id,to,rel,status:ap?'gestor':'pendente',approver:ap,at:Date.now()});
     document.getElementById('modal').innerHTML='';
@@ -1854,7 +1971,7 @@ document.addEventListener('submit',e=>{
     pendingEval={to:f.dataset.to,type,cargo:cargoOf(U(f.dataset.to)),scores,notes,comment};
     showEvalConfirm();return;
   }
-  if(f.id==='profileForm'){const n=d.get('name').trim();if(!n){toast('Digite um nome');return}me().name=n;toast('Perfil salvo')}
+  if(f.id==='profileForm'){const n=d.get('name').trim();if(!n){toast('Digite um nome');return}me().name=n;me().nick=(d.get('nick')||'').trim().slice(0,30)||null;toast('Perfil salvo')}
   if(f.id==='periodForm'){S.rede={start:d.get('start'),days:Math.max(1,parseInt(d.get('days'))||40)};toast('Período da rede salvo')}
   if(f.id==='mForm'){S.matrizes.push({id:'m'+uid(),name:d.get('name').trim(),leaderId:d.get('leader')||null});toast('Grupo adicionado')}
   if(f.id==='pForm'){
@@ -1883,32 +2000,32 @@ const tvBars=v=>`<div class="tv-bars">${v.map((x,i)=>`<span style="height:${x*10
 function tourStages(){const si=STAGES.findIndex(s=>s.k===S.stage);
   return `<div class="tv-stages">${STAGES.map((s,i)=>`<div class="tv-st ${i<si?'done':i===si?'now':''}"><b>${i+1}</b><span>${s.t}</span>${i===si?'<em>Agora</em>':''}</div>`).join('')}</div>`}
 function tourSteps(k){
-  const u=me(),first=u.name.split(' ')[0];
+  const u=me(),first=u.nick||u.name.split(' ')[0];
   const boasVindas={icon:'rede',title:`Olá, ${esc(first)}! Este é o Rede 360`,
     text:k==='rh'?'Aqui você conduz a Avaliação 360 de ponta a ponta: cadastro, etapas, metas e resultados.'
-      :`A Avaliação 360 acontece em 3 etapas: primeiro você monta a sua rede, depois avalia as pessoas e, no fim, vê seus resultados e recebe seu feedback.`,
+      :`A Avaliação 360 acontece em 3 etapas: primeiro você monta a sua rede, depois avalia a sua rede e, no fim, vê seus resultados e recebe o feedback do seu líder.`,
     vis:tourStages()};
   const rede={icon:'rede',title:'Etapa 1 · Rede: monte sua rede',
     text:`Convide quem trabalha com você no dia a dia. Ao convidar, diga se a pessoa é seu <b>cliente interno</b> (recebe o seu trabalho) ou <b>fornecedor interno</b> (entrega algo para você). Seu líder aprova e a pessoa aceita.`,
     vis:tvPerson('Duda Lima','Operações','<span class="tv-btn">+ Convidar</span>')+'<div class="tv-chips"><span class="tv-chip rel">Cliente interno</span><span class="tv-chip">Fornecedor interno</span></div>',
-    tip:'Seus pares e seu líder já entram na avaliação automaticamente, sem convite.'};
+    tip:'Seus pares e seu líder já fazem parte da sua rede automaticamente, sem convite.'};
   const notif={icon:'bell',title:'Fique de olho no sino',
     text:'Convites recebidos, respostas e pedidos de aprovação aparecem no sino do menu. Se recusar um convite, você escolhe o motivo.',
     vis:'<div class="tv-bell">'+ic('bell')+'<span>3</span></div>'+tvPerson('Caio Souza','convidou você · cliente interno','<span class="tv-btn ok">Aceitar</span>')};
-  const avaliar={icon:'avaliar',title:'Etapa 2 · Avaliação: avalie as pessoas',
-    text:'A aba <b>Avaliar</b> abre com todo mundo que você vai avaliar: rede, pares, líder e você mesmo (autoavaliação). São 5 quesitos com nota de <b>0 a 10</b>. Se não souber avaliar um quesito, marque <b>NA</b>.',
+  const avaliar={icon:'avaliar',title:'Etapa 2 · Avaliação: avalie a sua rede',
+    text:'A aba <b>Avaliar</b> abre com todas as pessoas que você vai avaliar: <b>clientes internos, fornecedores internos, pares e líder</b>, além da sua autoavaliação. São 5 quesitos com nota de <b>0 a 10</b>. Se não souber avaliar um quesito, marque <b>NA</b>.',
     vis:'<div class="tv-q"><small>Resiliência e Comprometimento</small>'+tvScale()+'</div>',
     tip:'O comentário final é obrigatório. Antes de enviar, o app pede confirmação: depois de enviada, a avaliação não pode ser editada.'};
-  const perfil={icon:'perfil',title:'Etapa 3 · Resultados: veja seus resultados e receba seu feedback',
-    text:'No <b>Perfil</b>, ao final do ciclo, você vê seus resultados em gráficos por visão (autoavaliação, líder, pares e rede) e recebe o feedback de quem te avaliou.',
+  const perfil={icon:'perfil',title:'Etapa 3 · Resultados: veja seus resultados e receba o feedback do seu líder',
+    text:'No <b>Perfil</b>, ao final do ciclo, você vê seus resultados em gráficos por visão (autoavaliação, líder, pares, clientes e fornecedores internos) e recebe o feedback do seu líder.',
     vis:tvBars([9,7,8,6,8]),
-    tip:'Ninguém vê quem deu cada nota. Um grupo só aparece quando tem pelo menos 2 respostas.'};
+    tip:'As notas são divulgadas de forma agrupada, sem divulgação do avaliador. Um grupo só aparece quando tem pelo menos 2 respostas.'};
   const lidAprova={icon:'rede',title:'Etapa 1 · Rede: aprove os convites da sua equipe',
     text:'Quando alguém da sua equipe convida uma pessoa, o pedido chega primeiro para você. Aprove um por um ou <b>em massa</b>. Se reprovar, escolha uma justificativa.',
     vis:tvPerson('Ana Souza → Duda Lima','cliente interno','<span class="tv-btn ok">Aprovar</span>'),
     tip:'Em <b>Minha rede</b>, use “Alterar a rede dos meus colaboradores” para incluir pessoas direto na rede de alguém da equipe.'};
   const lidBal={icon:'balizamento',title:'Etapa 2 · Avaliação: balizamento',
-    text:'As notas que você dá para a sua equipe ficam <b>guardadas</b> no Balizamento. Lá você compara todo mundo lado a lado, pode <b>ajustar as notas uma única vez</b>, aprova cada uma e faz o envio final.',
+    text:'As notas que você dá para a sua equipe ficam <b>guardadas</b> no Balizamento. Lá você compara todo mundo lado a lado, pode <b>editar as notas uma única vez</b> (com lista de 1 a 10), aprova cada uma e faz o envio final.',
     vis:'<div class="tv-chips"><span class="tv-chip warn">Aguardando</span><span class="tv-chip good">✓ Aprovada</span><span class="tv-btn">Enviar para o balizamento</span></div>',
     tip:'Até a próxima etapa, ninguém vê essas notas. O botão de envio só libera com toda a equipe avaliada e aprovada.'};
   const lidEquipe={icon:'equipe',title:'Etapa 3 · Resultados: minha equipe',
@@ -1999,7 +2116,8 @@ function msgErro(e){
 async function carregarTudo(){
   const uid=SESSION.user.id;
   const [profs,mats,cics]=await Promise.all([
-    dbq(sb.from('profiles').select('id,user_id,nome,email,papel,matriz_id,cargo,foto_url').order('nome')),
+    dbq(sb.from('profiles').select('id,user_id,nome,apelido,email,papel,matriz_id,cargo,foto_url').order('nome'))
+      .catch(()=>dbq(sb.from('profiles').select('id,user_id,nome,email,papel,matriz_id,cargo,foto_url').order('nome'))),
     dbq(sb.from('matrizes').select('id,nome,lider_id').order('nome')),
     dbq(sb.from('ciclos').select('*').eq('ativo',true).limit(1))]);
   const eu=profs.find(p=>p.user_id===uid);
@@ -2007,7 +2125,7 @@ async function carregarTudo(){
   const ciclo=cics[0];
   if(!ciclo){const e=new Error('SEM_CICLO');e.code='SEM_CICLO';throw e}
   const admin=eu.papel==='admin';
-  const users=profs.map(p=>({id:p.id,name:p.nome,email:p.email,role:'colab',matrizId:p.matriz_id,cargo:p.cargo,photo:p.foto_url||null,admin:p.papel==='admin'}));
+  const users=profs.map(p=>({id:p.id,name:p.nome,email:p.email,role:'colab',matrizId:p.matriz_id,cargo:p.cargo,photo:p.foto_url||null,nick:p.apelido||null,admin:p.papel==='admin'}));
   const matrizes=mats.map(m=>({id:m.id,name:m.nome,leaderId:m.lider_id}));
   const lideres=new Set(matrizes.map(m=>m.leaderId).filter(Boolean));
   const equipeDe=lid=>{const gs=new Set(matrizes.filter(m=>m.leaderId===lid).map(m=>m.id));return users.filter(u=>gs.has(u.matrizId)&&u.id!==lid).map(u=>u.id)};
@@ -2037,14 +2155,14 @@ async function carregarTudo(){
   const pessoas=[eu.id,...minhaEquipe];
   let recebidas=[],medias=[],redeEq=[];
   if(final){
-    if(admin){recebidas=regrasLocais(evals,pessoas,eu.id,minhaEquipe)}
+    if(admin){recebidas=regrasLocais(evals,pessoas,invites)}
     else{recebidas=(await dbq(sb.rpc('avaliacoes_recebidas',{pessoas})))}
     medias=await dbq(sb.rpc('medias_cargo',{exceto:eu.id})).catch(()=>[]);
   }
   if(minhaEquipe.length)redeEq=await dbq(sb.rpc('rede_equipe')).catch(()=>[]);
   const acessos=admin?await dbq(sb.rpc('situacao_acessos')).catch(()=>[]):[];
   const pseudo=recebidas.filter(r=>!(r.tipo==='auto'&&r.pessoa===eu.id)&&!(r.tipo==='equipe'&&minhaEquipe.includes(r.pessoa)))
-    .map((r,i)=>({id:'r'+i,from:r.tipo==='auto'?r.pessoa:'anon',to:r.pessoa,type:r.tipo,scores:r.notas||{},notes:r.comentarios||{},comment:r.comentario,hidden:!!r.oculta}));
+    .map((r,i)=>({id:'r'+i,from:r.tipo==='auto'?r.pessoa:'anon',to:r.pessoa,type:r.tipo,rel:r.relacao||null,scores:r.notas||{},notes:r.comentarios||{},comment:r.comentario,hidden:!!r.oculta}));
 
   /* Conjunto "meu" (o que um colaborador vê) e conjunto do RH (tudo) */
   const meusConvites=invites.filter(i=>i.from===eu.id||i.approver===eu.id||(i.to===eu.id&&i.status!=='gestor'));
@@ -2063,13 +2181,15 @@ async function carregarTudo(){
   aplicarModo();
 }
 /* RH vendo o próprio perfil: aplica no navegador as mesmas regras que o banco aplica para os outros */
-function regrasLocais(evals,pessoas,eu,equipe){
+function regrasLocais(evals,pessoas,invites){
+  const relDeLocal=e=>{if(e.type!=='rede')return null;const i=invites.find(i=>i.status==='aceito'&&((i.from===e.to&&i.to===e.from)||(i.from===e.from&&i.to===e.to)));
+    if(!i)return null;return i.from===e.to?i.rel:(i.rel==='cliente'?'fornecedor':i.rel==='fornecedor'?'cliente':null)};
   const out=[];
   pessoas.forEach(p=>{
-    const rec=evals.filter(e=>e.to===p&&!e.held&&(e.type!=='auto'||e.from===p));
-    const n={};rec.forEach(e=>n[e.type]=(n[e.type]||0)+1);
-    rec.forEach(e=>{const oc=!['equipe','auto'].includes(e.type)&&n[e.type]<MIN_ANON;
-      out.push({pessoa:p,tipo:e.type,notas:oc?null:e.scores,comentarios:oc?null:e.notes,comentario:oc?null:e.comment,oculta:oc})});
+    const rec=evals.filter(e=>e.to===p&&!e.held&&(e.type!=='auto'||e.from===p)).map(e=>({e,rel:relDeLocal(e)}));
+    const n={};rec.forEach(x=>{const k=x.e.type+'|'+(x.rel||'');n[k]=(n[k]||0)+1});
+    rec.forEach(({e,rel})=>{const oc=!['equipe','auto'].includes(e.type)&&n[e.type+'|'+(rel||'')]<MIN_ANON;
+      out.push({pessoa:p,tipo:e.type,relacao:rel,notas:oc?null:e.scores,comentarios:oc?null:e.notes,comentario:oc?null:e.comment,oculta:oc})});
   });
   return out;
 }
@@ -2119,6 +2239,7 @@ async function gravarDiferencas(A,B){
   /* meu perfil */
   const aMe=A.users.find(u=>u.id===eu),bMe=B.users.find(u=>u.id===eu);
   if(aMe&&bMe&&(aMe.name!==bMe.name||aMe.photo!==bMe.photo)){await upd('profiles',{nome:bMe.name,foto_url:bMe.photo},'id',eu);mudou=true}
+  if(aMe&&bMe&&(aMe.nick||null)!==(bMe.nick||null)){await upd('profiles',{apelido:bMe.nick||null},'id',eu);mudou=true}
   /* RH */
   if(B.amAdmin){
     const aU=new Map(A.users.map(u=>[u.id,u]));
