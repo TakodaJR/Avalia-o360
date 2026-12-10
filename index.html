@@ -2147,7 +2147,9 @@ async function gravarDiferencas(A,B){
 }
 
 /* ---------- Login: e-mail + senha (primeiro acesso com matrícula) ---------- */
-let loginAba='entrar';
+const jaAcessou=()=>{try{return localStorage.getItem('rede360-ja-acessou')==='1'}catch(e){return false}};
+const marcarAcesso=()=>{try{localStorage.setItem('rede360-ja-acessou','1')}catch(e){}};
+let loginAba=jaAcessou()?'entrar':'primeiro';
 function telaLogin(msg,tipo){
   document.body.classList.add('nologin');
   const keep={};document.querySelectorAll('.lform input[name="email"],.lform input[name="matricula"]').forEach(i=>keep[i.name]=i.value);
@@ -2157,7 +2159,7 @@ function telaLogin(msg,tipo){
     <div class="lbrand" role="img" aria-label="Rede 360"></div>
     <h1 id="lt">Entre no <em>Rede 360</em></h1>
     <p class="lead">${pa?'Primeira vez aqui? Confirme seu e-mail e sua matrícula e crie uma senha.':'Use seu e-mail corporativo e sua senha.'}</p>
-    <div class="ltabs" role="tablist"><button role="tab" aria-selected="${!pa}" class="${!pa?'on':''}" data-act="login-tab" data-k="entrar" type="button">Entrar</button><button role="tab" aria-selected="${pa}" class="${pa?'on':''}" data-act="login-tab" data-k="primeiro" type="button">Primeiro acesso</button></div>
+    <div class="ltabs" role="tablist"><button role="tab" aria-selected="${pa}" class="${pa?'on':''}" data-act="login-tab" data-k="primeiro" type="button">Primeiro acesso</button><button role="tab" aria-selected="${!pa}" class="${!pa?'on':''}" data-act="login-tab" data-k="entrar" type="button">Já tenho senha</button></div>
     ${msg?`<div class="lmsg ${tipo||'erro'}" role="alert">${msg}</div>`:''}
     ${pa?`<form id="loginPrimeiro" class="lform" novalidate>
       <div class="field"><label for="pe">E-mail corporativo</label><input id="pe" name="email" type="email" autocomplete="username" placeholder="nome.sobrenome@${EMAIL_DOMAIN}" required></div>
@@ -2169,7 +2171,7 @@ function telaLogin(msg,tipo){
       <div class="field"><label for="le">E-mail corporativo</label><input id="le" name="email" type="email" autocomplete="username" placeholder="nome.sobrenome@${EMAIL_DOMAIN}" required></div>
       <div class="field"><label for="ls">Senha</label><input id="ls" name="senha" type="password" autocomplete="current-password" required></div>
       <button class="btn accent" type="submit">Entrar</button></form>`}
-    <p class="small muted" style="margin-top:18px">${pa?'Já criou sua senha? Use a aba <b>Entrar</b>.':'Primeira vez? Use a aba <b>Primeiro acesso</b>.'} Esqueceu a senha? Fale com o RH.</p>
+    <p class="small muted" style="margin-top:18px">${pa?'Já criou sua senha? Use <b>Já tenho senha</b>.':'Primeira vez? Use <b>Primeiro acesso</b>.'} Esqueceu a senha? Fale com o RH.</p>
   </section>`;
   document.querySelectorAll('.lform input').forEach(i=>{if(keep[i.name])i.value=keep[i.name]});
   const f=[...document.querySelectorAll('.lform input')].find(i=>!i.value)||document.querySelector('.lform input');if(f)f.focus();
@@ -2181,8 +2183,8 @@ async function entrarSenha(email,senha){
   if(!senha){telaLogin('Digite sua senha.');return}
   travarLogin(true);
   const {data,error}=await sb.auth.signInWithPassword({email:e,password:senha});
-  if(error){telaLogin(/invalid login|credentials/i.test(error.message)?'E-mail ou senha incorretos. Se é sua primeira vez, use a aba <b>Primeiro acesso</b>.':msgErro(error));return}
-  SESSION=data.session;document.body.classList.remove('nologin');recarregar();
+  if(error){telaLogin(/invalid login|credentials/i.test(error.message)?'E-mail ou senha incorretos. Se é sua primeira vez, use <b>Primeiro acesso</b>.':msgErro(error));return}
+  marcarAcesso();SESSION=data.session;document.body.classList.remove('nologin');recarregar();
 }
 async function primeiroAcesso(email,matricula,senha,senha2){
   const [e,err]=okEmail(email);if(err){telaLogin(err);return}
@@ -2196,10 +2198,10 @@ async function primeiroAcesso(email,matricula,senha,senha2){
   loginAba='entrar';
   const r=await sb.auth.signInWithPassword({email:e,password:senha});
   if(r.error){telaLogin('Senha criada! Agora entre com seu e-mail e a senha nova.','ok');return}
-  SESSION=r.data.session;document.body.classList.remove('nologin');recarregar();
+  marcarAcesso();SESSION=r.data.session;document.body.classList.remove('nologin');recarregar();
 }
 async function entrarGoogle(){const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{hd:EMAIL_DOMAIN,prompt:'select_account'}}});if(error)telaLogin(msgErro(error))}
-async function sair(){await sb.auth.signOut();loginAba='entrar';SESSION=null;S=null;BASE=null;view=null;telaLogin('Você saiu do Rede 360.','ok')}
+async function sair(){await sb.auth.signOut();marcarAcesso();loginAba='entrar';SESSION=null;S=null;BASE=null;view=null;telaLogin('Você saiu do Rede 360.','ok')}
 function tratarErroCarga(e){
   console.error(e);
   if(e&&e.code==='SEM_CADASTRO'){sb.auth.signOut();telaLogin('Seu e-mail não está na lista do Rede 360. Fale com o RH.');return}
